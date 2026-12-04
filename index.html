@@ -1325,7 +1325,7 @@ document.addEventListener('click',e=>{
   case 'playN':playSurah(+d.s);render(true);break;
   case 'recSheet':recSheet();break;
   case 'recFilter':U.recF=d.v;recSheet();break;
-  case 'pickRec':{const r=REC.find(x=>String(x.id)===d.id);if(r){S.rec={id:r.id,mi:bestMo(r)};save();}closeSheet();render(true);break;}
+  case 'pickRec':{const r=REC.find(x=>String(x.id)===d.id);if(r){S.rec={id:r.id,mi:bestMo(r)};save();switchRec();}closeSheet();render(true);break;}
   case 'recRetry':RECERR=null;REC=null;render(true);break;
   case 'mpToggle':AU.paused?AU.play().catch(()=>{}):AU.pause();break;
   case 'mpNext':stepSurah(1);break;
@@ -1350,7 +1350,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='phIn'){setPhoto(e.target.files&&e.target.files[0]);return;}
-  if(id==='recMo'){S.rec.mi=+e.target.value;save();render(true);return;}
+  if(id==='recMo'){S.rec.mi=+e.target.value;save();switchRec();render(true);return;}
   if(id==='setCity'){S.city=e.target.value;S.method=cityObj().method;TM=null;save();settingsSheet();render(true);}
   else if(id==='setMethod'){S.method=e.target.value;TM=null;save();render(true);}
   else if(id==='setMad'){S.madhab=e.target.value;TM=null;save();render(true);}
@@ -1412,6 +1412,12 @@ function playSurah(n){
   AU.src=mo.server.replace(/\/?$/,'/')+String(n).padStart(3,'0')+'.mp3';
   AU.play().catch(()=>toast('تعذر تشغيل الصوت. تأكد من الإنترنت'));
   setMedia();renderMini();
+}
+function switchRec(){
+  if(!PL.s)return;const t=AU.currentTime,was=!AU.paused,n=PL.s;
+  playSurah(n);
+  if(t>1)AU.addEventListener('loadedmetadata',()=>{try{AU.currentTime=Math.min(t,Math.max(0,AU.duration-1));}catch(e){}},{once:true});
+  if(!was)AU.addEventListener('canplay',()=>AU.pause(),{once:true});
 }
 function stepSurah(d){
   const rc=curRec();if(!rc||!PL.s)return;const l=curMo(rc).list;const i=l.indexOf(PL.s)+d;
