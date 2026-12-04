@@ -1,4 +1,4 @@
-const V='wird-v2';
+const V='wird-v3';
 const CORE=['./','index.html','quran.json','manifest.webmanifest','icon-192.png','icon-512.png',
 'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-arabic-800-normal.woff2',
 'fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2','fonts/cairo-latin-800-normal.woff2',

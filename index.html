@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ورد</title>
 <meta name="description" content="ورد: مصحف وختمة ومواقيت صلاة وأذكار وأدعية">
-<meta name="theme-color" content="#0B7F70">
+<meta name="theme-color" content="#F5F0E5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -271,9 +271,172 @@ video{width:100%;border-radius:18px;background:#000}
 .sw[aria-pressed="true"]{border-color:var(--ink)}
 .opt{display:block;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);text-align:start;font-weight:600}
 .opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--surface))}
-.opt.no{border-color:#C62828;background:color-mix(in srgb,#C62828 12%,var(--surface))}
+
 .sect{font:800 16px/1.5 var(--f-display);color:var(--accent);margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v3: look, motion, mushaf pages ===== */
+:root{--paper:#F8F0DA;--paper2:#EFE2BF;--pink:#2A2112;--pgold:#B8892B;--pteal:#1F6F62}
+body{background:var(--bg)}
+.bgart .ph{position:absolute;inset:0;background-size:cover;background-position:center 35%;transform:scale(1.04);animation:kb 40s ease-in-out infinite alternate}
+.bgart .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,color-mix(in srgb,var(--bg) 60%,transparent) 42%,color-mix(in srgb,var(--bg) 88%,transparent) 100%)}
+@keyframes kb{to{transform:scale(1.12) translateY(-1.5%)}}
+#app[data-bg="photo"] .bgart{opacity:1}
+#app[data-bg="photo"]{--glass:78%;--blur:7px}
+#app[data-bg="haram"] .bgart{opacity:.34}
+
+/* brand */
+.lgbox{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 20%,#2C3A33,#0B100E 70%);box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,214,120,.35)}
+.lgbox .logo{width:30px;height:30px;animation:spin 90s linear infinite}
+.brand .logo{color:inherit}
+.brand b{font:800 31px/1.3 var(--f-display);background:linear-gradient(120deg,var(--ink) 30%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* verse number: eight-point rosette */
+.no{position:relative;display:inline-grid;place-items:center;min-width:1.95em;height:1.95em;margin:0 .45em;border:0;border-radius:0;font:700 .44em/1 var(--f-body);color:var(--gold);vertical-align:middle;font-variant-numeric:tabular-nums}
+.no::before,.no::after{content:'';position:absolute;inset:.3em;border:1.7px solid currentColor;border-radius:.2em}
+.no::after{transform:rotate(45deg)}
+.opt.bad{border-color:#C62828;background:color-mix(in srgb,#C62828 12%,var(--surface))}
+
+/* tab bar with sliding indicator */
+.tabs{grid-template-columns:repeat(6,1fr);position:relative;padding-top:7px}
+.tabs button{position:relative;z-index:1;font-size:11.5px;transition:color .25s}
+.tabs .ind{position:absolute;top:5px;bottom:calc(5px + env(safe-area-inset-bottom));right:4px;width:calc((100% - 8px)/6);border-radius:15px;background:color-mix(in srgb,var(--accent) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent);transform:translateX(calc(var(--k,0)*-100%));transition:transform .45s cubic-bezier(.3,1.35,.5,1);pointer-events:none}
+.tabs button[aria-current="page"] svg{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.7) translateY(3px)}60%{transform:scale(1.2)}100%{transform:none}}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.rv{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*42ms)}
+@keyframes ovIn{from{opacity:0;transform:translateX(-30px) scale(.985)}to{opacity:1;transform:none}}
+.ov{animation:ovIn .36s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0}}
+.backdrop{animation:fade .22s ease-out;backdrop-filter:blur(2px)}
+.sheet{animation:up .34s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.btn,.tile,.chip,.li,.stc,.sr,.mt2,.ibtn,.fch,.cc{transition:transform .18s cubic-bezier(.3,1.4,.5,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
+.btn:active,.tile:active,.stc:active,.mt2:active,.ibtn:active,.fch:active{transform:scale(.94)}
+.chip:active{transform:scale(.93)}
+.seg button{transition:background .25s,color .25s,box-shadow .25s}
+.seg button[aria-pressed="true"]{box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.card{transition:box-shadow .3s}
+.tile svg{width:40px;height:40px;padding:8px;border-radius:13px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.hero{box-shadow:0 18px 40px -12px color-mix(in srgb,var(--accent) 45%,transparent),var(--shadow)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* mushaf page (surah / juz index) */
+.mpage{position:relative;margin:10px 8px 22px;padding:22px 14px 14px;border-radius:14px;color:var(--pink);
+  background:radial-gradient(130% 55% at 50% -8%,color-mix(in srgb,var(--pgold) 26%,transparent),transparent 70%),
+  repeating-linear-gradient(0deg,transparent 0 33px,color-mix(in srgb,var(--pgold) 8%,transparent) 33px 34px),var(--paper);
+  box-shadow:0 0 0 1px var(--pgold),0 0 0 6px var(--paper),0 0 0 7.5px var(--pgold),0 26px 50px -10px rgba(40,25,0,.38),inset 0 0 80px color-mix(in srgb,var(--pgold) 22%,transparent)}
+.mpage::before{content:'';position:absolute;inset:9px;border:2px solid var(--pteal);border-radius:9px;pointer-events:none;opacity:.85;outline:1px solid var(--pgold);outline-offset:3px}
+.mpage .cn{position:absolute;width:46px;height:46px;color:var(--pgold);z-index:2;pointer-events:none}
+.mpage .cn.tl{top:2px;left:2px}
+.mpage .cn.tr{top:2px;right:2px;transform:scaleX(-1)}
+.mpage .cn.bl{bottom:2px;left:2px;transform:scaleY(-1)}
+.mpage .cn.br{bottom:2px;right:2px;transform:scale(-1,-1)}
+.mhead{text-align:center;padding:10px 0 4px}
+.mhead .bsm2{font:400 25px/1.8 var(--f-quran);color:var(--pink)}
+.mhead .orn{width:190px;height:14px;color:var(--pgold);display:block;margin:2px auto 4px}
+.mhead h2{font:800 15px/1.6 var(--f-display);color:var(--pteal);letter-spacing:.4px}
+.mrows{padding:6px 6px 4px;position:relative;z-index:1}
+.sr{display:flex;align-items:center;gap:10px;width:100%;padding:7px 4px;text-align:start;border-bottom:1px dotted color-mix(in srgb,var(--pgold) 75%,transparent);border-radius:10px;color:var(--pink)}
+.sr:last-child{border-bottom:0}
+.sr:active{background:color-mix(in srgb,var(--pgold) 22%,transparent);transform:scale(.985)}
+.oct{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--pgold)}
+.oct::before,.oct::after{content:'';position:absolute;inset:8px;border:1.7px solid currentColor;border-radius:3px;background:color-mix(in srgb,var(--pgold) 10%,var(--paper))}
+.oct::after{transform:rotate(45deg);background:none}
+.oct b{position:relative;z-index:1;font:800 13.5px var(--f-body);color:var(--pink);font-variant-numeric:tabular-nums}
+.cart{flex:1;min-width:0;position:relative;text-align:center;padding:2px 24px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pgold) 17%,transparent) 22%,color-mix(in srgb,var(--pgold) 17%,transparent) 78%,transparent);border-block:1.5px solid var(--pgold)}
+.cart::before,.cart::after{content:'';position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--pgold);transform:rotate(45deg)}
+.cart::before{right:8px}.cart::after{left:8px}
+.cart .nm{display:block;font:400 28px/1.45 var(--f-quran);color:var(--pink)}
+.sr .meta{flex:none;width:62px;text-align:center;font:600 11.5px/1.35 var(--f-body);color:color-mix(in srgb,var(--pink) 72%,transparent)}
+.sr .meta svg{width:18px;height:18px;display:block;margin:0 auto 1px;color:var(--pteal);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sr .empty{color:var(--pink)}
+.mpage .empty{color:var(--pink)}
+
+/* reader: ornamented page */
+.sname{position:relative;margin:16px 4px 10px;padding:14px 12px;border:0;border-radius:0;border-block:2px solid var(--gold);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 20%,transparent) 14%,color-mix(in srgb,var(--gold) 20%,transparent) 86%,transparent)}
+.sname::before,.sname::after{content:'';position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--gold);transform:rotate(45deg)}
+.sname::before{right:2px}.sname::after{left:2px}
+.sname h2{font:400 42px/1.5 var(--f-quran)}
+.mframe{position:relative;margin:10px 3px 6px;padding:16px 12px;border:1.5px solid var(--gold);border-radius:12px;background:color-mix(in srgb,var(--surface) 72%,transparent);box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px color-mix(in srgb,var(--gold) 55%,transparent)}
+
+/* listening */
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 21px var(--f-display);color:#fff;background:linear-gradient(145deg,hsl(var(--h) 52% 34%),hsl(calc(var(--h) + 34) 58% 50%));box-shadow:0 4px 12px hsl(var(--h) 50% 30%/.35)}
+.av.lg{width:60px;height:60px;font-size:28px}
+.fch{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:74px;padding:6px 2px;border-radius:16px;font-size:12px;font-weight:600;text-align:center;line-height:1.3}
+.fch .av{width:50px;height:50px;font-size:22px}
+.fch[aria-pressed="true"] .av{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
+.fch span.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcard{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--sf)),var(--sf))}
+.eq{display:inline-flex;gap:2.5px;align-items:flex-end;height:18px;width:20px;justify-content:center}
+.eq i{width:3.5px;border-radius:2px;background:var(--accent);animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+.eq.off i{animation:none;height:35%}
+.li.on{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 18%,transparent),transparent)}
+
+/* more hub */
+.hubhero{position:relative;overflow:hidden;border-radius:26px;padding:18px;display:flex;align-items:center;gap:16px;color:#fff;background:linear-gradient(135deg,#17120A,#2A2112 55%,#4A3813);box-shadow:var(--shadow);isolation:isolate}
+.hubhero::before{content:'';position:absolute;inset:-40% auto auto -20%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(227,176,75,.35),transparent 65%);z-index:-1}
+.hubhero .logo{width:68px;height:68px;flex:none;animation:spin 60s linear infinite}
+.hubhero h2{font:800 22px/1.3 var(--f-display);color:#F6DFA0}
+.hubhero p{font-size:13.5px;opacity:.86;line-height:1.6}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt2{position:relative;overflow:hidden;border-radius:22px;padding:14px;color:#fff;min-height:118px;text-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;background:linear-gradient(150deg,var(--c1),var(--c2));isolation:isolate;box-shadow:0 10px 24px -10px var(--c1)}
+.mt2 b{font:700 17px/1.3 var(--f-display)}
+.mt2 span{font-size:12px;opacity:.9;line-height:1.4}
+.mt2 svg.big{position:absolute;top:12px;inset-inline-end:12px;width:42px;height:42px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.mt2::after{content:'';position:absolute;inset:auto auto -30px -30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12);z-index:-1}
+.subhd{display:flex;align-items:center;gap:10px;padding:16px 0 12px}
+.subhd h1{flex:1;font:800 24px/1.4 var(--f-display)}
+.ibtn svg.flip{transform:none}
+
+/* calendar */
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.calg .wd{text-align:center;font-size:11.5px;color:var(--muted);font-weight:600;padding-bottom:2px}
+.cc{position:relative;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:13px;background:color-mix(in srgb,var(--surface2) 70%,transparent);font-variant-numeric:tabular-nums}
+.cc b{font:700 16px/1.1 var(--f-body)}
+.cc small{font-size:9.5px;color:var(--muted);line-height:1}
+.cc.f b{color:var(--accent)}
+.cc.t{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 14px -4px var(--accent)}
+.cc.t small,.cc.t b{color:var(--accent-ink)}
+.cc.o::after{content:'';position:absolute;top:4px;inset-inline-end:5px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.cc.e{background:none}
+.occd{flex:none;width:54px;height:58px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(150deg,var(--gold),color-mix(in srgb,var(--gold) 55%,#000));color:#fff;line-height:1.1;text-align:center}
+.occd b{font:800 22px/1 var(--f-body)}
+.occd i{font:600 10.5px/1.2 var(--f-body);font-style:normal;margin-top:3px;padding:0 2px}
+.occ>svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill2{display:inline-block;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);font-size:12.5px;font-weight:700}
+
+/* names */
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nc{position:relative;padding:14px 10px 12px;border-radius:20px;text-align:center;background:var(--sf);backdrop-filter:blur(var(--blur,0px));border:1px solid var(--line);overflow:hidden}
+.nc .n{position:absolute;top:8px;inset-inline-start:10px;font:700 11px var(--f-body);color:var(--gold)}
+.nc .nm{font:400 30px/1.5 var(--f-quran);color:var(--ink)}
+.nc .mn{font-size:12px;color:var(--muted);line-height:1.55}
+.nc::before{content:'';position:absolute;inset:-30px -30px auto auto;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 22%,transparent),transparent 70%)}
+.allah{text-align:center;padding:20px;border-radius:24px;color:#fff;background:linear-gradient(150deg,#17120A,#4A3813);box-shadow:var(--shadow)}
+.allah .nm{font:400 54px/1.4 var(--f-quran);color:#F6DFA0}
+.allah p{font-size:13px;opacity:.85}
+
+/* zakat / stats / fasting */
+.zin{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.zin input{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:46px;font-variant-numeric:tabular-nums}
+.zres{border-radius:20px;padding:16px;text-align:center;color:#fff;background:linear-gradient(150deg,var(--accent),color-mix(in srgb,var(--accent) 50%,#000))}
+.zres .big{font:800 36px/1.3 var(--f-body);color:var(--accent-ink)}
+.zres span{color:var(--accent-ink)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:11.5px;color:var(--muted)}
+.bars i{display:block;width:70%;max-width:30px;border-radius:9px 9px 5px 5px;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 45%,transparent));min-height:5px;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.bars i.z{background:var(--surface2)}
+@keyframes grow{from{transform:scaleY(0)}}
+.big2{font:800 30px/1.2 var(--f-body);font-variant-numeric:tabular-nums}
+.fcard h3{font:800 17px/1.5 var(--f-display)}
+.fcard .hd2{font-size:14px;line-height:1.9}
+.fcard .src{font-size:12px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.8}
+
 </style>
 </head>
 <body>
@@ -289,7 +452,8 @@ video{width:100%;border-radius:18px;background:#000}
 'use strict';
 /* ============ helpers ============ */
 const DIG='٠١٢٣٤٥٦٧٨٩';
-const ar=v=>String(v).replace(/\d/g,d=>DIG[d]);
+const ar=v=>S.dg==='a'?String(v).replace(/\d/g,d=>DIG[d]):String(v);
+const NU=()=>S.dg==='a'?'arab':'latn';
 const pad=v=>String(v).padStart(2,'0');
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -300,11 +464,12 @@ const star=(cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" fill="currentCol
 
 /* ============ state ============ */
 const KEY='wird-v1';
-const DEF=()=>({city:'riyadh',method:'UmmAlQura',madhab:'shafi',hijriAdj:0,fs:32,kh:null,bm:[],last:null,log:{},az:{},tas:{sel:'s',cnt:{},tgt:33},skin:'emerald',bg:'haram',rt:'auto',qf:'sch',hifz:0,notif:0,quiz:{best:0},rec:{id:null,mi:0}});
+const DEF=()=>({city:'riyadh',method:'UmmAlQura',madhab:'shafi',hijriAdj:0,fs:32,kh:null,bm:[],last:null,log:{},az:{},tas:{sel:'s',cnt:{},tgt:33},skin:'kiswa',bg:'haram',rt:'auto',dg:'w',theme:'auto',fav:[],rep:'off',zk:{},v3:1,qf:'sch',hifz:0,notif:0,quiz:{best:0},rec:{id:null,mi:0}});
 let S=DEF();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-const U={tab:'home',mush:'surah',azk:'az',azSet:'am',duaCat:0,q:''};
+if(!S.v3){S.v3=1;S.skin='kiswa';S.dg='w';S.fav=S.fav||[];S.zk=S.zk||{};save();}
+const U={tab:'home',mush:'surah',azk:'az',azSet:'am',duaCat:0,q:'',more:null,calOff:0,nq:'',recF:'saudi'};
 
 /* ============ cities & prayer times ============ */
 const CITIES=[
@@ -332,7 +497,7 @@ const METHODS=[['UmmAlQura','أم القرى (السعودية)'],['MuslimWorldL
 const cityObj=()=>{const c=CITIES.find(x=>x[0]===S.city)||CITIES[0];return{id:c[0],name:c[1],lat:c[2],lng:c[3],tz:c[4],method:c[5]};};
 const todayKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:cityObj().tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const daysBetween=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
-const fmtT=d=>new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:cityObj().tz}).format(d);
+const fmtT=d=>new Intl.DateTimeFormat('ar-EG-u-nu-'+NU(),{hour:'numeric',minute:'2-digit',hour12:true,timeZone:cityObj().tz}).format(d);
 const isFri=(d=new Date())=>new Intl.DateTimeFormat('en-US',{timeZone:cityObj().tz,weekday:'long'}).format(d)==='Friday';
 function calcDay(off){
   if(!window.adhan)return null;
@@ -370,16 +535,17 @@ function hijriParts(now=new Date()){
   const T=ensureTimes();let d=new Date(now.getTime()+S.hijriAdj*864e5);
   if(T&&now>=T.t0.maghrib)d=new Date(d.getTime()+864e5);
   try{
-    const f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric',timeZone:cityObj().tz});
+    const f=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-'+NU(),{day:'numeric',month:'long',year:'numeric',timeZone:cityObj().tz});
     const m=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric',timeZone:cityObj().tz}).format(d);
     return{text:f.format(d).replace(/\s?هـ$/,'')+' هـ',month:parseInt(m,10)};
   }catch(e){return{text:'',month:0};}
 }
-const gregText=()=>new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',timeZone:cityObj().tz}).format(new Date());
+const gregText=()=>new Intl.DateTimeFormat('ar-EG-u-nu-'+NU(),{weekday:'long',day:'numeric',month:'long',timeZone:cityObj().tz}).format(new Date());
 
 /* ============ Quran data ============ */
 let Q=null,START=[],TOTAL=0,JUZ=[],NI=null;
 const JUZ_REFS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+const JUZ_ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
 const JUZ_NAMES=['الم','سيقول','تلك الرسل','لن تنالوا','والمحصنات','لا يحب الله','وإذا سمعوا','ولو أننا','قال الملأ','واعلموا','يعتذرون','وما من دابة','وما أبرئ','ربما','سبحان الذي','قال ألم','اقترب للناس','قد أفلح','وقال الذين','أمّن خلق','اتل ما أوحي','ومن يقنت','وما لي','فمن أظلم','إليه يرد','حم','قال فما خطبكم','قد سمع الله','تبارك الذي','عمّ'];
 async function loadQ(){
   const r=await fetch('quran.json');if(!r.ok)throw new Error('load');
@@ -555,7 +721,7 @@ const ICON={
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
 /* ============ UI atoms ============ */
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200);}
+function toast(m){const t=$('#toast');t.textContent=m;fixDigits(t);t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200);}
 function ring(p,size,sw,inner){
   const r=(size-sw)/2,c=2*Math.PI*r;
   return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${ar(Math.round(p*100))}٪"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-clamp(p))}" transform="rotate(-90 ${size/2} ${size/2})"/>${inner||''}</svg>`;
@@ -565,7 +731,7 @@ async function copyText(t){
   try{await navigator.clipboard.writeText(t);toast('تم النسخ');}
   catch(e){openSheet(`<h2>انسخ النص</h2><textarea id="cp" readonly rows="6" style="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:inherit">${esc(t)}</textarea><button class="btn" data-act="sheetClose">تم</button>`);const a=$('#cp');if(a){a.focus();a.select();}}
 }
-function openSheet(html){closeSheet();const d=document.createElement('div');d.className='backdrop';d.id='sheetbd';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet();});$('#app').appendChild(d);}
+function openSheet(html){closeSheet();const d=document.createElement('div');d.className='backdrop';d.id='sheetbd';d.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;d.addEventListener('click',e=>{if(e.target===d)closeSheet();});$('#app').appendChild(d);fixDigits(d);}
 function closeSheet(){const d=$('#sheetbd');if(d)d.remove();}
 
 /* ============ HOME ============ */
@@ -615,8 +781,8 @@ function homeView(){
   const items=[['fajr','الفجر'],['dhuhr',isFri()?'الجمعة':'الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']].map(([k,n])=>`<button class="ck" data-act="pray" data-k="${k}" aria-pressed="${!!l.p[k]}"><i></i>${n}</button>`).join('')
    +`<button class="ck" data-act="azFlag" data-k="am" aria-pressed="${!!l.am}"><i></i>أذكار الصباح</button><button class="ck" data-act="azFlag" data-k="pm" aria-pressed="${!!l.pm}"><i></i>أذكار المساء</button><button class="ck" data-act="goKh" aria-pressed="${khTodayDone()}"><i></i>ورد القرآن</button>`;
   const streak=khStreak();
-  return `<header class="hd"><div class="brand">${star()}<b>ورد</b></div><span class="sub">${gregText()}</span><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header>
-  <div class="stack">${heroHTML()}${banners.join('')}${khCardHome()}
+  return `<header class="hd"><div class="brand"><span class="lgbox">${LOGO()}</span><b>ورد</b></div><span class="sub">${gregText()}</span><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header>
+  <div class="stack">${heroHTML()}${banners.join('')}${khCardHome()}${occCard()}
   <div class="card stack" style="gap:12px"><div class="row between"><h2>يومك</h2><span class="sub">${ar(done)} من ٨${streak>1?` · ${ar(streak)} أيام متتالية في القراءة`:''}</span></div><div class="checks">${items}</div></div>
   ${Q?vodCard():''}
   <div class="grid2"><button class="tile" data-act="tab" data-v="azkar" data-sub="tas">${ic('beads')}<b>المسبحة</b><span>عدّاد بتسبيحات مختارة</span></button>
@@ -626,10 +792,10 @@ function homeView(){
 }
 
 /* ============ MUSHAF ============ */
-function surahList(filter=''){
+function surahRows(filter=''){
   const f=norm(filter),lf=filter.toLowerCase().trim();
   return Q.map((s,i)=>[i,s]).filter(([i,s])=>(!f&&!lf)||(f&&norm(s[0]).includes(f))||(lf&&s[1].toLowerCase().includes(lf))||String(i+1)===lf)
-   .map(([i,s])=>`<button class="li" data-act="openS" data-s="${i+1}" data-a="1"><span class="badge">${ar(i+1)}</span><span class="grow"><span class="nm">${esc(s[0])}</span><br><span class="mt">${s[2]?'مكية':'مدنية'} · ${ar(s[3].length)} آية</span></span><span class="mt" style="direction:ltr">${esc(s[1])}</span></button>`).join('')||'<div class="empty">لا توجد سورة بهذا الاسم</div>';
+   .map(([i,s])=>`<button class="sr" data-act="openS" data-s="${i+1}" data-a="1"><span class="oct"><b>${ar(i+1)}</b></span><span class="cart"><span class="nm">${esc(s[0])}</span></span><span class="meta">${ic(s[2]?'kaaba':'dome')}${s[2]?'مكية':'مدنية'}<br>${ar(s[3].length)} آية</span></button>`).join('')||'<div class="empty">لا توجد سورة بهذا الاسم</div>';
 }
 function verseResults(q){
   const f=norm(q);if(f.length<2)return'';buildIndex();
@@ -638,7 +804,7 @@ function verseResults(q){
   return `<h3 style="margin:16px 4px 8px">في الآيات</h3><div class="list">${out.map(g=>{const[s,a]=loc(g);return `<button class="li" data-act="openS" data-s="${s}" data-a="${a}" style="align-items:flex-start;flex-direction:column;gap:2px"><span class="snip">${esc(vtext(s,a))}</span><span class="mt">${refLabel(s,a)}</span></button>`;}).join('')}</div>`;
 }
 function juzList(){
-  return `<div class="list">${JUZ.map((g,i)=>{const[s,a]=loc(g);return `<button class="li" data-act="openG" data-g="${g}"><span class="badge">${ar(i+1)}</span><span class="grow"><span class="nm">الجزء ${ar(i+1)}</span><br><span class="mt">${esc(JUZ_NAMES[i])} · ${esc(sname(s))} ${ar(a)}</span></span></button>`;}).join('')}</div>`;
+  return mpage(JUZ.map((g,i)=>{const[s,a]=loc(g);return `<button class="sr" data-act="openG" data-g="${g}"><span class="oct"><b>${ar(i+1)}</b></span><span class="cart"><span class="nm">الجزء ${JUZ_ORD[i]}</span></span><span class="meta">${esc(JUZ_NAMES[i])}<br>${esc(sname(s))} ${ar(a)}</span></button>`;}).join(''),'فهرس الأجزاء');
 }
 function khView(){
   const kh=S.kh;
@@ -646,7 +812,7 @@ function khView(){
     const opts=[[7,'أسبوع'],[15,'١٥ يوماً'],[30,'شهر · رمضان'],[60,'شهران'],[90,'٣ أشهر']];
     return `<div class="card stack"><div class="row">${star('mark')}<div><h2>ابدأ ختمة</h2><p class="sub">اختر المدة. يقسم ورد كل يوم تلقائياً، وإن فاتك يوم يعاد توزيع الباقي.</p></div></div>
     <div class="stack" style="gap:8px">${opts.map(([d,l])=>`<button class="li card" style="border-radius:16px;box-shadow:none" data-act="khQuick" data-days="${d}"><span class="grow"><b>${l}</b><br><span class="mt">نحو ${ar(pagesOf(Math.ceil(TOTAL/d)))} صفحات يومياً · ${ar(Math.ceil(pagesOf(Math.ceil(TOTAL/d))/5))} بعد كل صلاة تقريباً</span></span></button>`).join('')}</div>
-    <div class="row"><label class="fld" style="flex:1">مدة مخصصة بالأيام<input id="khDays" type="number" inputmode="numeric" min="1" max="365" placeholder="مثلاً ٤٠"></label><button class="btn" data-act="khCustom" style="align-self:flex-end">ابدأ</button></div></div>`;
+    <div class="row"><label class="fld" style="flex:1">مدة مخصصة بالأيام<input id="khDays" type="number" inputmode="numeric" min="1" max="365" placeholder="مثلاً 40"></label><button class="btn" data-act="khCustom" style="align-self:flex-end">ابدأ</button></div></div>`;
   }
   khSync();const p=kh.ptr/TOTAL;const[s0,a0]=loc(Math.min(kh.ptr,TOTAL-1));
   const tk=todayKey();let cells='';
@@ -674,8 +840,8 @@ function mushafView(){
   return `<header class="hd"><h1>المصحف</h1><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header>
    ${seg('mush',[['surah','السور'],['juz','الأجزاء'],['listen','استماع'],['kh','ختمتي'],['mk','علاماتي']],U.mush)}${body}`;
 }
-const resultsHTML=()=>`<div class="list">${surahList(U.q)}</div>${U.q.length>1?verseResults(U.q):''}`;
-const qLoading=()=>`<div class="empty" style="padding-top:80px">${star('spin')}<b>جاري تحميل المصحف</b><span>٦٬٢٣٦ آية</span></div>`;
+const resultsHTML=()=>mpage(surahRows(U.q),U.q?'':'فهرس السور')+(U.q.length>1?verseResults(U.q):'');
+const qLoading=()=>`<div class="empty" style="padding-top:80px">${star('spin')}<b>جاري تحميل المصحف</b><span>6,236 آية</span></div>`;
 
 /* reader */
 const R={s:1,focus:null};
@@ -694,9 +860,9 @@ function readerHTML(){
   return `<div class="bar2"><button class="ibtn" data-act="readerClose" aria-label="رجوع">${ic('back')}</button>
    <h2>سورة ${esc(S0[0])}<small id="juzNow">الجزء ${ar(juzOf(gs))}</small></h2>
    <div class="row" style="gap:6px"><button class="ibtn" data-act="hifzToggle" aria-label="وضع الحفظ" aria-pressed="${!!S.hifz}" style="${S.hifz?'background:var(--accent);color:var(--accent-ink)':''}">${ic('eye')}</button><button class="ibtn" data-act="fmt" aria-label="تنسيق القراءة">${ic('text')}</button></div></div>
-  <div class="rd" id="rd"><div class="sname"><h2>${esc(S0[0])}</h2><p>${S0[2]?'مكية':'مدنية'} · ${ar(S0[3].length)} آية · ${ar(s)} من ١١٤</p><button class="btn soft" data-act="playS" data-s="${s}" style="margin-top:10px;min-height:38px;padding:4px 18px">${ic('playf').replace('<svg','<svg width="16" height="16"')} استمع للسورة</button></div>
+  <div class="rd" id="rd"><div class="sname"><h2>${esc(S0[0])}</h2><p>${S0[2]?'مكية':'مدنية'} · ${ar(S0[3].length)} آية · ${ar(s)} من ${ar(114)}</p><button class="btn soft" data-act="playS" data-s="${s}" style="margin-top:10px;min-height:38px;padding:4px 18px">${ic('playf').replace('<svg','<svg width="16" height="16"')} استمع للسورة</button></div>
   ${showBsm?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}
-  <div class="q" dir="rtl">${body}</div>
+  <div class="mframe"><div class="q" dir="rtl">${body}</div></div>
   <div class="navs">${s>1?`<button class="btn soft" data-act="openS" data-s="${s-1}" data-a="1">السورة السابقة</button>`:''}${s<114?`<button class="btn" data-act="openS" data-s="${s+1}" data-a="1">السورة التالية</button>`:''}</div></div>`;
 }
 function fmtSheet(){
@@ -712,7 +878,7 @@ function fmtSheet(){
 function openReader(s,a=1,flash){
   R.s=s;let ov=$('#reader');
   if(!ov){ov=document.createElement('div');ov.id='reader';$('#app').appendChild(ov);}
-  ov.className=readerClass();ov.style.setProperty('--fs',S.fs);ov.innerHTML=readerHTML();
+  ov.className=readerClass();ov.style.setProperty('--fs',S.fs);ov.innerHTML=readerHTML();fixDigits(ov);
   const rd=$('#rd');const el=$('#g'+gidx(s,a));
   if(el&&a>1)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
   else rd.scrollTop=0;
@@ -819,7 +985,7 @@ function quizHTML(){
   if(QZ.i>=QZ.ord.length){const g=QZ.score>=4?'ما شاء الله، معلوماتك ممتازة':QZ.score>=2?'جيد، حاول مرة ثانية لتحسّن نتيجتك':'لا بأس، المعلومة تُكتسب بالتكرار';
     return `<div class="card stack" style="gap:10px;text-align:center"><h2>نتيجتك ${ar(QZ.score)} من ${ar(QZ.ord.length)}</h2><p class="sub">${g}</p><button class="btn" data-act="qzStart">جولة جديدة</button></div>`;}
   const it=QUIZ[QZ.ord[QZ.i]];
-  const opts=it[1].map((o,k)=>{let c='opt';if(QZ.sel!=null){if(k===it[2])c+=' ok';else if(k===QZ.sel)c+=' no';}return `<button class="${c}" data-act="qzPick" data-k="${k}">${o}</button>`;}).join('');
+  const opts=it[1].map((o,k)=>{let c='opt';if(QZ.sel!=null){if(k===it[2])c+=' ok';else if(k===QZ.sel)c+=' bad';}return `<button class="${c}" data-act="qzPick" data-k="${k}">${o}</button>`;}).join('');
   return `<div class="card stack" style="gap:12px"><div class="row between"><span class="sub">سؤال ${ar(QZ.i+1)} من ${ar(QZ.ord.length)}</span><span class="sub">الدرجة ${ar(QZ.score)}</span></div><h2 style="font-size:20px">${it[0]}</h2><div class="stack" style="gap:8px">${opts}</div>${QZ.sel!=null?`<div class="row between"><b style="color:${QZ.sel===it[2]?'var(--good)':'#C62828'}">${QZ.sel===it[2]?'أحسنت':'الجواب الصحيح: '+it[1][it[2]]}</b><button class="btn" data-act="qzNext">${QZ.i>=QZ.ord.length-1?'النتيجة':'التالي'}</button></div>`:''}</div>`;
 }
 function awareView(){
@@ -851,7 +1017,7 @@ function storyRender(){
   <div class="sh"><span>${s.title}</span><button data-act="storyClose" aria-label="إغلاق">${ic('close').replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"')}</button></div>
   <div class="body">${storyCard(card,s)}<div class="tz"><button data-act="storyPrev" aria-label="السابق"></button><button data-act="storyNext" aria-label="التالي"></button></div></div>
   ${card.k==='cta'?`<button class="btn cta" data-act="storyGo" data-go="${card.go}">${card.btn}</button>`:''}`;
-  const a=$('.segs i.a b',d);if(a)a.addEventListener('animationend',storyNext);
+  fixDigits(d);const a=$('.segs i.a b',d);if(a)a.addEventListener('animationend',storyNext);
   const tz=$('.tz',d);let hold;
   const pause=()=>d.classList.add('paused'),res=()=>d.classList.remove('paused');
   tz.addEventListener('pointerdown',pause);tz.addEventListener('pointerup',res);tz.addEventListener('pointerleave',res);tz.addEventListener('pointercancel',res);
@@ -861,7 +1027,14 @@ function storyPrev(){if(SS.i>0)SS.i--;storyRender();}
 function storyClose(){const d=$('#story');if(d)d.remove();SS.id=null;}
 
 /* ============ settings ============ */
-const SKINS=[['emerald','زمردي','#0B7F70','#2BC2AC','#A8730F','#E3B04B'],['sapphire','ياقوتي','#1D5FD1','#7DB0FF','#A8730F','#E3B04B'],['gold','ذهبي','#9A6A00','#EBBB4F','#0B7F70','#2BC2AC'],['rose','وردي','#BE1860','#FF86B3','#A8730F','#E3B04B'],['plum','بنفسجي','#6A3FC8','#B9A1FF','#A8730F','#E3B04B'],['graphite','رمادي','#34495E','#A9BFD0','#A8730F','#E3B04B']];
+const SKINS=[
+['kiswa','كسوة وذهب','#8C6516','#E3B04B','#B8892B','#E3B04B',['#F5F0E5','#FFFDF8','#ECE4D1','#DED3B9','#1B1710','#6B6048'],'#1A1203',['#0C0E11','#161A1F','#20252C','#2C323B','#F2ECDD','#A59F8F']],
+['emerald','زمردي','#0B7F70','#2BC2AC','#A8730F','#E3B04B',null,'#04201B',null],
+['sapphire','ياقوتي','#1D5FD1','#7DB0FF','#A8730F','#E3B04B',null,'#08121F',null],
+['dune','كثيب','#A8501E','#F0A070','#8A6A1F','#E3B04B',['#F7F0E8','#FFFCF8','#EFE3D4','#E2D2BC','#241A12','#76645A'],'#2A1305',['#14100D','#1E1814','#2A221C','#3A2F27','#F4EBE2','#B3A598']],
+['rose','وردي','#BE1860','#FF86B3','#A8730F','#E3B04B',null,'#2A0714',null],
+['plum','بنفسجي','#6A3FC8','#B9A1FF','#A8730F','#E3B04B',null,'#150A30',null],
+['graphite','رمادي','#34495E','#A9BFD0','#A8730F','#E3B04B',null,'#08121F',null]];
 const QFONTS={sch:"'Scheherazade New','Amiri Quran',serif",amiri:"'Amiri Quran','Scheherazade New',serif",naskh:"'Noto Naskh Arabic','Amiri Quran',serif"};
 function isDark(){const t=document.documentElement.dataset.theme;return t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);}
 function haramSVG(){
@@ -872,11 +1045,20 @@ function haramSVG(){
 }
 const patternSVG=()=>`<svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="pp" width="64" height="64" patternUnits="userSpaceOnUse"><g transform="translate(9 9) scale(.46)" fill="currentColor"><path d="M50 3 61 22 82 18 78 39 97 50 78 61 82 82 61 78 50 97 39 78 18 82 22 61 3 50 22 39 18 18 39 22z"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>`;
 function applyLook(){
-  const r=document.documentElement.style,sk=SKINS.find(x=>x[0]===S.skin)||SKINS[0],d=isDark();
-  r.setProperty('--accent',d?sk[3]:sk[2]);r.setProperty('--gold',d?sk[5]:sk[4]);r.setProperty('--accent-ink',d?'#08121F':'#FFFFFF');
+  const root=document.documentElement,r=root.style;
+  const want=S.theme==='light'||S.theme==='dark'?S.theme:'';
+  if((root.dataset.theme||'')!==want){if(want)root.dataset.theme=want;else delete root.dataset.theme;}
+  const sk=SKINS.find(x=>x[0]===S.skin)||SKINS[0],d=isDark();
+  r.setProperty('--accent',d?sk[3]:sk[2]);r.setProperty('--gold',d?sk[5]:sk[4]);r.setProperty('--accent-ink',d?sk[7]:'#FFFFFF');
+  const bg=d?sk[8]:sk[6];
+  ['--bg','--surface','--surface2','--line','--ink','--muted'].forEach((p,i)=>bg?r.setProperty(p,bg[i]):r.removeProperty(p));
+  r.setProperty('--paper',d?'#171510':'#F8F0DA');r.setProperty('--paper2',d?'#211D13':'#EFE2BF');r.setProperty('--pink',d?'#EFE4C6':'#2A2112');
+  r.setProperty('--pgold',d?'#D8AE55':'#B8892B');r.setProperty('--pteal',d?'#4FB7A4':'#1F6F62');
   r.setProperty('--f-quran',QFONTS[S.qf]||QFONTS.sch);
-  const app=$('#app');if(app)app.dataset.bg=S.bg;
-  const b=$('#bgart');if(b)b.innerHTML=S.bg==='haram'?haramSVG():S.bg==='pattern'?patternSVG():'';
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg?bg[0]:(d?'#0A111E':'#EDF1F5');
+  const ph=S.bg==='haram'?photoURL():null;
+  const app=$('#app');if(app)app.dataset.bg=ph?'photo':S.bg;
+  const b=$('#bgart');if(b)b.innerHTML=ph?`<div class="ph" style="background-image:url('${ph}')"></div>`:S.bg==='haram'?haramSVG():S.bg==='pattern'?patternSVG():'';
 }
 try{new MutationObserver(applyLook).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyLook);}catch(e){}
 
@@ -910,11 +1092,17 @@ async function showN(title,body){
 
 function settingsSheet(confirm=false){
   const bgs=[['haram','الحرم'],['pattern','زخرفة'],['none','بدون']];
+  const th=[['auto','تلقائي'],['light','فاتح'],['dark','داكن']];
+  const ch=(act,list,cur)=>`<div class="chips">${list.map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
   openSheet(`<h2>الإعدادات</h2>
   <div class="sect">المظهر</div>
-  <div class="fld">اللون<div class="row" style="gap:8px;flex-wrap:wrap">${SKINS.map(k=>`<button class="sw" data-act="setSkin" data-v="${k[0]}" aria-pressed="${S.skin===k[0]}" aria-label="${k[1]}" style="background:${isDark()?k[3]:k[2]}"></button>`).join('')}</div></div>
-  <div class="fld">خلفية الصفحات<div class="chips">${bgs.map(([k,l])=>`<button class="chip" data-act="setBg" data-v="${k}" aria-pressed="${S.bg===k}">${l}</button>`).join('')}</div></div>
-  <div class="fld">خط القرآن والأذكار<div class="chips">${[['sch','شهرزاد'],['amiri','أميري'],['naskh','نسخ']].map(([k,l])=>`<button class="chip" data-act="setQf" data-v="${k}" aria-pressed="${S.qf===k}">${l}</button>`).join('')}</div></div>
+  <div class="fld">الوضع${ch('setTheme',th,S.theme||'auto')}</div>
+  <div class="fld">اللون<div class="row" style="gap:10px;flex-wrap:wrap">${SKINS.map(k=>`<button class="sw" data-act="setSkin" data-v="${k[0]}" aria-pressed="${S.skin===k[0]}" aria-label="${k[1]}" style="background:linear-gradient(135deg,${isDark()?k[3]:k[2]} 55%,${isDark()?k[5]:k[4]} 55%)"></button>`).join('')}</div></div>
+  <div class="fld">خلفية الصفحات${ch('setBg',bgs,S.bg)}</div>
+  <div class="fld">صورة الحرم<span class="sub">${USERPH?'صورتك تظهر الآن خلف القوائم بشفافية.':SITEPH?'صورة الحرم الخاصة بالموقع تظهر خلف القوائم.':'اختر صورة للحرم من جهازك لتظهر خلف القوائم بشفافية جميلة.'}</span>
+   <div class="row" style="gap:8px"><label class="btn soft" style="flex:1;cursor:pointer">${ic('camera').replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"')} اختر صورة<input type="file" id="phIn" accept="image/*" hidden></label>${USERPH?'<button class="btn ghost" data-act="photoClear">إزالة</button>':''}</div></div>
+  <div class="fld">الأرقام${ch('setDg',[['w','<bdi dir="ltr">1 2 3</bdi>'],['a','<span data-keep>٠ ١ ٢ ٣</span>']],S.dg)}</div>
+  <div class="fld">خط القرآن والأذكار${ch('setQf',[['sch','شهرزاد'],['amiri','أميري'],['naskh','نسخ']],S.qf)}</div>
   <div class="sect">المواقيت</div>
   <label class="fld">المدينة<select id="setCity">${CITIES.map(c=>`<option value="${c[0]}" ${c[0]===S.city?'selected':''}>${c[1]}</option>`).join('')}</select></label>
   <label class="fld">طريقة الحساب<select id="setMethod">${METHODS.map(m=>`<option value="${m[0]}" ${m[0]===S.method?'selected':''}>${m[1]}</option>`).join('')}</select></label>
@@ -925,19 +1113,26 @@ function settingsSheet(confirm=false){
   <p class="sub">يصلك إشعار على الجوال أو الكمبيوتر عند دخول الوقت. ثبّت الموقع كتطبيق (من قائمة المتصفح: تثبيت التطبيق) وأبقه شغّالاً في الخلفية ليصلك التنبيه. التنبيه بعد إغلاقه تماماً وبصوت الأذان يحتاج تطبيق أندرويد مستقل.</p>
   ${S.notif?'<button class="btn soft" data-act="notifTest">تنبيه تجريبي</button>':''}
   <div class="sect">البيانات والمصادر</div>
-  <p class="sub">بياناتك (الختمة والعلامات والسجل) محفوظة في هذا المتصفح على هذا الجهاز فقط. نص القرآن بالرسم العثماني من مشروع تنزيل (tanzil.net). حساب المواقيت بمكتبة Adhan. الخطوط: كايرو وشهرزاد الجديد وأميري قرآن ونوتو نسخ (رخصة OFL). رسم الحرم في الخلفية تصميم أصلي للتطبيق.</p>
+  <p class="sub">بياناتك (الختمة والعلامات والسجل) محفوظة في هذا المتصفح على هذا الجهاز فقط. نص القرآن بالرسم العثماني من مشروع تنزيل (tanzil.net). التلاوات من mp3quran.net. حساب المواقيت بمكتبة Adhan. الخطوط: كايرو وشهرزاد الجديد وأميري قرآن ونوتو نسخ (رخصة OFL). الشعار ورسم الحرم تصميم أصلي للتطبيق.</p>
   ${confirm?`<button class="btn" style="background:#B3261E;color:#fff" data-act="wipeYes">تأكيد حذف كل بياناتي</button>`:`<button class="btn ghost" data-act="wipe">حذف بياناتي</button>`}
   <button class="btn soft" data-act="sheetClose">إغلاق</button>`);
 }
 
 /* ============ render & events ============ */
-const TABS=[['home','الرئيسية','home'],['mushaf','المصحف','book'],['prayer','الصلاة','moon'],['azkar','الأذكار','heart'],['aware','توعية','play']];
-function renderTabs(){$('#tabs').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab" data-v="${k}" ${U.tab===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg>${l}</button>`).join('');}
+const TABS=[['home','الرئيسية','home'],['mushaf','المصحف','book'],['prayer','الصلاة','moon'],['azkar','الأذكار','heart'],['aware','توعية','play'],['more','المزيد','grid']];
+function renderTabs(){
+  const nav=$('#tabs');
+  if(!nav.firstChild)nav.innerHTML='<i class="ind"></i>'+TABS.map(([k,l,i])=>`<button data-act="tab" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg>${l}</button>`).join('');
+  nav.style.setProperty('--k',TABS.findIndex(t=>t[0]===U.tab));
+  $$('button',nav).forEach(b=>{if(b.dataset.v===U.tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+}
 let lastSig='';
-function render(keepScroll){
+function render(keepScroll,anim){
   const m=$('#main');const y=keepScroll?m.scrollTop:0;
   const v=U.tab;
-  m.innerHTML=v==='home'?(Q||!S.kh?homeView():homeView()):v==='mushaf'?mushafView():v==='prayer'?prayerView():v==='azkar'?azkarView():awareView();
+  m.innerHTML=v==='home'?homeView():v==='mushaf'?mushafView():v==='prayer'?prayerView():v==='azkar'?azkarView():v==='more'?moreView():awareView();
+  fixDigits(m);
+  if(!keepScroll||anim)stagger(m);
   m.scrollTop=y;renderTabs();tick(true);
 }
 function tick(force){
@@ -947,15 +1142,15 @@ function tick(force){
   lastSig=st.sig;
   const cd=$('#cd');if(cd){let s=Math.max(0,Math.round((st.next[1]-new Date())/1000));const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;cd.innerHTML='بعد <bdi dir="ltr">'+ar(`${pad(h)}:${pad(mi)}:${pad(se)}`)+'</bdi>';}
 }
-setInterval(()=>tick(false),1000);
+setInterval(()=>{tick(false);slpTick();},1000);
 
 document.addEventListener('click',e=>{
   const ay=e.target.closest('.ay');if(ay&&$('#reader')&&!$('#sheetbd')){if(S.hifz){ay.classList.toggle('rev');return;}ayahSheet(+ay.dataset.g);return;}
   const pb=e.target.closest('#mpbar');if(pb&&AU.duration){const r=pb.getBoundingClientRect();AU.currentTime=clamp((r.right-e.clientX)/r.width)*AU.duration;return;}
   const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset;
   switch(d.act){
-  case 'tab':U.tab=d.v;if(d.sub)U.azk=d.sub;closeSheet();render();break;
-  case 'seg':U[d.g]=d.v;render(true);break;
+  case 'tab':if(d.v==='more'&&U.tab==='more')U.more=null;U.tab=d.v;if(d.sub)U.azk=d.sub;closeSheet();render();break;
+  case 'seg':U[d.g]=d.v;render(true,true);break;
   case 'settings':settingsSheet();break;
   case 'sheetClose':closeSheet();break;
   case 'openS':closeSheet();openReader(+d.s,+d.a);break;
@@ -984,10 +1179,10 @@ document.addEventListener('click',e=>{
   case 'pray':{const l=logOf();l.p[d.k]=l.p[d.k]?0:1;save();render(true);break;}
   case 'azFlag':{const l=logOf();l[d.k]=l[d.k]?0:1;save();render(true);break;}
   case 'copyVod':{const day=Math.floor(Date.parse(todayKey())/864e5);const r=VOD[day%VOD.length];copyText(`${refPlain(r)} (${refLabel(...r)})`);break;}
-  case 'azSet':U.azSet=d.v;render(true);break;
+  case 'azSet':U.azSet=d.v;render(true,true);break;
   case 'azTap':{const set=U.azSet,i=+d.i,it=AZ[set].items[i];const c=azCount(set,i);if(c<it.c)azSetCount(set,i,c+1);render(true);if(azCount(set,i)>=it.c)try{navigator.vibrate&&navigator.vibrate(15);}catch(e){}break;}
   case 'azReset':{S.az[todayKey()]=S.az[todayKey()]||{};S.az[todayKey()][U.azSet]=[];logOf()[U.azSet]=0;save();render(true);break;}
-  case 'duaCat':U.duaCat=+d.v;render(true);break;
+  case 'duaCat':U.duaCat=+d.v;render(true,true);break;
   case 'copyDua':{const it=DUAS[+d.c].items[+d.i];copyText(it.r?refPlain(it.r):it.t);break;}
   case 'tasSel':S.tas.sel=d.v;save();render(true);break;
   case 'tasTgt':S.tas.tgt=+d.v;save();render(true);break;
@@ -1001,19 +1196,29 @@ document.addEventListener('click',e=>{
   case 'playS':loadRec().then(()=>{if(RECERR){toast('تعذر تحميل الأصوات، تحتاج إنترنت والموقع المستقل');return;}curRec();playSurah(+d.s);});break;
   case 'playN':playSurah(+d.s);render(true);break;
   case 'recSheet':recSheet();break;
-  case 'recFilter':U.recAll=d.v==='all';recSheet();break;
+  case 'recFilter':U.recF=d.v;recSheet();break;
   case 'pickRec':{const r=REC.find(x=>String(x.id)===d.id);if(r){S.rec={id:r.id,mi:bestMo(r)};save();}closeSheet();render(true);break;}
   case 'recRetry':RECERR=null;REC=null;render(true);break;
   case 'mpToggle':AU.paused?AU.play().catch(()=>{}):AU.pause();break;
   case 'mpNext':stepSurah(1);break;
   case 'mpPrev':stepSurah(-1);break;
   case 'mpClose':AU.pause();PL={s:0,rec:''};renderMini();render(true);break;
+  case 'moreGo':{const v=d.v;if(v==='quiz'){U.tab='aware';QZ=newQuiz();U.more=null;}else if(v==='share'){const u=location.href.split('#')[0].split('?')[0];if(navigator.share)navigator.share({title:'ورد',text:'ورد: مصحف وختمة ومواقيت صلاة وأذكار',url:u}).catch(()=>{});else copyText(u);break;}else if(v==='set'){settingsSheet();break;}else{U.tab='more';U.more=v;if(v==='cal')U.calOff=0;}closeSheet();render();break;}
+  case 'moreBack':U.more=null;render();break;
+  case 'calNav':U.calOff=+d.d?(U.calOff||0)+(+d.d):0;render(true,true);break;
+  case 'setTheme':S.theme=d.v;save();applyLook();settingsSheet();break;
+  case 'setDg':S.dg=d.v;save();applyLook();settingsSheet();render(true);break;
+  case 'photoClear':clearPhoto();break;
+  case 'favRec':{const id=isNaN(+d.id)?d.id:+d.id;const i=S.fav.indexOf(id);if(i>=0)S.fav.splice(i,1);else S.fav.push(id);save();render(true);break;}
+  case 'repT':S.rep=S.rep==='one'?'off':'one';save();toast(S.rep==='one'?'ستتكرر السورة الحالية':'تم إيقاف التكرار');render(true);break;
+  case 'sleep':setSleep(+d.m);toast(+d.m?'سيتوقف التشغيل بعد '+ar(+d.m)+' دقيقة':'تم إيقاف المؤقت');render(true);break;
   case 'wipe':settingsSheet(true);break;
-  case 'wipeYes':try{localStorage.removeItem(KEY);}catch(e){}S=DEF();closeSheet();TM=null;applyLook();render();toast('تم حذف البيانات');break;
+  case 'wipeYes':try{localStorage.removeItem(KEY);localStorage.removeItem(PHK);}catch(e){}USERPH=null;S=DEF();closeSheet();TM=null;applyLook();render();toast('تم حذف البيانات');break;
   }
 });
 document.addEventListener('change',e=>{
   const id=e.target.id;
+  if(id==='phIn'){setPhoto(e.target.files&&e.target.files[0]);return;}
   if(id==='recMo'){S.rec.mi=+e.target.value;save();render(true);return;}
   if(id==='setCity'){S.city=e.target.value;S.method=cityObj().method;TM=null;save();settingsSheet();render(true);}
   else if(id==='setMethod'){S.method=e.target.value;TM=null;save();render(true);}
@@ -1023,6 +1228,8 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{
   if(e.target.id==='recq'){const l=$('#reclist');if(l&&REC)l.innerHTML=recList(e.target.value);return;}
   if(e.target.id==='fsr'){S.fs=+e.target.value;save();const r=$('#reader');if(r)r.style.setProperty('--fs',S.fs);const pv=$('#prev');if(pv)pv.style.fontSize=S.fs+'px';return;}
+  if(e.target.id==='nq'){U.nq=e.target.value;const r=$('#nres');if(r){r.innerHTML=namesGrid();fixDigits(r);}return;}
+  if(e.target.dataset&&e.target.dataset.zk){S.zk=S.zk||{};S.zk[e.target.dataset.zk]=e.target.value;save();const z=$('#zres');if(z){z.innerHTML=zakatRes();fixDigits(z);}return;}
   if(e.target.id==='q'){U.q=e.target.value;const r=$('#res');if(r)r.innerHTML=resultsHTML();}
 });
 document.addEventListener('keydown',e=>{
@@ -1033,14 +1240,16 @@ document.addEventListener('keydown',e=>{
 /* ============ audio: needs a normal website (works on GitHub Pages) ============ */
 const AU=new Audio();AU.preload='none';
 const nk=t=>norm(t).replace(/\s+/g,'');
-const SAUDI_TOK=['السديس','الشريم','المعيقلي','الغامدي','القطامي','الدوسري','الجهني','البدير','الحذيفي','الثبيتي','عبدالمحسن','بليلة','خالدالجليل','محمدأيوب','علىجابر','عليجابر','أحمدالعجمي','عبداللهبصفر','المحيسني','إبراهيمالأخضر','أبوبكرالشاطري','إدريسأبكر','سلمانالعتيبي','عبدالعزيزالزهراني','بدرالتركي','عادلالكلباني','محمداللحيدان','عبدالرحمنالعوسي','صالحالصاهود'].map(nk);
+const SAUDI_TOK=['السديس','الشريم','المعيقلي','الغامدي','القطامي','الدوسري','الجهني','البدير','الحذيفي','الثبيتي','عبدالمحسن','بليلة','خالدالجليل','محمدأيوب','علىجابر','عليجابر','أحمدالعجمي','عبداللهبصفر','المحيسني','إبراهيمالأخضر','أبوبكرالشاطري','إدريسأبكر','سلمانالعتيبي','عبدالعزيزالزهراني','بدرالتركي','عادلالكلباني','محمداللحيدان','عبدالرحمنالعوسي','صالحالصاهود','القحطاني','الزامل','المهنا','المطرود','البراك','الجرمي','سحيم','القرشي','حنيف','سهلياسين','وديعاليمني','عبداللهالموسى','الماجد','العجمي','ماهر','الخليفي','التميمي','الشعلان','الوهبي','العبيكان','الفالح','الحارثي','الشمراني','الرفاعي'].map(nk);
 let REC=null,RECERR=null,PL={s:0,rec:''},recLoading=null;
 function loadRec(){
   if(REC)return Promise.resolve();
   if(recLoading)return recLoading;
   recLoading=(async()=>{
     try{
-      const r=await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar');if(!r.ok)throw new Error('http');
+      const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
+      const r=await fetch('https://www.mp3quran.net/api/v3/reciters?language=ar',{signal:ctl.signal});clearTimeout(to);
+      if(!r.ok)throw new Error('http');
       const j=await r.json();
       REC=(j.reciters||[]).map(x=>{
         const mo=(x.moshaf||[]).map(m=>({id:m.id,name:m.name||'',server:m.server,list:String(m.surah_list||'').split(',').map(Number).filter(n=>n>=1&&n<=114)})).filter(m=>m.server&&m.list.length);
@@ -1048,7 +1257,10 @@ function loadRec(){
       }).filter(x=>x.name&&x.mo.length);
       if(!REC.length)throw new Error('empty');
       RECERR=null;
-    }catch(e){REC=null;RECERR='تأكد من اتصالك بالإنترنت. الأصوات تعمل في الموقع المستقل، وقد تكون محجوبة داخل صفحات المعاينة.';}
+    }catch(e){
+      REC=FB.map((x,i)=>{const k=nk(x[0]);return{id:'fb'+i,name:x[0],k,saudi:SAUDI_TOK.some(t=>k.includes(t)),mo:[{id:0,name:'حفص عن عاصم · مرتل',server:x[1],list:Array.from({length:114},(_,j)=>j+1)}]};});
+      REC.fbMode=1;RECERR=null;
+    }
     recLoading=null;
   })();
   return recLoading;
@@ -1097,25 +1309,257 @@ function renderMini(){
 }
 AU.addEventListener('timeupdate',()=>{const f=$('#mpfill');if(f&&AU.duration)f.style.width=(AU.currentTime/AU.duration*100)+'%';});
 AU.addEventListener('play',renderMini);AU.addEventListener('pause',renderMini);
-AU.addEventListener('ended',()=>stepSurah(1));
+AU.addEventListener('ended',()=>{if(S.rep==='one'&&PL.s){AU.currentTime=0;AU.play().catch(()=>{});}else stepSurah(1);});
 AU.addEventListener('error',()=>{if(PL.s)toast('تعذر تحميل هذه السورة، جرّب قارئاً آخر');});
+
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
+
+/* ============ v3: logo, mushaf pages, more hub, motion ============ */
+Object.assign(ICON,{
+ grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M9 14.5h.01M12 14.5h.01M15 14.5h.01M9 17.5h.01M12 17.5h.01" stroke-width="2.4"/>',
+ names:'<path d="M12 3l2.1 4.6 5 .6-3.7 3.4 1 5-4.4-2.5-4.4 2.5 1-5L4.9 8.2l5-.6z"/><path d="M6 20.5h12"/>',
+ fast:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke-width="2"/>',
+ chart:'<path d="M5 20V11M11 20V4M17 20v-6M3 20.5h18"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+ camera:'<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+ timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/>',
+ repeat:'<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>',
+ starf:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="currentColor"/>',
+ star0:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
+ kaaba:'<path d="M4 8l8-3 8 3v11l-8 2-8-2z"/><path d="M4 8l8 3 8-3M12 11v10M4 12.5l8 3 8-3"/>',
+ dome:'<path d="M5 20v-6a7 7 0 0 1 14 0v6M3 20h18M12 7V2.5M10 14h4v6h-4z"/>',
+ heartf:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'
+});
+let LGN=0;
+function LOGO(){
+  const u='lg'+(++LGN);let p='',q='';
+  for(let i=0;i<8;i++)p+=`<path d="M0 -9C10 -19 10 -35 0 -45C-10 -35 -10 -19 0 -9z" transform="rotate(${i*45})" fill="url(#${u})"/>`;
+  for(let i=0;i<8;i++)q+=`<path d="M0 -7C5 -13 5 -21 0 -27C-5 -21 -5 -13 0 -7z" transform="rotate(${i*45+22.5})" fill="#FFF6DC" opacity=".93"/>`;
+  return `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3A0"/><stop offset="1" stop-color="#C08A22"/></linearGradient></defs><g transform="translate(50 50)">${p}${q}<circle r="5.5" fill="#C08A22"/><circle r="2.6" fill="#FFF6DC"/></g></svg>`;
+}
+const CORNER=c=>`<svg class="cn ${c}" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 41V15A12 12 0 0 1 15 3h26"/><path d="M9 41V19a10 10 0 0 1 10-10h22" opacity=".5"/><path d="M16 16l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg>`;
+const ORN='<svg class="orn" viewBox="0 0 220 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 8h84M132 8h84" stroke-width="1.2"/><path d="M110 1l6 7-6 7-6-7z" fill="currentColor" stroke="none"/><circle cx="96" cy="8" r="2.2" fill="currentColor" stroke="none"/><circle cx="124" cy="8" r="2.2" fill="currentColor" stroke="none"/></svg>';
+const mpage=(inner,head)=>`<section class="mpage">${['tl','tr','bl','br'].map(CORNER).join('')}${head?`<div class="mhead"><div class="bsm2">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>${ORN}<h2>${head}</h2></div>`:''}<div class="mrows">${inner}</div></section>`;
+
+/* digits: western by default, Arabic-Indic on request */
+const AIN='٠١٢٣٤٥٦٧٨٩';
+function fixDigits(root){
+  if(S.dg==='a'||!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];let n;
+  while((n=w.nextNode()))if(/[٠-٩٪٬]/.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest('[data-keep]')))L.push(n);
+  L.forEach(t=>{t.nodeValue=t.nodeValue.replace(/[٠-٩]/g,d=>AIN.indexOf(d)).replace(/٪/g,'%').replace(/٬/g,',');});
+}
+const num=v=>parseFloat(String(v).replace(/[٠-٩]/g,d=>AIN.indexOf(d)).replace(/٫/g,'.').replace(/[,،\s]/g,''))||0;
+const fmtN=n=>ar(Number(n).toLocaleString('en-US',{maximumFractionDigits:2}));
+
+/* background photo: the site's own haram.jpg, or one the person picks */
+const PHK='wird-photo';let USERPH=null,SITEPH=false;
+try{USERPH=localStorage.getItem(PHK);}catch(e){}
+const photoURL=()=>USERPH||(SITEPH?'haram.jpg':null);
+(function(){try{const im=new Image();im.onload=()=>{SITEPH=true;applyLook();};im.src='haram.jpg';}catch(e){}})();
+function setPhoto(file){
+  if(!file)return;const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{
+    const sc=Math.min(1,1100/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    try{const u=c.toDataURL('image/jpeg',.74);localStorage.setItem(PHK,u);USERPH=u;S.bg='haram';save();applyLook();settingsSheet();toast('تم وضع الصورة في الخلفية');}
+    catch(e){toast('الصورة كبيرة على المتصفح، جرّب صورة أصغر');}
+  };im.onerror=()=>toast('تعذر قراءة الصورة');im.src=fr.result;};
+  fr.readAsDataURL(file);
+}
+function clearPhoto(){USERPH=null;try{localStorage.removeItem(PHK);}catch(e){}applyLook();settingsSheet();}
+
+/* motion: stagger the children of a freshly rendered page */
+function stagger(root){
+  if(!root||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let i=0;const seen=new Set();
+  const add=el=>{if(seen.has(el))return;seen.add(el);el.classList.add('rv');el.style.setProperty('--i',Math.min(i++,13));};
+  $$(':scope > *, :scope > .stack > *',root).forEach(add);
+  $$('.mrows > .sr, .list > .li',root).slice(0,14).forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i++,15));});
+}
+const slpTick=()=>{const e=$('#slpv');if(e&&SLP.end){const m=Math.max(0,Math.ceil((SLP.end-Date.now())/60000));e.textContent='ينتهي بعد '+ar(m)+' دقيقة';}};
+
+/* ============ occasions & hijri calendar ============ */
+const HMN=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const WDN=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+const OCC=[
+[1,1,'رأس السنة الهجرية','بداية عام هجري جديد'],
+[1,9,'تاسوعاء','يُستحب صيامه مع عاشوراء'],
+[1,10,'يوم عاشوراء','صيامه يكفّر سنة ماضية'],
+[9,1,'أول رمضان','شهر الصيام والقرآن'],
+[9,21,'العشر الأواخر','تحرَّ ليلة القدر في الليالي الوتر'],
+[9,27,'ليلة السابع والعشرين','من أرجى ليالي القدر، وتبدأ مساء اليوم السابق'],
+[10,1,'عيد الفطر','تقبّل الله طاعاتكم'],
+[10,2,'ست من شوال','ابدأ صيام الست بعد العيد'],
+[12,1,'العشر من ذي الحجة','أفضل أيام الدنيا'],
+[12,9,'يوم عرفة','صيامه يكفّر سنتين لغير الحاج'],
+[12,10,'عيد الأضحى','يوم النحر'],
+[12,11,'أيام التشريق','أيام أكل وشرب وذكر لله']];
+const HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+const t12=()=>Date.parse(todayKey()+'T12:00:00Z');
+function hinfo(t){const o={};try{HF.formatToParts(new Date(t+S.hijriAdj*864e5)).forEach(p=>{if(p.type==='day'||p.type==='month'||p.type==='year')o[p.type]=parseInt(p.value,10);});}catch(e){}return o;}
+let UPC=null,UPCk='';
+function upcoming(){
+  const k=todayKey()+S.hijriAdj;if(UPC&&UPCk===k)return UPC;
+  const t0=t12(),out=[];
+  for(let i=0;i<400;i++){const t=t0+i*864e5,h=hinfo(t);
+    OCC.forEach(o=>{if(o[0]===h.month&&o[1]===h.day)out.push({t,i,n:o[2],s:o[3],h});});
+    if(h.day===13)out.push({t,i,n:'الأيام البيضاء',s:'١٣ و١٤ و١٥ من الشهر الهجري',h,w:1});}
+  UPC=out;UPCk=k;return out;
+}
+const gdate=(t,o)=>new Intl.DateTimeFormat('ar-u-nu-'+NU(),Object.assign({timeZone:'UTC'},o||{weekday:'long',day:'numeric',month:'long'})).format(t);
+const whenTxt=i=>i===0?'اليوم':i===1?'غداً':i===2?'بعد يومين':i<=10?`بعد ${ar(i)} أيام`:`بعد ${ar(i)} يوماً`;
+function occCard(){
+  const u=upcoming().find(o=>!o.w);if(!u)return '';
+  return `<button class="card row occ" data-act="moreGo" data-v="cal" style="text-align:start;gap:14px"><span class="occd"><b>${ar(u.h.day)}</b><i>${HMN[u.h.month-1]}</i></span><span style="flex:1;min-width:0"><b>${u.n}</b><br><span class="sub">${whenTxt(u.i)} · ${u.s}</span></span>${ic('back')}</button>`;
+}
+function calView(){
+  const off=U.calOff||0,t0=t12(),now=hinfo(t0);let start=t0-(now.day-1)*864e5;
+  for(let k=0;k<Math.abs(off);k++){
+    if(off>0){start+=29*864e5;while(hinfo(start).day!==1)start+=864e5;}
+    else{start-=864e5;start-=(hinfo(start).day-1)*864e5;}
+  }
+  const h0=hinfo(start);let len=0;while(len<31&&(len===0||hinfo(start+len*864e5).day!==1))len++;
+  const lead=(new Date(start).getUTCDay()+1)%7;let cells='';
+  for(let i=0;i<lead;i++)cells+='<div class="cc e"></div>';
+  for(let d=1;d<=len;d++){
+    const t=start+(d-1)*864e5,isT=t===t0,fri=new Date(t).getUTCDay()===5;
+    const oc=OCC.some(o=>o[0]===h0.month&&o[1]===d)||(d>=13&&d<=15);
+    cells+=`<div class="cc ${isT?'t':''} ${fri?'f':''} ${oc?'o':''}"><b>${ar(d)}</b><small>${ar(new Date(t).getUTCDate())}</small></div>`;
+  }
+  const endT=start+(len-1)*864e5;
+  const gr=gdate(start,{month:'long',year:'numeric'})+(gdate(start,{month:'long'})!==gdate(endT,{month:'long'})?' – '+gdate(endT,{month:'long',year:'numeric'}):'');
+  const mine=OCC.filter(o=>o[0]===h0.month&&o[1]<=len).map(o=>`<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span><b>${o[2]}</b><br><span class="sub">${o[3]}</span></span><span class="pill2">${ar(o[1])} ${HMN[o[0]-1]}</span></div>`).join('');
+  const up=upcoming().filter(o=>!o.w).slice(0,6).map(o=>`<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span><b>${o.n}</b><br><span class="sub">${gdate(o.t)}</span></span><span class="pill2">${whenTxt(o.i)}</span></div>`).join('');
+  return `<div class="stack"><div class="card stack" style="gap:12px"><div class="row between"><button class="ibtn" data-act="calNav" data-d="-1" aria-label="الشهر السابق">${ic('back')}</button><div style="text-align:center"><h2>${HMN[h0.month-1]} ${ar(h0.year)} هـ</h2><span class="sub">${gr}</span></div><button class="ibtn" data-act="calNav" data-d="1" aria-label="الشهر التالي" style="transform:scaleX(-1)">${ic('back')}</button></div>
+  <div class="calg">${WDN.map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div>
+  <div class="row between"><span class="sub">الرقم الكبير هجري والصغير ميلادي · النقطة الذهبية مناسبة</span>${off?'<button class="btn soft" data-act="calNav" data-d="0" style="min-height:34px;padding:2px 14px">اليوم</button>':''}</div></div>
+  ${mine?`<div class="card"><h2 style="margin-bottom:4px">مناسبات هذا الشهر</h2>${mine}</div>`:''}
+  <div class="card"><h2 style="margin-bottom:4px">المناسبات القادمة</h2>${up}</div></div>`;
+}
+
+/* ============ 99 names ============ */
+const NAMES=[['الرحمن','واسع الرحمة بجميع خلقه'],['الرحيم','المنعم برحمته على المؤمنين'],['الملك','المالك لكل شيء المتصرف فيه'],['القدوس','المنزّه عن كل نقص وعيب'],['السلام','السالم من كل عيب'],['المؤمن','المصدّق لرسله والمؤمّن لعباده'],['المهيمن','الرقيب الشاهد على كل شيء'],['العزيز','الغالب الذي لا يُغلب'],['الجبار','القاهر الذي يجبر الكسير'],['المتكبر','المتعالي عن صفات الخلق'],['الخالق','المقدّر للأشياء ومبدعها'],['البارئ','الموجد للخلق بلا مثال سابق'],['المصور','الذي صوّر المخلوقات كما شاء'],['الغفار','كثير المغفرة للذنوب'],['القهار','الغالب لكل شيء'],['الوهاب','كثير العطايا بلا عوض'],['الرزاق','المتكفل بأرزاق الخلق'],['الفتاح','يفتح أبواب الرحمة والرزق والحكم'],['العليم','المحيط علمه بكل شيء'],['القابض','يقبض الأرزاق والأرواح بحكمته'],['الباسط','يوسّع الرزق لمن يشاء'],['الخافض','يخفض من يشاء بعدله'],['الرافع','يرفع من يشاء بفضله'],['المعز','يهب العزة لمن يشاء'],['المذل','يُذلّ من يشاء بعدله'],['السميع','يسمع كل صوت وإن خفي'],['البصير','يبصر كل شيء دقّ أو جلّ'],['الحكم','الفاصل بين الخلق بالحق'],['العدل','المنزّه عن الظلم'],['اللطيف','الرفيق بعباده، البالغ علمه الخفايا'],['الخبير','العالم ببواطن الأمور'],['الحليم','لا يعجّل بالعقوبة'],['العظيم','له العظمة في ذاته وصفاته'],['الغفور','كثير الستر والمغفرة'],['الشكور','يجزي القليل من العمل بالكثير'],['العلي','المتعالي فوق خلقه'],['الكبير','الأكبر من كل شيء'],['الحفيظ','يحفظ خلقه وأعمالهم'],['المقيت','المعطي أقوات الخلق'],['الحسيب','الكافي الذي يحاسب عباده'],['الجليل','ذو الجلال والعظمة'],['الكريم','كثير الخير والعطاء'],['الرقيب','المطّلع الذي لا يغفل'],['المجيب','يجيب دعاء من دعاه'],['الواسع','وسعت رحمته وعلمه كل شيء'],['الحكيم','يضع الأشياء في مواضعها'],['الودود','المحب لعباده الصالحين'],['المجيد','ذو المجد والكرم العظيم'],['الباعث','يبعث الخلق يوم القيامة'],['الشهيد','المطّلع على كل شيء'],['الحق','الثابت الذي لا شك في وجوده'],['الوكيل','المتكفل بشؤون عباده'],['القوي','كامل القدرة'],['المتين','شديد القوة لا يلحقه ضعف'],['الولي','ناصر المؤمنين ومتولي أمورهم'],['الحميد','المحمود في ذاته وأفعاله'],['المحصي','أحصى كل شيء عدداً'],['المبدئ','بدأ الخلق من العدم'],['المعيد','يعيد الخلق بعد الفناء'],['المحيي','يهب الحياة'],['المميت','يقدّر الموت على من يشاء'],['الحي','الحياة الكاملة التي لا تفنى'],['القيوم','القائم بنفسه المقيم لغيره'],['الواجد','الغني الذي لا يفتقر لشيء'],['الماجد','عظيم المجد والشرف'],['الواحد','المتفرّد في ذاته وصفاته'],['الأحد','الذي لا شريك له ولا مثيل'],['الصمد','يُقصد في الحوائج وهو غني عن الخلق'],['القادر','لا يعجزه شيء'],['المقتدر','بالغ القدرة'],['المقدم','يقدّم من يشاء بحكمته'],['المؤخر','يؤخّر من يشاء بحكمته'],['الأول','الذي ليس قبله شيء'],['الآخر','الذي ليس بعده شيء'],['الظاهر','الذي ليس فوقه شيء'],['الباطن','الذي ليس دونه شيء'],['الوالي','المالك المتصرف في الخلق'],['المتعالي','المنزّه عن صفات النقص'],['البر','كثير الإحسان إلى عباده'],['التواب','يقبل توبة التائبين'],['المنتقم','يعاقب من يستحق العقوبة'],['العفو','يمحو الذنوب ويتجاوز عنها'],['الرؤوف','شديد الرحمة والرأفة'],['مالك الملك','يتصرف في ملكه كيف يشاء'],['ذو الجلال والإكرام','صاحب العظمة والفضل'],['المقسط','العادل في حكمه'],['الجامع','يجمع الخلق ليوم الحساب'],['الغني','لا يحتاج إلى أحد'],['المغني','يُغني من يشاء من عباده'],['المانع','يمنع ما يشاء بحكمته'],['الضار','يقدّر الضرّ على من يشاء بحكمته'],['النافع','يقدّر النفع لمن يشاء'],['النور','منوّر السماوات والأرض وهادي القلوب'],['الهادي','يهدي من يشاء إلى الحق'],['البديع','مبدع الخلق على غير مثال'],['الباقي','الدائم الذي لا يفنى'],['الوارث','يبقى بعد فناء الخلق'],['الرشيد','يرشد الخلق إلى ما فيه صلاحهم'],['الصبور','لا يعاجل العصاة بالعقوبة']];
+function namesGrid(){
+  const f=norm(U.nq||'');
+  const a=NAMES.map((x,i)=>[i,x]).filter(([i,x])=>!f||norm(x[0]).includes(f)||norm(x[1]).includes(f));
+  return a.map(([i,x])=>`<div class="nc"><span class="n">${ar(i+1)}</span><div class="nm">${x[0]}</div><div class="mn">${x[1]}</div></div>`).join('')||'<div class="empty">لا نتائج</div>';
+}
+function namesView(){
+  return `<div class="stack"><div class="allah"><div class="nm">ٱللَّه</div><p>الاسم الجامع لكل الأسماء والصفات</p></div>
+  <label class="search" style="margin:0">${ic('search')}<input id="nq" type="search" placeholder="ابحث في الأسماء ومعانيها" value="${esc(U.nq||'')}" autocomplete="off"></label>
+  <p class="hint">«وَلِلَّهِ ٱلۡأَسۡمَآءُ ٱلۡحُسۡنَىٰ فَٱدۡعُوهُ بِهَا» — ${refLabel(7,180)}</p>
+  <div class="ngrid" id="nres">${namesGrid()}</div></div>`;
+}
+
+/* ============ zakat ============ */
+function zakatRes(){
+  const z=S.zk||{};const price=num(z.price),gold=num(z.gold),cash=num(z.cash),trade=num(z.trade),debt=num(z.debt);
+  const total=cash+gold*price+trade-debt;const nisab=85*price;
+  if(!price)return `<div class="zres"><span>أدخل سعر جرام الذهب (عيار ٢٤) ليُحسب النصاب</span></div>`;
+  const due=total>=nisab&&total>0;
+  return `<div class="zres"><span>إجمالي المال الخاضع للزكاة: ${fmtN(Math.max(0,total))}</span><br><span>النصاب (٨٥ جرام ذهب): ${fmtN(nisab)}</span><div class="big">${due?fmtN(total*0.025):'لا زكاة'}</div><span>${due?'مقدار الزكاة (٢٫٥٪)':'المال لم يبلغ النصاب'}</span></div>`;
+}
+function zakatView(){
+  const z=S.zk||{};const f=(k,l,ph)=>`<label class="zin">${l}<input type="text" inputmode="decimal" data-zk="${k}" placeholder="${ph||'0'}" value="${esc(z[k]||'')}" autocomplete="off"></label>`;
+  return `<div class="stack"><div class="card stack">${f('price','سعر جرام الذهب عيار ٢٤ بعملتك','مثلاً 300')}${f('cash','النقد والمدخرات والحسابات')}${f('gold','الذهب والمجوهرات المدّخرة (بالجرام)')}${f('trade','عروض التجارة (قيمة البضاعة)')}${f('debt','الديون الحالّة عليك')}</div>
+  <div id="zres">${zakatRes()}</div>
+  <p class="hint">تجب الزكاة إذا بلغ المال النصاب وحال عليه حَول هجري كامل. النصاب هنا بالذهب (٨٥ جراماً) والمقدار ربع العُشر. هذه حاسبة تقريبية، وللحالات الخاصة كالأسهم والعقارات والديون المؤجلة راجع أهل العلم أو جهة الفتوى في بلدك.</p></div>`;
+}
+
+/* ============ stats ============ */
+function statsView(){
+  const tk=Date.parse(todayKey());let total=0,days=[];
+  for(let i=6;i>=0;i--){const k=new Date(tk-i*864e5).toISOString().slice(0,10);const l=S.log[k];const n=l?Object.keys(l.p).filter(x=>l.p[x]).length:0;total+=n;days.push([k,n,i===0]);}
+  const wd=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+  const bars=days.map(([k,n])=>`<div><span>${ar(n)}</span><i class="${n?'':'z'}" style="height:${n?Math.max(8,n/5*100):0}%"></i><span>${wd[new Date(Date.parse(k+'T12:00:00Z')).getUTCDay()]}</span></div>`).join('');
+  const azd=Object.keys(S.log).filter(k=>S.log[k].am||S.log[k].pm).length;
+  const kh=S.kh,tasT=Object.values(S.tas.cnt||{}).reduce((a,b)=>a+b,0);
+  return `<div class="stack"><div class="card stack"><div class="row between"><h2>صلواتك هذا الأسبوع</h2><span class="pill2">${ar(total)} من ٣٥</span></div><div class="bars">${bars}</div><p class="hint">تُحسب من علامات الصلاة التي تضعها في الرئيسية وصفحة الصلاة.</p></div>
+  <div class="grid2"><div class="card" style="text-align:center"><span class="sub">أيام الأذكار</span><div class="big2">${ar(azd)}</div></div><div class="card" style="text-align:center"><span class="sub">متتالية القراءة</span><div class="big2">${ar(khStreak())}</div></div>
+  <div class="card" style="text-align:center"><span class="sub">تقدم الختمة</span><div class="big2">${kh&&TOTAL?ar(Math.round(kh.ptr/TOTAL*100))+'%':'—'}</div></div><div class="card" style="text-align:center"><span class="sub">تسبيحات اليوم</span><div class="big2">${ar(tasT)}</div></div></div></div>`;
+}
+
+/* ============ fasting guide ============ */
+function nextWd(day){const t0=t12();const w=new Date(t0).getUTCDay();const i=(day-w+7)%7;return {i,t:t0+i*864e5};}
+function fastView(){
+  const U2=upcoming();const f=n=>U2.find(o=>o.n===n);
+  const mon=nextWd(1),thu=nextWd(4),m2=mon.i<=thu.i?mon:thu;
+  const wh=U2.find(o=>o.w),cards=[
+   ['الاثنين والخميس',{i:m2.i,t:m2.t},'«تُعرض الأعمال يوم الاثنين والخميس، فأحبّ أن يُعرض عملي وأنا صائم»','رواه الترمذي'],
+   ['الأيام البيض',wh,'ثلاثة أيام من كل شهر هجري: الثالث عشر والرابع عشر والخامس عشر. وصّى النبي ﷺ بصيام ثلاثة أيام من كل شهر.','متفق عليه، وتحديدها بالأيام البيض عند النسائي'],
+   ['يوم عرفة',f('يوم عرفة'),'«صيام يوم عرفة أحتسب على الله أن يكفّر السنة التي قبله والسنة التي بعده». وهو لغير الحاج، أما الحاج فيُفطر بعرفة.','رواه مسلم'],
+   ['يوم عاشوراء',f('يوم عاشوراء'),'«صيام يوم عاشوراء أحتسب على الله أن يكفّر السنة التي قبله». ويُستحب أن يُصام معه التاسع.','رواه مسلم'],
+   ['ست من شوال',f('ست من شوال'),'«من صام رمضان ثم أتبعه ستاً من شوال كان كصيام الدهر». ويجوز صيامها متفرقة أو متتابعة في شوال.','رواه مسلم'],
+   ['صيام داود',null,'يوم صيام ويوم فطر. «أحبّ الصيام إلى الله صيام داود، كان يصوم يوماً ويفطر يوماً».','متفق عليه']];
+  const html=cards.map(([n,o,t,s])=>`<article class="card stack fcard" style="gap:8px"><div class="row between"><h3>${n}</h3>${o?`<span class="pill2">${whenTxt(o.i)}</span>`:''}</div>${o?`<span class="sub">${gdate(o.t)}</span>`:''}<p class="hd2">${t}</p><span class="src">${s}</span></article>`).join('');
+  return `<div class="stack">${html}<article class="card stack fcard" style="gap:8px"><h3>أيام يُنهى عن صيامها</h3><p class="hd2">يوما العيدين (الفطر والأضحى)، وأيام التشريق الثلاثة بعد الأضحى إلا لمن لم يجد الهدي في الحج، وإفراد يوم الجمعة بالصوم دون يوم قبله أو بعده.</p><span class="src">متفق عليه ومسلم</span></article></div>`;
+}
+
+/* ============ the "more" hub ============ */
+const MORE=[
+ ['cal','التقويم والمناسبات','التاريخ الهجري وأقرب المناسبات','cal',['#0E5A52','#2BA394']],
+ ['names','أسماء الله الحسنى','٩٩ اسماً بمعانيها','names',['#5B3A8E','#9B7BD0']],
+ ['fast','دليل الصيام','النوافل وأقرب موعد لكل منها','fast',['#A5500A','#E8A04A']],
+ ['zakat','حاسبة الزكاة','احسب زكاة مالك بسهولة','calc',['#1E5AA8','#5FA3E6']],
+ ['stats','إحصائياتي','صلواتك وقراءتك هذا الأسبوع','chart',['#9D2B5B','#E47AA3']],
+ ['quiz','تحدي المعلومات','٥ أسئلة سريعة ممتعة','play',['#2F4858','#5E8CA5']],
+ ['share','شارك التطبيق','أرسله لمن تحب','share',['#2F6B3A','#7DB56A']],
+ ['set','الإعدادات','الألوان والخلفية والأرقام','gear',['#3E3A36','#8A8279']]];
+function moreView(){
+  if(U.more){
+    const t={cal:'التقويم والمناسبات',names:'أسماء الله الحسنى',fast:'دليل الصيام',zakat:'حاسبة الزكاة',stats:'إحصائياتي'}[U.more]||'';
+    const body=U.more==='cal'?calView():U.more==='names'?namesView():U.more==='fast'?fastView():U.more==='zakat'?zakatView():statsView();
+    return `<header class="subhd"><button class="ibtn" data-act="moreBack" aria-label="رجوع">${ic('back')}</button><h1>${t}</h1></header>${body}`;
+  }
+  return `<header class="hd"><h1>المزيد</h1><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header><div class="stack">
+  <div class="hubhero">${LOGO()}<div><h2>ورد</h2><p>وردك اليومي مع القرآن والذكر. كل ما تحتاجه في مكان واحد.</p></div></div>
+  <div class="mgrid">${MORE.map(([k,n,s,i,c])=>`<button class="mt2" data-act="moreGo" data-v="${k}" style="--c1:${c[0]};--c2:${c[1]}"><svg class="big" viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg><b>${n}</b><span>${s}</span></button>`).join('')}</div></div>`;
+}
+
+/* ============ listening: avatars, favourites, sleep timer ============ */
+const FB=[['ياسر الدوسري','https://server11.mp3quran.net/yasser/'],['ناصر القطامي','https://server6.mp3quran.net/qtm/'],['عبدالرحمن السديس','https://server11.mp3quran.net/sds/'],['سعود الشريم','https://server7.mp3quran.net/shur/'],['ماهر المعيقلي','https://server12.mp3quran.net/maher/'],['سعد الغامدي','https://server7.mp3quran.net/s_gmd/'],['علي الحذيفي','https://server9.mp3quran.net/hthfi/'],['صلاح البدير','https://server6.mp3quran.net/s_bud/'],['عبدالله الجهني','https://server13.mp3quran.net/jhn/'],['محمد أيوب','https://server8.mp3quran.net/ayyub/'],['خالد الجليل','https://server10.mp3quran.net/jleel/'],['مشاري العفاسي','https://server8.mp3quran.net/afs/']];
+const PRIOR=['السديس','الدوسري','القطامي','الشريم','المعيقلي','الغامدي','الحذيفي','البدير','الجهني','الثبيتي','العجمي','المحيسني','أيوب','الجليل','القحطاني','الزامل'].map(nk);
+const FAMOUS=['العفاسي','الحصري','المنشاوي','عبدالباسط','الطبلاوي','البنا','الرفاعي','ياسرسلامة','الشاطري','مصطفىاسماعيل','محمودخليل','الأخضر','نعينع'].map(nk);
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h;};
+const shortName=n=>n.replace(/^(الشيخ|القارئ|الدكتور|د\.)\s*/,'').trim();
+const avatar=(n,cls='')=>`<span class="av ${cls}" style="--h:${hue(n)}">${esc(shortName(n).charAt(0))}</span>`;
+let SLP={end:0,h:null};
+function setSleep(m){clearTimeout(SLP.h);if(!m){SLP={end:0,h:null};return;}SLP={end:Date.now()+m*60000,m,h:setTimeout(()=>{AU.pause();SLP={end:0,h:null};toast('انتهى مؤقت النوم');if(U.tab==='mushaf')render(true);},m*60000)};}
+function featured(){
+  const sc=r=>{const i=PRIOR.findIndex(t=>r.k.includes(t));return i<0?99:i;};
+  const fav=REC.filter(r=>S.fav.includes(r.id));
+  const rest=REC.filter(r=>r.saudi&&!S.fav.includes(r.id)).sort((a,b)=>sc(a)-sc(b));
+  return fav.concat(rest).slice(0,16);
+}
 function listenView(){
   if(!Q)return qLoading();
   if(!REC&&!RECERR){loadRec().then(()=>{if(U.tab==='mushaf'&&U.mush==='listen')render(true);});return `<div class="empty">${star('spin')}<b>جاري تحميل القرّاء</b></div>`;}
   if(RECERR)return `<div class="card stack"><h2>تعذر تحميل القرّاء</h2><p class="sub">${RECERR}</p><button class="btn" data-act="recRetry">إعادة المحاولة</button></div>`;
-  const rc=curRec(),mo=curMo(rc);
-  const head=`<div class="card stack" style="gap:10px"><div class="row between"><div style="min-width:0"><span class="sub">القارئ</span><h2>${esc(rc.name)}</h2></div><button class="btn soft" data-act="recSheet">تغيير القارئ</button></div>${rc.mo.length>1?`<label class="fld">الرواية والنسخة<select id="recMo">${rc.mo.map((m,i)=>`<option value="${i}" ${m===mo?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>`:''}</div>`;
-  const rows=mo.list.map(n=>`<button class="li ${PL.s===n&&PL.rec===rc.name?'on':''}" data-act="playN" data-s="${n}"><span class="badge">${ar(n)}</span><span class="grow"><span class="nm">${esc(sname(n))}</span></span>${ic('playf').replace('<svg','<svg width="20" height="20" style="color:var(--accent)"')}</button>`).join('');
+  const rc=curRec(),mo=curMo(rc),fav=S.fav.includes(rc.id);
+  const feat=featured().map(r=>`<button class="fch" data-act="pickRec" data-id="${r.id}" aria-pressed="${r.id===rc.id}">${avatar(r.name)}<span class="t">${esc(shortName(r.name))}</span></button>`).join('');
+  const head=`<div class="card rcard stack" style="gap:12px"><div class="row" style="gap:12px">${avatar(rc.name,'lg')}<div style="min-width:0;flex:1"><span class="sub">القارئ</span><h2 class="ell">${esc(rc.name)}</h2></div><button class="ibtn" data-act="favRec" data-id="${rc.id}" aria-label="مفضلة" style="${fav?'color:var(--gold)':''}">${ic(fav?'starf':'star0')}</button></div>
+   <div class="chips" style="gap:2px">${feat}</div>
+   <div class="row" style="gap:8px"><button class="btn soft" data-act="recSheet" style="flex:1">${ic('search').replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"')} كل القرّاء</button><button class="chip" data-act="repT" aria-pressed="${S.rep==='one'}">${ic('repeat').replace('<svg','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"')} تكرار السورة</button></div>
+   ${rc.mo.length>1?`<label class="fld">الرواية والنسخة<select id="recMo">${rc.mo.map((m,i)=>`<option value="${i}" ${m===mo?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>`:''}
+   <div class="fld"><span>${ic('timer').replace('<svg','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"')} مؤقت النوم <span class="sub" id="slpv" style="margin-inline-start:6px"></span></span><div class="chips">${[[0,'بدون'],[15,'١٥ دقيقة'],[30,'٣٠ دقيقة'],[60,'ساعة']].map(([m,l])=>`<button class="chip" data-act="sleep" data-m="${m}" aria-pressed="${m?(SLP.end&&SLP.m===m):!SLP.end}">${l}</button>`).join('')}</div></div>
+   ${REC.fbMode?`<p class="hint">تعذر الاتصال بفهرس القرّاء الكامل، وهذه قائمة احتياطية قصيرة. <button class="btn soft" data-act="recRetry" style="min-height:30px;padding:0 12px">أعد المحاولة</button></p>`:''}</div>`;
+  const playing=!AU.paused;
+  const rows=mo.list.map(n=>{const on=PL.s===n&&PL.rec===rc.name;return `<button class="li ${on?'on':''}" data-act="playN" data-s="${n}"><span class="badge">${ar(n)}</span><span class="grow"><span class="nm">${esc(sname(n))}</span></span>${on?`<span class="eq ${playing?'':'off'}"><i></i><i></i><i></i></span>`:ic('playf').replace('<svg','<svg width="20" height="20" style="color:var(--accent)"')}</button>`;}).join('');
   return head+`<div class="list" style="margin-top:12px">${rows}</div>`;
 }
 function recList(q){
-  const f=nk(q);const a=REC.filter(r=>(U.recAll||r.saudi)&&(!f||r.k.includes(f))).slice(0,150);
-  return a.map(r=>`<button class="li" data-act="pickRec" data-id="${r.id}"><span class="grow"><span class="nm" style="font-size:18px">${esc(r.name)}</span></span>${S.rec.id===r.id?'<span class="badge">✓</span>':''}</button>`).join('')||'<div class="empty">لا نتائج</div>';
+  const f=nk(q),m=U.recF||'saudi';
+  const pass=r=>m==='all'||(m==='fav'&&S.fav.includes(r.id))||(m==='saudi'&&r.saudi)||(m==='famous'&&(r.saudi||FAMOUS.some(t=>r.k.includes(t))));
+  const a=REC.filter(r=>pass(r)&&(!f||r.k.includes(f))).slice(0,200);
+  return a.map(r=>`<button class="li" data-act="pickRec" data-id="${r.id}">${avatar(r.name)}<span class="grow"><span class="nm" style="font-size:18px">${esc(r.name)}</span></span>${S.fav.includes(r.id)?`<span style="color:var(--gold)">${ic('starf').replace('<svg','<svg width="18" height="18"')}</span>`:''}${S.rec.id===r.id?'<span class="badge">✓</span>':''}</button>`).join('')||'<div class="empty">لا نتائج</div>';
 }
 function recSheet(){
-  openSheet(`<h2>اختر القارئ</h2><div class="chips"><button class="chip" data-act="recFilter" data-v="saudi" aria-pressed="${!U.recAll}">مشايخ السعودية</button><button class="chip" data-act="recFilter" data-v="all" aria-pressed="${!!U.recAll}">كل القرّاء</button></div><label class="search" style="margin:0">${ic('search')}<input id="recq" type="search" placeholder="ابحث باسم القارئ" autocomplete="off"></label><div class="list" id="reclist">${recList('')}</div>`);
+  const m=U.recF||'saudi';
+  openSheet(`<h2>اختر القارئ</h2><div class="chips">${[['saudi','مشايخ السعودية'],['famous','الأشهر'],['fav','المفضلة'],['all','الكل']].map(([k,l])=>`<button class="chip" data-act="recFilter" data-v="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</div><label class="search" style="margin:0">${ic('search')}<input id="recq" type="search" placeholder="ابحث باسم القارئ" autocomplete="off"></label><div class="list" id="reclist">${recList('')}</div>`);
 }
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 
 /* ============ boot ============ */
 applyLook();render();scheduleNotif();
