@@ -445,6 +445,14 @@ body{background:var(--bg)}
 .rb{min-width:66px;padding:10px 6px 8px;border-radius:16px;background:rgba(255,255,255,.13);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(246,217,139,.35);text-align:center}
 .rb b{display:block;font:800 30px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:#FFE9A8}
 .rb span{font-size:12px;opacity:.85}
+.lgbox .logo,.hubhero .logo{animation:none}
+.mpage{background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(6px);box-shadow:0 0 0 1px color-mix(in srgb,var(--pgold) 70%,transparent),0 0 0 6px var(--bg),0 0 0 7px color-mix(in srgb,var(--pgold) 40%,transparent),0 22px 44px -14px rgba(0,0,0,.3)}
+.mpage::before{border:1.5px solid color-mix(in srgb,var(--pgold) 55%,transparent);outline:1px solid color-mix(in srgb,var(--pteal) 55%,transparent);outline-offset:3px}
+.cart{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pgold) 8%,transparent) 22%,color-mix(in srgb,var(--pgold) 8%,transparent) 78%,transparent);border-block:1.3px solid color-mix(in srgb,var(--pgold) 70%,transparent)}
+.cart::before,.cart::after{background:var(--pteal)}
+.sr{border-bottom:1px solid color-mix(in srgb,var(--pgold) 22%,transparent)}
+.oct::before{background:color-mix(in srgb,var(--pgold) 8%,var(--surface))}
+.mhead h2{color:var(--pgold)}
 </style>
 </head>
 <body>
@@ -472,11 +480,12 @@ const star=(cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" fill="currentCol
 
 /* ============ state ============ */
 const KEY='wird-v1';
-const DEF=()=>({city:'riyadh',method:'UmmAlQura',madhab:'shafi',hijriAdj:0,fs:32,kh:null,bm:[],last:null,log:{},az:{},tas:{sel:'s',cnt:{},tgt:33},skin:'kiswa',bg:'haram',rt:'auto',dg:'w',theme:'auto',fav:[],rep:'off',zk:{},v3:1,qf:'sch',hifz:0,notif:0,quiz:{best:0},rec:{id:null,mi:0}});
+const DEF=()=>({city:'riyadh',method:'UmmAlQura',madhab:'shafi',hijriAdj:0,fs:32,kh:null,bm:[],last:null,log:{},az:{},tas:{sel:'s',cnt:{},tgt:33},skin:'kiswa',tone:'auto',bg:'pattern',rt:'auto',dg:'w',theme:'auto',fav:[],rep:'off',zk:{},v3:1,v4:1,qf:'sch',hifz:0,notif:0,quiz:{best:0},rec:{id:null,mi:0}});
 let S=DEF();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 if(!S.v3){S.v3=1;S.skin='kiswa';S.dg='w';S.fav=S.fav||[];S.zk=S.zk||{};save();}
+if(!S.v4){S.v4=1;S.tone='auto';if(S.bg==='haram')S.bg='pattern';save();}
 const U={tab:'home',mush:'surah',azk:'az',azSet:'am',duaCat:0,q:'',more:null,calOff:0,nq:'',recF:'saudi'};
 
 /* ============ cities & prayer times ============ */
@@ -693,7 +702,7 @@ const STORIES=[
    {k:'ayah',h:'عقوق الوالدين ورفع الصوت عليهما',r:[17,23,23],t:'الحل: اعتذر لهما، وقل قولاً كريماً، وساعدهما في البيت.'},
    {k:'ayah',h:'باب التوبة مفتوح',r:[39,53,53]},
    {k:'cta',h:'ابدأ الآن',p:'أدعية المغفرة والتوبة جاهزة لك.',btn:'افتح أدعية المغفرة',go:'du'}]},
- {id:'kids',grp:'kids',title:'أخلاقي الجميلة',sub:'٩ بطاقات',c:['#F29F05','#F2594A'],cards:[
+ {id:'kids',grp:'kids',title:'أجمل العادات عند الله سبحانه',sub:'٩ بطاقات',c:['#F29F05','#F2594A'],cards:[
    {k:'text',h:'عادات تجعلك محبوباً',p:'ثماني عادات جميلة يحبها الله ويحبها الناس. جاهز؟'},
    {k:'text',h:'قل بسم الله',v:'«يَا غُلَامُ، سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ، وَكُلْ مِمَّا يَلِيكَ»',p:'قالها النبي ﷺ لطفل صغير · متفق عليه'},
    {k:'text',h:'ابدأ بالسلام',v:'«أَفْشُوا السَّلَامَ بَيْنَكُمْ»',p:'قل السلام عليكم لمن تعرف ولمن لا تعرف · رواه مسلم'},
@@ -1042,7 +1051,21 @@ const SKINS=[
 ['dune','كثيب','#A8501E','#F0A070','#8A6A1F','#E3B04B',['#F7F0E8','#FFFCF8','#EFE3D4','#E2D2BC','#241A12','#76645A'],'#2A1305',['#14100D','#1E1814','#2A221C','#3A2F27','#F4EBE2','#B3A598']],
 ['rose','وردي','#BE1860','#FF86B3','#A8730F','#E3B04B',null,'#2A0714',null],
 ['plum','بنفسجي','#6A3FC8','#B9A1FF','#A8730F','#E3B04B',null,'#150A30',null],
-['graphite','رمادي','#34495E','#A9BFD0','#A8730F','#E3B04B',null,'#08121F',null]];
+['graphite','رمادي','#34495E','#A9BFD0','#A8730F','#E3B04B',null,'#08121F',null],
+['ocean','محيط','#0B6E99','#4FC3F7','#B8892B','#E3B04B',null,'#021722',null],
+['olive','زيتوني','#5B6B1F','#B7C95A','#A8730F','#E3B04B',null,'#121A02',null],
+['ruby','عنابي','#A3182B','#FF7A8A','#B8892B','#E3B04B',null,'#2A0610',null],
+['indigo','نيلي','#3F3FBF','#9FA8FF','#B8892B','#E3B04B',null,'#0B0C33',null],
+['sunset','غروب','#D9480F','#FF9A5A','#8A6A1F','#E3B04B',null,'#2A1000',null]];
+const TONES=[
+['auto','حسب اللون',null,null],
+['white','أبيض',['#F7F8FA','#FFFFFF','#EEF0F4','#DFE3EA','#12151A','#5E6673'],['#0F1115','#181B21','#222630','#2E343F','#EEF0F4','#9BA3B0']],
+['mint','نعناعي',['#EEF6F2','#FBFEFC','#E0EFE8','#CFE3DA','#0E1F18','#55705F'],['#08130F','#10201A','#183028','#234038','#E6F4EC','#95B5A4']],
+['sky','سماوي',['#EAF2FA','#FBFDFF','#DCE9F6','#CADCEE','#0D1B2B','#556B82'],['#07111C','#0F1D2D','#172B42','#223A57','#E7F0FA','#94A9C0']],
+['lav','أرجواني',['#F1EEFA','#FDFCFF','#E4DFF5','#D3CBEC','#1A1430','#675F85'],['#0E0A1A','#171128','#211A38','#2E2550','#EEE9FA','#A59CC4']],
+['rosy','وردي ناعم',['#FAEFF2','#FFFCFD','#F3DEE5','#E8CAD5','#2A1219','#835864'],['#160A0F','#21121A','#2D1A25','#3E2433','#F8E8EE','#C09AA9']],
+['navy','كحلي',['#E9EDF5','#FBFCFE','#DBE1EF','#C8D0E4','#0B1230','#55608A'],['#060B1A','#0D1530','#15204A','#1F2D63','#E8ECFA','#93A0C8']],
+['black','أسود تام',['#F7F8FA','#FFFFFF','#EEF0F4','#DFE3EA','#12151A','#5E6673'],['#000000','#0B0B0B','#151515','#222222','#F2F2F2','#9A9A9A']]];
 const QFONTS={sch:"'Scheherazade New','Amiri Quran',serif",amiri:"'Amiri Quran','Scheherazade New',serif",naskh:"'Noto Naskh Arabic','Amiri Quran',serif"};
 function isDark(){const t=document.documentElement.dataset.theme;return t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches);}
 function haramSVG(){
@@ -1058,10 +1081,10 @@ function applyLook(){
   if((root.dataset.theme||'')!==want){if(want)root.dataset.theme=want;else delete root.dataset.theme;}
   const sk=SKINS.find(x=>x[0]===S.skin)||SKINS[0],d=isDark();
   r.setProperty('--accent',d?sk[3]:sk[2]);r.setProperty('--gold',d?sk[5]:sk[4]);r.setProperty('--accent-ink',d?sk[7]:'#FFFFFF');
-  const bg=d?sk[8]:sk[6];
+  const tn=TONES.find(x=>x[0]===S.tone);const bg=tn&&tn[2]?(d?tn[3]:tn[2]):(d?sk[8]:sk[6]);
   ['--bg','--surface','--surface2','--line','--ink','--muted'].forEach((p,i)=>bg?r.setProperty(p,bg[i]):r.removeProperty(p));
-  r.setProperty('--paper',d?'#171510':'#F8F0DA');r.setProperty('--paper2',d?'#211D13':'#EFE2BF');r.setProperty('--pink',d?'#EFE4C6':'#2A2112');
-  r.setProperty('--pgold',d?'#D8AE55':'#B8892B');r.setProperty('--pteal',d?'#4FB7A4':'#1F6F62');
+  r.setProperty('--paper','var(--surface)');r.setProperty('--paper2','var(--surface2)');r.setProperty('--pink','var(--ink)');
+  r.setProperty('--pgold','var(--accent)');r.setProperty('--pteal','var(--gold)');
   r.setProperty('--f-quran',QFONTS[S.qf]||QFONTS.sch);
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg?bg[0]:(d?'#0A111E':'#EDF1F5');
   const ph=S.bg==='haram'?photoURL():null;
@@ -1099,13 +1122,14 @@ async function showN(title,body){
 }
 
 function settingsSheet(confirm=false){
-  const bgs=[['haram','الحرم'],['pattern','زخرفة'],['none','بدون']];
+  const bgs=[['pattern','زخرفة'],['haram','رسم الحرم'],['none','بدون']];
   const th=[['auto','تلقائي'],['light','فاتح'],['dark','داكن']];
   const ch=(act,list,cur)=>`<div class="chips">${list.map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
   openSheet(`<h2>الإعدادات</h2>
   <div class="sect">المظهر</div>
   <div class="fld">الوضع${ch('setTheme',th,S.theme||'auto')}</div>
   <div class="fld">اللون<div class="row" style="gap:10px;flex-wrap:wrap">${SKINS.map(k=>`<button class="sw" data-act="setSkin" data-v="${k[0]}" aria-pressed="${S.skin===k[0]}" aria-label="${k[1]}" style="background:linear-gradient(135deg,${isDark()?k[3]:k[2]} 55%,${isDark()?k[5]:k[4]} 55%)"></button>`).join('')}</div></div>
+  <div class="fld">لون الصفحة<div class="row" style="gap:10px;flex-wrap:wrap">${TONES.map(t=>`<button class="sw" data-act="setTone" data-v="${t[0]}" aria-pressed="${(S.tone||'auto')===t[0]}" aria-label="${t[1]}" title="${t[1]}" style="background:${t[2]?(isDark()?t[3][1]:t[2][1]):'conic-gradient(#fff,#ccc,#333,#fff)'};box-shadow:inset 0 0 0 3px var(--surface),0 0 0 1px var(--line)"></button>`).join('')}</div></div>
   <div class="fld">خلفية الصفحات${ch('setBg',bgs,S.bg)}</div>
   <div class="fld">الأرقام${ch('setDg',[['w','<bdi dir="ltr">1 2 3</bdi>'],['a','<span data-keep>٠ ١ ٢ ٣</span>']],S.dg)}</div>
   <div class="fld">خط القرآن والأذكار${ch('setQf',[['sch','شهرزاد'],['amiri','أميري'],['naskh','نسخ']],S.qf)}</div>
@@ -1213,6 +1237,7 @@ document.addEventListener('click',e=>{
   case 'moreDu':U.tab='azkar';U.azk='du';U.duaCat=0;render();break;
   case 'moreBack':U.more=null;render();break;
   case 'calNav':U.calOff=+d.d?(U.calOff||0)+(+d.d):0;render(true,true);break;
+  case 'setTone':S.tone=d.v;save();applyLook();settingsSheet();break;
   case 'setTheme':S.theme=d.v;save();applyLook();settingsSheet();break;
   case 'setDg':S.dg=d.v;save();applyLook();settingsSheet();render(true);break;
   case 'photoClear':clearPhoto();break;
@@ -1341,10 +1366,14 @@ Object.assign(ICON,{
 });
 let LGN=0;
 function LOGO(){
-  const u='lg'+(++LGN);let p='',q='';
-  for(let i=0;i<8;i++)p+=`<path d="M0 -9C10 -19 10 -35 0 -45C-10 -35 -10 -19 0 -9z" transform="rotate(${i*45})" fill="url(#${u})"/>`;
-  for(let i=0;i<8;i++)q+=`<path d="M0 -7C5 -13 5 -21 0 -27C-5 -21 -5 -13 0 -7z" transform="rotate(${i*45+22.5})" fill="#FFF6DC" opacity=".93"/>`;
-  return `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE3A0"/><stop offset="1" stop-color="#C08A22"/></linearGradient></defs><g transform="translate(50 50)">${p}${q}<circle r="5.5" fill="#C08A22"/><circle r="2.6" fill="#FFF6DC"/></g></svg>`;
+  const u='lg'+(++LGN);
+  return `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE9AE"/><stop offset="1" stop-color="#C08A22"/></linearGradient><radialGradient id="${u}r"><stop offset="0" stop-color="#FFD978" stop-opacity=".55"/><stop offset="1" stop-color="#FFD978" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="50" cy="27" r="25" fill="url(#${u}r)"/>
+  <mask id="${u}m"><rect width="100" height="100" fill="#fff"/><circle cx="58" cy="23" r="12.5" fill="#000"/></mask><circle cx="49" cy="27" r="15.5" fill="url(#${u})" mask="url(#${u}m)"/>
+  <path d="M69 20l1.8 3.8 3.9.5-2.9 2.7.8 3.9-3.6-2-3.6 2 .8-3.9-2.9-2.7 3.9-.5z" fill="#FFF3C8"/>
+  <g transform="translate(0 8)"><path d="M50 82C39 72 22 69 8 73V41C22 37 39 40 50 48z" fill="url(#${u})"/><path d="M50 82C61 72 78 69 92 73V41C78 37 61 40 50 48z" fill="url(#${u})" opacity=".9"/>
+  <path d="M50 48V82" stroke="#0B100E" stroke-width="1.8" opacity=".55"/>
+  <path d="M15 50c10-1 20 1 29 6M15 58c10-1 20 1 29 6M15 66c10-1 20 1 29 6M85 50c-10-1-20 1-29 6M85 58c-10-1-20 1-29 6M85 66c-10-1-20 1-29 6" stroke="#0B100E" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".35"/></g></svg>`;
 }
 const CORNER=c=>`<svg class="cn ${c}" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 41V15A12 12 0 0 1 15 3h26"/><path d="M9 41V19a10 10 0 0 1 10-10h22" opacity=".5"/><path d="M16 16l4 4-4 4-4-4z" fill="currentColor" stroke="none"/></svg>`;
 const ORN='<svg class="orn" viewBox="0 0 220 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 8h84M132 8h84" stroke-width="1.2"/><path d="M110 1l6 7-6 7-6-7z" fill="currentColor" stroke="none"/><circle cx="96" cy="8" r="2.2" fill="currentColor" stroke="none"/><circle cx="124" cy="8" r="2.2" fill="currentColor" stroke="none"/></svg>';
@@ -1364,8 +1393,8 @@ const fmtN=n=>ar(Number(n).toLocaleString('en-US',{maximumFractionDigits:2}));
 /* background photo: the site's own haram.jpg, or one the person picks */
 const PHK='wird-photo';let USERPH=null,SITEPH=false;
 try{USERPH=null;}catch(e){}
-const photoURL=()=>SITEPH?'haram.jpg':null;
-(function(){try{const im=new Image();im.onload=()=>{SITEPH=true;applyLook();};im.src='haram.jpg';}catch(e){}})();
+const photoURL=()=>null;
+
 function setPhoto(file){
   if(!file)return;const fr=new FileReader();
   fr.onload=()=>{const im=new Image();im.onload=()=>{
