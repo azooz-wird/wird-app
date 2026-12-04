@@ -463,6 +463,13 @@ body{background:var(--bg)}
 .qb:active{transform:scale(.92)}
 .qb i{width:58px;height:58px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 10px 20px -8px var(--c1),inset 0 1px 0 rgba(255,255,255,.35)}
 .qb svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.alarm{position:absolute;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 20%,#2A2112,#0B0A07 75%);color:#fff;animation:fade .3s}
+.alin{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;max-width:340px;width:100%}
+.alin h2{font:800 30px/1.4 var(--f-display);color:#F6DFA0}
+.alin p{font:400 22px/2 var(--f-quran);opacity:.95}
+.albell{width:110px;height:110px;animation:ring 1.4s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(246,217,139,.6))}
+.albell .logo{width:100%;height:100%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}}
 </style>
 </head>
 <body>
@@ -990,28 +997,39 @@ function azkarView(){
 /* ============ AWARE ============ */
 const GRP=[['worship','عبادات وأذكار'],['teen','ركن الشباب'],['kids','ركن الصغار']];
 const QUIZ=[
-['كم عدد أركان الإسلام؟',['٣','٥','٧'],1],
-['ما أطول سورة في القرآن؟',['البقرة','النساء','آل عمران'],0],
-['ما أقصر سورة في القرآن من حيث الكلمات؟',['الإخلاص','الكوثر','العصر'],1],
-['كم عدد ركعات صلاة الفجر؟',['ركعتان','ثلاث','أربع'],0],
-['في أي شهر فُرض الصيام؟',['شعبان','رمضان','محرم'],1],
-['كم عدد أجزاء القرآن الكريم؟',['٢٠','٣٠','٦٠'],1],
-['ما أول سورة في ترتيب المصحف؟',['البقرة','الإخلاص','الفاتحة'],2],
-['كم عدد سور القرآن الكريم؟',['١١٤','١٠٠','١٢٤'],0],
-['أي هذه الصلوات لا يُجهر فيها بالقراءة؟',['الفجر','المغرب','العصر'],2],
-['من هو أول مؤذن في الإسلام؟',['عمر بن الخطاب','بلال بن رباح','علي بن أبي طالب'],1],
-['ما اسم الغار الذي بدأ فيه نزول الوحي؟',['غار ثور','غار أحد','غار حراء'],2],
-['كم عدد ركعات صلاة المغرب؟',['ركعتان','ثلاث','أربع'],1],
-['في أي سورة ذُكرت ليلة القدر؟',['القدر','الفلق','الكوثر'],0],
-['أين تقع الكعبة المشرفة؟',['المدينة المنورة','جدة','مكة المكرمة'],2]];
+['كم عدد آيات سورة البقرة؟',['٢٨٦','٢٨٥','٢٨٧'],0],
+['ما السورة التي تُسمّى «قلب القرآن»؟',['الفاتحة','يس','الرحمن'],1],
+['من الذي كُلّف بجمع القرآن في الصحف بعد معركة اليمامة؟',['عثمان بن عفان','أبو بكر الصديق','علي بن أبي طالب'],1],
+['ما السورة التي لا تبدأ بالبسملة؟',['التوبة','الأنفال','يونس'],0],
+['ما أطول آية في القرآن الكريم؟',['آية الكرسي','آية الدين','آية النور'],1],
+['في أي سنة هجرية كان فتح مكة؟',['السنة ٦','السنة ٨','السنة ١٠'],1],
+['من الصحابي الملقّب «سيف الله المسلول»؟',['خالد بن الوليد','سعد بن أبي وقاص','أبو عبيدة بن الجراح'],0],
+['ما أول مسجد بُني في الإسلام؟',['المسجد النبوي','مسجد قباء','المسجد الأقصى'],1],
+['كم استغرق نزول القرآن الكريم تقريباً؟',['١٠ سنوات','٢٣ سنة','٤٠ سنة'],1],
+['في أي سورة وردت قصة ذي القرنين؟',['الكهف','الإسراء','مريم'],0],
+['من النبي الأكثر ذكراً باسمه في القرآن؟',['إبراهيم عليه السلام','موسى عليه السلام','عيسى عليه السلام'],1],
+['ما «الصلاة الوسطى» على الراجح عند أكثر العلماء؟',['الظهر','العصر','المغرب'],1],
+['كم عدد أركان الإيمان؟',['٥','٦','٧'],1],
+['كم مرة ذُكر اسم «محمد» ﷺ صريحاً في القرآن؟',['٤ مرات','٦ مرات','٢ مرتان'],0],
+['أي سورة تعدل ثلث القرآن كما ورد في الحديث؟',['الإخلاص','الكافرون','الفلق'],0],
+['من أول من آمن بالنبي ﷺ من النساء؟',['عائشة','خديجة بنت خويلد','فاطمة'],1],
+['ما اسم والدة النبي ﷺ؟',['آمنة بنت وهب','حليمة السعدية','أم أيمن'],0],
+['كم عدد أبواب الجنة؟',['٧','٨','١٠'],1],
+['في أي غزوة استُشهد حمزة بن عبد المطلب رضي الله عنه؟',['بدر','أحد','الخندق'],1],
+['أي سورة تُلقَّب بـ «سنام القرآن»؟',['البقرة','آل عمران','النساء'],0],
+['كم عدد الأنبياء المذكورين بأسمائهم في القرآن؟',['٢٠','٢٥','٣٠'],1],
+['أي هذه الشهور ليس من الأشهر الحُرُم؟',['رجب','شعبان','ذو القعدة'],1],
+['من الصحابي الملقّب بـ «ذي النورين»؟',['عثمان بن عفان','علي بن أبي طالب','طلحة بن عبيد الله'],0],
+['ما أقصر سورة في القرآن من حيث عدد الآيات؟',['الإخلاص','الكوثر','الفيل'],1],
+['في أي غار اختبأ النبي ﷺ وصاحبه أثناء الهجرة؟',['غار حراء','غار ثور','غار أحد'],1]];
 let QZ=null;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const newQuiz=()=>({ord:shuffle(QUIZ.map((_,i)=>i)).slice(0,5),i:0,score:0,sel:null});
+const newQuiz=()=>({ord:shuffle(QUIZ).map(([q,o,a])=>{const c=o[a],so=shuffle(o);return[q,so,so.indexOf(c)];}),i:0,score:0,sel:null});
 function quizHTML(){
-  if(!QZ)return `<div class="card stack" style="gap:10px"><h2>تحدي المعلومات</h2><p class="sub">٥ أسئلة سريعة في الدين والقرآن${S.quiz.best?` · أفضل نتيجة ${ar(S.quiz.best)} من ٥`:''}</p><button class="btn" data-act="qzStart">ابدأ التحدي</button></div>`;
-  if(QZ.i>=QZ.ord.length){const g=QZ.score>=4?'ما شاء الله، معلوماتك ممتازة':QZ.score>=2?'جيد، حاول مرة ثانية لتحسّن نتيجتك':'لا بأس، المعلومة تُكتسب بالتكرار';
+  if(!QZ)return `<div class="card stack" style="gap:10px"><h2>تحدي المعلومات</h2><p class="sub">٢٥ سؤالاً متدرجاً في الصعوبة في الدين والقرآن والسيرة${S.quiz.b25?` · أفضل نتيجة ${ar(S.quiz.b25)} من ٢٥`:''}</p><button class="btn" data-act="qzStart">ابدأ التحدي</button></div>`;
+  if(QZ.i>=QZ.ord.length){const g=QZ.score>=21?'ما شاء الله، أنت من أهل العلم':QZ.score>=15?'ممتاز، معلوماتك قوية':QZ.score>=9?'جيد، حاول مرة ثانية لتحسّن نتيجتك':'لا بأس، المعلومة تُكتسب بالتكرار';
     return `<div class="card stack" style="gap:10px;text-align:center"><h2>نتيجتك ${ar(QZ.score)} من ${ar(QZ.ord.length)}</h2><p class="sub">${g}</p><button class="btn" data-act="qzStart">جولة جديدة</button></div>`;}
-  const it=QUIZ[QZ.ord[QZ.i]];
+  const it=QZ.ord[QZ.i];
   const opts=it[1].map((o,k)=>{let c='opt';if(QZ.sel!=null){if(k===it[2])c+=' ok';else if(k===QZ.sel)c+=' bad';}return `<button class="${c}" data-act="qzPick" data-k="${k}">${o}</button>`;}).join('');
   return `<div class="card stack" style="gap:12px"><div class="row between"><span class="sub">سؤال ${ar(QZ.i+1)} من ${ar(QZ.ord.length)}</span><span class="sub">الدرجة ${ar(QZ.score)}</span></div><h2 style="font-size:20px">${it[0]}</h2><div class="stack" style="gap:8px">${opts}</div>${QZ.sel!=null?`<div class="row between"><b style="color:${QZ.sel===it[2]?'var(--good)':'#C62828'}">${QZ.sel===it[2]?'أحسنت':'الجواب الصحيح: '+it[1][it[2]]}</b><button class="btn" data-act="qzNext">${QZ.i>=QZ.ord.length-1?'النتيجة':'التالي'}</button></div>`:''}</div>`;
 }
@@ -1106,15 +1124,71 @@ try{new MutationObserver(applyLook).observe(document.documentElement,{attributes
 /* prayer notifications: work while the page is open (the app/website version can do more) */
 const canNotify=()=>'Notification' in window;
 let nT=null;
+const AK=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء'],['sunrise','الشروق']];
+const ADEF=()=>({k:{fajr:1,dhuhr:1,asr:1,maghrib:1,isha:1,sunrise:0},pre:0,sound:'tone',surah:1});
+function alertCfg(){const d=ADEF();S.alert=Object.assign(d,S.alert||{});S.alert.k=Object.assign(ADEF().k,S.alert.k||{});return S.alert;}
+function prayMsg(k){
+  if(k==='dhuhr'&&isFri())return 'حان موعد صلاة الجمعة. أكثر من الصلاة على النبي ﷺ وبكّر إلى المسجد.';
+  return {fajr:'حان موعد صلاة الفجر. «من صلّى الصبح فهو في ذمّة الله» رواه مسلم.',
+   dhuhr:'حان موعد صلاة الظهر. ﴿إِنَّ ٱلصَّلَوٰةَ كَانَتۡ عَلَى ٱلۡمُؤۡمِنِينَ كِتَٰبٗا مَّوۡقُوتٗا﴾',
+   asr:'حان موعد صلاة العصر. ﴿حَٰفِظُواْ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلۡوُسۡطَىٰ﴾',
+   maghrib:'حان موعد صلاة المغرب. «أقم الصلاة يا بلال، أرحنا بها» رواه أبو داود.',
+   isha:'حان موعد صلاة العشاء. ﴿فَسُبۡحَٰنَ ٱللَّهِ حِينَ تُمۡسُونَ وَحِينَ تُصۡبِحُونَ﴾',
+   sunrise:'أشرقت الشمس. إذا مضى نحو ١٥ دقيقة فهذا وقت ركعتي الضحى.'}[k]||'';
+}
+function alertEvents(){
+  const T=ensureTimes();if(!T)return[];const c=alertCfg(),out=[],now=new Date();
+  [T.t0,T.t1].forEach(day=>AK.forEach(([k])=>{if(!c.k[k])return;const t=day[k];
+    if(c.pre&&k!=='sunrise')out.push({t:new Date(t-c.pre*60000),k,pre:1,at:t});
+    out.push({t,k,at:t});}));
+  return out.filter(e=>e.t>now).sort((a,b)=>a.t-b.t);
+}
 function scheduleNotif(){
   clearTimeout(nT);
   try{
-    if(!S.notif||!canNotify()||Notification.permission!=='granted')return;
-    const st=status();if(!st)return;const ms=st.next[1]-new Date();
-    if(ms<=0||ms>2147000000)return;
-    nT=setTimeout(()=>{showN('حان الآن موعد '+pname(st.next[0]),cityObj().name+' · '+fmtT(st.next[1]));setTimeout(scheduleNotif,3000);},ms);
+    if(!S.notif)return;
+    const ev=alertEvents()[0];if(!ev)return;const ms=ev.t-new Date();if(ms>2147000000)return;
+    nT=setTimeout(()=>{alarmFire(ev);setTimeout(scheduleNotif,2500);},ms);
   }catch(e){}
 }
+const AA=new Audio();AA.preload='none';
+function chime(){
+  try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C();
+    [[880,0],[1175,.4],[1319,.8],[1760,1.2]].forEach(([f,t])=>{const o=ctx.createOscillator(),g=ctx.createGain(),n=ctx.currentTime+t;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.35,n+.05);g.gain.exponentialRampToValueAtTime(.001,n+1.3);o.connect(g);g.connect(ctx.destination);o.start(n);o.stop(n+1.4);});
+  }catch(e){}
+}
+function playAlertRec(){
+  const c=alertCfg();
+  loadRec().then(()=>{
+    try{const rc=curRec(),mo=curMo(rc),n=mo.list.includes(c.surah)?c.surah:mo.list[0];
+      AA.src=mo.server.replace(/\/?$/,'/')+String(n).padStart(3,'0')+'.mp3';
+      AA.onerror=()=>chime();AA.play().catch(()=>chime());}catch(e){chime();}
+  });
+}
+function alarmStop(){try{AA.pause();}catch(e){}const o=$('#alarm');if(o)o.remove();}
+function alarmOverlay(k,title,body){
+  alarmStop();const d=document.createElement('div');d.id='alarm';d.className='alarm';
+  d.innerHTML=`<div class="alin"><div class="albell">${LOGO()}</div><h2>${esc(title)}</h2><p>${esc(body)}</p><div class="row" style="gap:10px;width:100%"><button class="btn" style="flex:1" data-act="alarmDone" data-k="${k}">صلّيت ✓</button><button class="btn soft" style="flex:1" data-act="alarmStop">إيقاف</button></div></div>`;
+  $('#app').appendChild(d);fixDigits(d);
+}
+function alarmFire(ev,opt={}){
+  const c=alertCfg(),k=ev.k,nm=pname(k),city=cityObj().name;
+  const key=k+(ev.pre?'p':'')+ev.t.toISOString().slice(0,16);
+  if(!opt.test){if(S.fired===key)return;S.fired=key;save();}
+  let title,body;
+  if(ev.pre){title='بقي '+ar(c.pre)+' دقيقة على '+nm;body=city+' · '+fmtT(ev.at)+'. استعد للصلاة وتوضأ.';}
+  else{title=k==='sunrise'?'أشرقت الشمس':'حان الآن موعد '+nm;body=prayMsg(k)+'\n'+city+' · '+fmtT(ev.t);}
+  showN(title,body.replace(/\n/g,' '));
+  if(!ev.pre){
+    if(!opt.late){if(c.sound==='rec')playAlertRec();else if(c.sound==='tone')chime();}
+    if(!document.hidden)alarmOverlay(k,title,prayMsg(k));
+  }
+}
+function catchUp(){
+  try{if(!S.notif)return;const T=ensureTimes();if(!T)return;const c=alertCfg(),now=new Date();
+    AK.forEach(([k])=>{if(!c.k[k])return;const t=T.t0[k];if(t<=now&&now-t<12*60000)alarmFire({t,k,at:t},{late:1});});}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){scheduleNotif();catchUp();}});
 async function notifToggle(){
   if(S.notif){S.notif=0;save();clearTimeout(nT);settingsSheet();return;}
   if(!canNotify()){toast('هذا المتصفح لا يدعم التنبيهات');return;}
@@ -1125,13 +1199,15 @@ async function notifToggle(){
   }catch(e){toast('هذه الصفحة لا تسمح بالتنبيهات هنا');}
   settingsSheet();
 }
-function notifTest(){showN('تنبيه تجريبي','هكذا سيصلك تنبيه وقت الصلاة');toast('أُرسل التنبيه');}
+function notifTest(){const T=ensureTimes();const t=T?T.t0.dhuhr:new Date();alarmFire({t,k:'dhuhr',at:t},{test:1});toast('هذا شكل التنبيه');}
 async function showN(title,body){
-  try{const reg='serviceWorker' in navigator?await navigator.serviceWorker.getRegistration():null;if(reg){await reg.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'wird-prayer'});return;}}catch(e){}
+  const o={body,icon:'icon-192.png',badge:'icon-192.png',tag:'wird-'+Date.now(),vibrate:[250,120,250,120,500],requireInteraction:true,renotify:true,dir:'rtl',lang:'ar'};
+  try{const reg='serviceWorker' in navigator?await navigator.serviceWorker.getRegistration():null;if(reg){await reg.showNotification(title,o);return;}}catch(e){}
   try{new Notification(title,{body});}catch(e){}
 }
 
 function settingsSheet(confirm=false){
+  const sy=(($('#sheetbd .sheet')||{}).scrollTop)||0;setTimeout(()=>{const sh=$('#sheetbd .sheet');if(sh)sh.scrollTop=sy;},0);
   const bgs=[['aurora','هالة'],['pattern','زخرفة'],['haram','رسم الحرم'],['none','بدون']];
   const th=[['auto','تلقائي'],['light','فاتح'],['dark','داكن']];
   const ch=(act,list,cur)=>`<div class="chips">${list.map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
@@ -1148,10 +1224,15 @@ function settingsSheet(confirm=false){
   <label class="fld">طريقة الحساب<select id="setMethod">${METHODS.map(m=>`<option value="${m[0]}" ${m[0]===S.method?'selected':''}>${m[1]}</option>`).join('')}</select></label>
   <label class="fld">وقت العصر<select id="setMad"><option value="shafi" ${S.madhab!=='hanafi'?'selected':''}>جمهور العلماء (ظل المثل)</option><option value="hanafi" ${S.madhab==='hanafi'?'selected':''}>الحنفي (ظل المثلين)</option></select></label>
   <label class="fld">تعديل التاريخ الهجري<select id="setHij"><option value="-1" ${S.hijriAdj===-1?'selected':''}>يوم أقل</option><option value="0" ${S.hijriAdj===0?'selected':''}>بدون تعديل</option><option value="1" ${S.hijriAdj===1?'selected':''}>يوم أكثر</option></select></label>
-  <div class="sect">التنبيهات</div>
-  <div class="row between"><b>تنبيه وقت الصلاة</b><button class="chip" data-act="notifToggle" aria-pressed="${!!S.notif}">${S.notif?'مفعّل':'تفعيل'}</button></div>
-  <p class="sub">يصلك إشعار على الجوال أو الكمبيوتر عند دخول الوقت. ثبّت الموقع كتطبيق (من قائمة المتصفح: تثبيت التطبيق) وأبقه شغّالاً في الخلفية ليصلك التنبيه. التنبيه بعد إغلاقه تماماً وبصوت الأذان يحتاج تطبيق أندرويد مستقل.</p>
-  ${S.notif?'<button class="btn soft" data-act="notifTest">تنبيه تجريبي</button>':''}
+  <div class="sect">منبّه الصلاة</div>
+  <div class="row between"><b>تفعيل المنبّه</b><button class="chip" data-act="notifToggle" aria-pressed="${!!S.notif}">${S.notif?'مفعّل':'تفعيل'}</button></div>
+  ${S.notif?(()=>{const c=alertCfg();const rc=REC?curRec():null;return `<div class="fld">الصلوات<div class="chips" style="flex-wrap:wrap">${AK.map(([k,n])=>`<button class="chip" data-act="alK" data-k="${k}" aria-pressed="${!!c.k[k]}">${n}</button>`).join('')}</div></div>
+  <div class="fld">تذكير قبل الأذان<div class="chips">${[[0,'بدون'],[10,'١٠ دقائق'],[20,'٢٠ دقيقة']].map(([m,l])=>`<button class="chip" data-act="alPre" data-m="${m}" aria-pressed="${c.pre===m}">${l}</button>`).join('')}</div></div>
+  <div class="fld">الصوت<div class="chips">${[['off','صامت'],['tone','نغمة'],['rec','تلاوة بصوت قارئ']].map(([k,l])=>`<button class="chip" data-act="alSound" data-v="${k}" aria-pressed="${c.sound===k}">${l}</button>`).join('')}</div></div>
+  ${c.sound==='rec'?`<div class="fld">السورة<div class="chips">${[[1,'الفاتحة'],[112,'الإخلاص'],[113,'الفلق'],[114,'الناس']].map(([n,l])=>`<button class="chip" data-act="alSurah" data-v="${n}" aria-pressed="${c.surah===n}">${l}</button>`).join('')}</div></div>
+  <div class="row between"><span>القارئ: <b>${rc?esc(rc.name):'يُحدَّد من «استماع»'}</b></span><button class="btn soft" data-act="alRec" style="min-height:38px;padding:4px 16px">تغيير</button></div>`:''}
+  <button class="btn soft" data-act="notifTest">جرّب التنبيه الآن</button>`;})():''}
+  <p class="hint">المنبّه يعمل والتطبيق مفتوح أو شغّال في الخلفية على جوالك، وتظهر معه شاشة التنبيه ورسالة وآية أو حديث مناسب. بعد إغلاقه تماماً قد يمنعه نظام الجوال لتوفير البطارية، وللتنبيه الأكيد بصوت الأذان يلزم تطبيق أندرويد مستقل.</p>
   <div class="sect">البيانات والمصادر</div>
   <p class="sub">بياناتك (الختمة والعلامات والسجل) محفوظة في هذا المتصفح على هذا الجهاز فقط. نص القرآن بالرسم العثماني من مشروع تنزيل (tanzil.net). التلاوات من mp3quran.net. حساب المواقيت بمكتبة Adhan. الخطوط: كايرو وشهرزاد الجديد وأميري قرآن ونوتو نسخ (رخصة OFL). الشعار ورسم الحرم تصميم أصلي للتطبيق.</p>
   ${confirm?`<button class="btn" style="background:#B3261E;color:#fff" data-act="wipeYes">تأكيد حذف كل بياناتي</button>`:`<button class="btn ghost" data-act="wipe">حذف بياناتي</button>`}
@@ -1204,9 +1285,16 @@ document.addEventListener('click',e=>{
   case 'setBg':S.bg=d.v;save();applyLook();settingsSheet();break;
   case 'notifToggle':notifToggle();break;
   case 'notifTest':notifTest();break;
+  case 'alK':{const c=alertCfg();c.k[d.k]=c.k[d.k]?0:1;save();scheduleNotif();settingsSheet();break;}
+  case 'alPre':{alertCfg().pre=+d.m;save();scheduleNotif();settingsSheet();break;}
+  case 'alSound':{alertCfg().sound=d.v;save();settingsSheet();break;}
+  case 'alSurah':{alertCfg().surah=+d.v;save();settingsSheet();break;}
+  case 'alRec':loadRec().then(()=>{closeSheet();recSheet();});break;
+  case 'alarmStop':alarmStop();break;
+  case 'alarmDone':{const l=logOf();if(d.k!=='sunrise')l.p[d.k]=1;save();alarmStop();render(true);toast('تقبّل الله صلاتك');break;}
   case 'qzStart':QZ=newQuiz();render(true);break;
-  case 'qzPick':if(QZ&&QZ.sel==null){QZ.sel=+d.k;if(QZ.sel===QUIZ[QZ.ord[QZ.i]][2])QZ.score++;render(true);}break;
-  case 'qzNext':if(QZ){QZ.i++;QZ.sel=null;if(QZ.i>=QZ.ord.length&&QZ.score>(S.quiz.best||0)){S.quiz.best=QZ.score;save();}render(true);}break;
+  case 'qzPick':if(QZ&&QZ.sel==null){QZ.sel=+d.k;if(QZ.sel===QZ.ord[QZ.i][2])QZ.score++;render(true);}break;
+  case 'qzNext':if(QZ){QZ.i++;QZ.sel=null;if(QZ.i>=QZ.ord.length&&QZ.score>(S.quiz.b25||0)){S.quiz.b25=QZ.score;save();}render(true);}break;
   case 'goKh':U.tab='mushaf';U.mush='kh';closeSheet();storyClose();{const r=$('#reader');if(r)r.remove();}render();break;
   case 'khQuick':khStart(+d.days);toast('بدأت ختمتك، بارك الله لك');if(U.tab!=='home')U.mush='kh';render(true);break;
   case 'khCustom':{const v=parseInt($('#khDays').value,10);if(!v||v<1||v>365){toast('اكتب عدد أيام بين ١ و٣٦٥');break;}khStart(v);render(true);break;}
@@ -1276,7 +1364,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='q'){U.q=e.target.value;const r=$('#res');if(r)r.innerHTML=resultsHTML();}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if($('#sheetbd'))closeSheet();else if($('#story'))storyClose();else if($('#reader')){$('#reader').remove();render(true);}}
+  if(e.key==='Escape'){if($('#alarm'))alarmStop();else if($('#sheetbd'))closeSheet();else if($('#story'))storyClose();else if($('#reader')){$('#reader').remove();render(true);}}
   if($('#story')){if(e.key==='ArrowLeft')storyNext();if(e.key==='ArrowRight')storyPrev();}
 });
 
@@ -1553,7 +1641,7 @@ const MORE=[
  ['fast','دليل الصيام','النوافل وأقرب موعد لكل منها','fast',['#A5500A','#E8A04A']],
  ['zakat','حاسبة الزكاة','احسب زكاة مالك بسهولة','calc',['#1E5AA8','#5FA3E6']],
  ['stats','إحصائياتي','صلواتك وقراءتك هذا الأسبوع','chart',['#9D2B5B','#E47AA3']],
- ['quiz','تحدي المعلومات','٥ أسئلة سريعة ممتعة','play',['#2F4858','#5E8CA5']],
+ ['quiz','تحدي المعلومات','٢٥ سؤالاً متدرجاً','play',['#2F4858','#5E8CA5']],
  ['share','شارك التطبيق','أرسله لمن تحب','share',['#2F6B3A','#7DB56A']],
  ['set','الإعدادات','الألوان والخلفية والأرقام','gear',['#3E3A36','#8A8279']]];
 function moreView(){
@@ -1661,7 +1749,7 @@ function ramView(){
 }
 
 /* ============ boot ============ */
-applyLook();render();scheduleNotif();
+applyLook();render();scheduleNotif();catchUp();
 loadQ().then(()=>{if(S.kh)khSync();render(true);}).catch(()=>{$('#main').insertAdjacentHTML('afterbegin','<div class="card" style="margin-top:12px">تعذر تحميل نص المصحف. أعد فتح الصفحة.</div>');});
 </script>
 </body>
