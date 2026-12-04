@@ -453,6 +453,16 @@ body{background:var(--bg)}
 .sr{border-bottom:1px solid color-mix(in srgb,var(--pgold) 22%,transparent)}
 .oct::before{background:color-mix(in srgb,var(--pgold) 8%,var(--surface))}
 .mhead h2{color:var(--pgold)}
+.aur{position:absolute;inset:0;background:radial-gradient(70% 42% at 12% -4%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 72%),radial-gradient(55% 38% at 105% 28%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 72%),radial-gradient(70% 45% at -5% 98%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%),radial-gradient(50% 30% at 90% 100%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 72%)}
+.aurp{position:absolute;inset:0;color:var(--ink);opacity:.06}
+#app[data-bg="aurora"] .bgart{opacity:1}
+#app[data-bg="aurora"]{--glass:80%;--blur:10px}
+.qa{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;margin:0 -4px}
+.qa::-webkit-scrollbar{display:none}
+.qb{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:7px;font:600 12px var(--f-body);color:var(--ink);transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+.qb:active{transform:scale(.92)}
+.qb i{width:58px;height:58px;border-radius:21px;display:grid;place-items:center;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 10px 20px -8px var(--c1),inset 0 1px 0 rgba(255,255,255,.35)}
+.qb svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -480,11 +490,12 @@ const star=(cls='')=>`<svg class="${cls}" viewBox="0 0 100 100" fill="currentCol
 
 /* ============ state ============ */
 const KEY='wird-v1';
-const DEF=()=>({city:'riyadh',method:'UmmAlQura',madhab:'shafi',hijriAdj:0,fs:32,kh:null,bm:[],last:null,log:{},az:{},tas:{sel:'s',cnt:{},tgt:33},skin:'kiswa',tone:'auto',bg:'pattern',rt:'auto',dg:'w',theme:'auto',fav:[],rep:'off',zk:{},v3:1,v4:1,qf:'sch',hifz:0,notif:0,quiz:{best:0},rec:{id:null,mi:0}});
+const DEF=()=>({city:'riyadh',method:'UmmAlQura',madhab:'shafi',hijriAdj:0,fs:32,kh:null,bm:[],last:null,log:{},az:{},tas:{sel:'s',cnt:{},tgt:33},skin:'kiswa',tone:'auto',bg:'aurora',rt:'auto',dg:'w',theme:'auto',fav:[],rep:'off',zk:{},v3:1,v4:1,v5:1,qf:'sch',hifz:0,notif:0,quiz:{best:0},rec:{id:null,mi:0}});
 let S=DEF();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 if(!S.v3){S.v3=1;S.skin='kiswa';S.dg='w';S.fav=S.fav||[];S.zk=S.zk||{};save();}
+if(!S.v5){S.v5=1;if(S.bg==='pattern'||S.bg==='haram')S.bg='aurora';save();}
 if(!S.v4){S.v4=1;S.tone='auto';if(S.bg==='haram')S.bg='pattern';save();}
 const U={tab:'home',mush:'surah',azk:'az',azSet:'am',duaCat:0,q:'',more:null,calOff:0,nq:'',recF:'saudi'};
 
@@ -622,6 +633,8 @@ const logOf=()=>{const k=todayKey();return S.log[k]||(S.log[k]={p:{},am:0,pm:0})
 const dailyDone=()=>{const l=logOf();return Object.keys(l.p).filter(k=>l.p[k]).length+(l.am?1:0)+(l.pm?1:0)+(khTodayDone()?1:0);};
 
 /* ============ content: azkar, duas, verses ============ */
+const QA=[['mushaf','المصحف','book',['#0E5A52','#2BA394']],['listen','استماع','play',['#6D3FC0','#A98BEA']],['prayer','القبلة','compass',['#1E5AA8','#5FA3E6']],['tas','المسبحة','beads',['#B8590E','#F0A94B']],['du','الأدعية','heart',['#B02A5B','#EE7FA6']],['cal','التقويم','cal',['#2F6B3A','#7DB56A']],['ram','رمضان','fast',['#0D3B66','#3F7CAC']],['more','المزيد','grid',['#3E3A36','#8A8279']]];
+function quickRow(){return `<div class="qa">${QA.map(([k,n,i,c])=>`<button class="qb" data-act="qa" data-v="${k}" style="--c1:${c[0]};--c2:${c[1]}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg></i>${n}</button>`).join('')}</div>`;}
 const VOD=[[2,152],[2,186],[2,286],[3,139],[3,173],[13,28],[94,5,6],[65,2,3],[39,53],[93,3,5],[40,60],[9,40],[14,7],[20,25,28],[2,45],[16,128],[29,69],[65,3],[2,255],[24,35]];
 const T_AM={t:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',c:1,s:'رواه مسلم'};
 const T_PM={t:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',c:1,s:'رواه مسلم'};
@@ -799,13 +812,10 @@ function homeView(){
    +`<button class="ck" data-act="azFlag" data-k="am" aria-pressed="${!!l.am}"><i></i>أذكار الصباح</button><button class="ck" data-act="azFlag" data-k="pm" aria-pressed="${!!l.pm}"><i></i>أذكار المساء</button><button class="ck" data-act="goKh" aria-pressed="${khTodayDone()}"><i></i>ورد القرآن</button>`;
   const streak=khStreak();
   return `<header class="hd"><div class="brand"><span class="lgbox">${LOGO()}</span><b>ورد</b></div><span class="sub">${gregText()}</span><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header>
-  <div class="stack">${heroHTML()}${banners.join('')}${khCardHome()}${ramCard()}${occCard()}
-  <div class="card stack" style="gap:12px"><div class="row between"><h2>يومك</h2><span class="sub">${ar(done)} من ٨${streak>1?` · ${ar(streak)} أيام متتالية في القراءة`:''}</span></div><div class="checks">${items}</div></div>
+  <div class="stack">${heroHTML()}${quickRow()}${banners.join('')}${khCardHome()}${ramCard()}${occCard()}
+  <div class="card stack" style="gap:14px"><div class="row" style="gap:14px">${ring(done/8,66,7,`<text x="33" y="39" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${ar(done)}</text>`)}<div style="flex:1"><h2>يومك</h2><p class="sub">${done>=8?'ما شاء الله، أتممت عبادات اليوم':`${ar(done)} من ${ar(8)} عبادات اليوم`}${streak>1?` · ${ar(streak)} أيام متتالية`:''}</p></div></div><div class="checks">${items}</div></div>
   ${Q?vodCard():''}
-  <div class="grid2"><button class="tile" data-act="tab" data-v="azkar" data-sub="tas">${ic('beads')}<b>المسبحة</b><span>عدّاد بتسبيحات مختارة</span></button>
-  <button class="tile" data-act="tab" data-v="prayer">${ic('compass')}<b>القبلة والمواقيت</b><span>اتجاه الكعبة من مدينتك</span></button>
-  <button class="tile" data-act="tab" data-v="azkar" data-sub="du">${ic('heart')}<b>الأدعية</b><span>من القرآن والسنة</span></button>
-  <button class="tile" data-act="tab" data-v="aware">${ic('play')}<b>توعية</b><span>بطاقات قصيرة تُقرأ في دقيقة</span></button></div></div>`;
+</div>`;
 }
 
 /* ============ MUSHAF ============ */
@@ -1074,7 +1084,7 @@ function haramSVG(){
   const mina=(x,h)=>{const w=12,top=352-h;return `<rect x="${x-w/2}" y="${top}" width="${w}" height="${h}"/><rect x="${x-w/2-4}" y="${top+30}" width="${w+8}" height="5"/><rect x="${x-w/2-4}" y="${top+78}" width="${w+8}" height="5"/><path d="M${x-w/2} ${top}L${x} ${top-32}L${x+w/2} ${top}z"/><rect x="${x-1}" y="${top-50}" width="2" height="20"/><circle cx="${x}" cy="${top-28}" r="3"/>`;};
   return `<svg viewBox="0 0 400 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="currentColor"><path d="M70 352a38 38 0 0 1 76 0z"/><path d="M254 352a38 38 0 0 1 76 0z"/>${mina(26,250)}${mina(62,205)}${mina(338,205)}${mina(374,250)}<rect x="0" y="348" width="400" height="12"/><path d="M162 252h76v88h-76z"/><path d="M238 252l26 9v88l-26-9z" opacity=".78"/><rect x="162" y="264" width="76" height="8" fill="var(--gold)"/><path d="M238 264l26 9v7l-26-9z" fill="var(--gold)"/><rect x="191" y="294" width="18" height="36" rx="2" fill="var(--gold)"/>${dots}</g><g fill="none" stroke="currentColor" stroke-width="1.3"><ellipse cx="200" cy="318" rx="196" ry="32"/></g></svg>`;
 }
-const patternSVG=()=>`<svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="pp" width="64" height="64" patternUnits="userSpaceOnUse"><g transform="translate(9 9) scale(.46)" fill="currentColor"><path d="M50 3 61 22 82 18 78 39 97 50 78 61 82 82 61 78 50 97 39 78 18 82 22 61 3 50 22 39 18 18 39 22z"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>`;
+const patternSVG=()=>`<svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="pp" width="44" height="44" patternUnits="userSpaceOnUse"><g transform="translate(9 9) scale(.26)" fill="currentColor"><path d="M50 3 61 22 82 18 78 39 97 50 78 61 82 82 61 78 50 97 39 78 18 82 22 61 3 50 22 39 18 18 39 22z"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>`;
 function applyLook(){
   const root=document.documentElement,r=root.style;
   const want=S.theme==='light'||S.theme==='dark'?S.theme:'';
@@ -1089,7 +1099,7 @@ function applyLook(){
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=bg?bg[0]:(d?'#0A111E':'#EDF1F5');
   const ph=S.bg==='haram'?photoURL():null;
   const app=$('#app');if(app)app.dataset.bg=ph?'photo':S.bg;
-  const b=$('#bgart');if(b)b.innerHTML=ph?`<div class="ph" style="background-image:url('${ph}')"></div>`:S.bg==='haram'?haramSVG():S.bg==='pattern'?patternSVG():'';
+  const b=$('#bgart');if(b)b.innerHTML=ph?`<div class="ph" style="background-image:url('${ph}')"></div>`:S.bg==='haram'?haramSVG():S.bg==='pattern'?patternSVG():S.bg==='aurora'?'<div class="aur"></div><div class="aurp">'+patternSVG()+'</div>':'';
 }
 try{new MutationObserver(applyLook).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyLook);}catch(e){}
 
@@ -1122,7 +1132,7 @@ async function showN(title,body){
 }
 
 function settingsSheet(confirm=false){
-  const bgs=[['pattern','زخرفة'],['haram','رسم الحرم'],['none','بدون']];
+  const bgs=[['aurora','هالة'],['pattern','زخرفة'],['haram','رسم الحرم'],['none','بدون']];
   const th=[['auto','تلقائي'],['light','فاتح'],['dark','داكن']];
   const ch=(act,list,cur)=>`<div class="chips">${list.map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
   openSheet(`<h2>الإعدادات</h2>
@@ -1234,6 +1244,7 @@ document.addEventListener('click',e=>{
   case 'mpPrev':stepSurah(-1);break;
   case 'mpClose':AU.pause();PL={s:0,rec:''};renderMini();render(true);break;
   case 'moreGo':{const v=d.v;if(v==='quiz'){U.tab='aware';QZ=newQuiz();U.more=null;}else if(v==='share'){const u=location.href.split('#')[0].split('?')[0];if(navigator.share)navigator.share({title:'ورد',text:'ورد: مصحف وختمة ومواقيت صلاة وأذكار',url:u}).catch(()=>{});else copyText(u);break;}else if(v==='set'){settingsSheet();break;}else{U.tab='more';U.more=v;if(v==='cal')U.calOff=0;}closeSheet();render();break;}
+  case 'qa':{const v=d.v;if(v==='listen'){U.tab='mushaf';U.mush='listen';}else if(v==='tas'){U.tab='azkar';U.azk='tas';}else if(v==='du'){U.tab='azkar';U.azk='du';}else if(v==='cal'||v==='ram'){U.tab='more';U.more=v;U.calOff=0;}else if(v==='more'){U.tab='more';U.more=null;}else U.tab=v;render();break;}
   case 'moreDu':U.tab='azkar';U.azk='du';U.duaCat=0;render();break;
   case 'moreBack':U.more=null;render();break;
   case 'calNav':U.calOff=+d.d?(U.calOff||0)+(+d.d):0;render(true,true);break;
@@ -1272,7 +1283,7 @@ document.addEventListener('keydown',e=>{
 /* ============ audio: needs a normal website (works on GitHub Pages) ============ */
 const AU=new Audio();AU.preload='none';
 const nk=t=>norm(t).replace(/\s+/g,'');
-const SAUDI_TOK=['السديس','الشريم','المعيقلي','الغامدي','القطامي','الدوسري','الجهني','البدير','الحذيفي','الثبيتي','عبدالمحسن','بليلة','خالدالجليل','محمدأيوب','علىجابر','عليجابر','أحمدالعجمي','عبداللهبصفر','المحيسني','إبراهيمالأخضر','أبوبكرالشاطري','إدريسأبكر','سلمانالعتيبي','عبدالعزيزالزهراني','بدرالتركي','عادلالكلباني','محمداللحيدان','عبدالرحمنالعوسي','صالحالصاهود','القحطاني','الزامل','المهنا','المطرود','البراك','الجرمي','سحيم','القرشي','حنيف','سهلياسين','وديعاليمني','عبداللهالموسى','الماجد','العجمي','ماهر','الخليفي','التميمي','الشعلان','الوهبي','العبيكان','الفالح','الحارثي','الشمراني','الرفاعي'].map(nk);
+const SAUDI_TOK=['السديس','الشريم','المعيقلي','الغامدي','القطامي','الدوسري','الجهني','البدير','الحذيفي','الثبيتي','عبدالمحسن','بليلة','خالدالجليل','محمدأيوب','علىجابر','عليجابر','أحمدالعجمي','عبداللهبصفر','المحيسني','إبراهيمالأخضر','أبوبكرالشاطري','إدريسأبكر','سلمانالعتيبي','عبدالعزيزالزهراني','بدرالتركي','عادلالكلباني','محمداللحيدان','عبدالرحمنالعوسي','صالحالصاهود','القحطاني','الزامل','التركي','المهنا','المطرود','البراك','الجرمي','سحيم','القرشي','حنيف','سهلياسين','وديعاليمني','عبداللهالموسى','الماجد','العجمي','ماهر','الخليفي','التميمي','الشعلان','الوهبي','العبيكان','الفالح','الحارثي','الشمراني','الرفاعي'].map(nk);
 let REC=null,RECERR=null,PL={s:0,rec:''},recLoading=null;
 function loadRec(){
   if(REC)return Promise.resolve();
@@ -1557,8 +1568,9 @@ function moreView(){
 }
 
 /* ============ listening: avatars, favourites, sleep timer ============ */
-const FB=[['ياسر الدوسري','https://server11.mp3quran.net/yasser/'],['ناصر القطامي','https://server6.mp3quran.net/qtm/'],['عبدالرحمن السديس','https://server11.mp3quran.net/sds/'],['سعود الشريم','https://server7.mp3quran.net/shur/'],['ماهر المعيقلي','https://server12.mp3quran.net/maher/'],['سعد الغامدي','https://server7.mp3quran.net/s_gmd/'],['علي الحذيفي','https://server9.mp3quran.net/hthfi/'],['صلاح البدير','https://server6.mp3quran.net/s_bud/'],['عبدالله الجهني','https://server13.mp3quran.net/jhn/'],['محمد أيوب','https://server8.mp3quran.net/ayyub/'],['خالد الجليل','https://server10.mp3quran.net/jleel/'],['مشاري العفاسي','https://server8.mp3quran.net/afs/']];
-const PRIOR=['السديس','الدوسري','القطامي','الشريم','المعيقلي','الغامدي','الحذيفي','البدير','الجهني','الثبيتي','العجمي','المحيسني','أيوب','الجليل','القحطاني','الزامل'].map(nk);
+const FB=[['عبد الرحمن السديس','https://server11.mp3quran.net/sds/'],['ماهر المعيقلي','https://server12.mp3quran.net/maher/'],['ياسر الدوسري','https://server11.mp3quran.net/yasser/'],['سعد الغامدي','https://server7.mp3quran.net/s_gmd/'],['بدر التركي','https://server10.mp3quran.net/bader/'],['أحمد العجمي','https://server10.mp3quran.net/ajm/'],['ناصر القطامي','https://server6.mp3quran.net/qtm/'],['سعود الشريم','https://server7.mp3quran.net/shur/'],['علي الحذيفي','https://server9.mp3quran.net/hthfi/'],['صلاح البدير','https://server6.mp3quran.net/s_bud/'],['عبدالله الجهني','https://server13.mp3quran.net/jhn/'],['محمد أيوب','https://server8.mp3quran.net/ayyub/'],['خالد الجليل','https://server10.mp3quran.net/jleel/'],['محمد صديق المنشاوي','https://server10.mp3quran.net/minsh/'],['عبد الباسط عبد الصمد','https://server7.mp3quran.net/basit/'],['محمود خليل الحصري','https://server13.mp3quran.net/husr/'],['مشاري راشد العفاسي','https://server8.mp3quran.net/afs/'],['أبو بكر الشاطري','https://server11.mp3quran.net/shatri/']];
+const PRIOR=['السديس','المعيقلي','الدوسري','الغامدي','التركي','العجمي','القطامي','الشريم','العفاسي','المنشاوي','عبدالباسط','الحصري','الشاطري','الحذيفي','البدير','الجهني','الثبيتي','المحيسني','أيوب','الجليل','القحطاني','الزامل'].map(nk);
+const EGY=['المنشاوي','عبدالباسط','الحصري','الطبلاوي','البنا','مصطفىاسماعيل','الرفاعي','نعينع','محمودعلي','عبدالباسط'].map(nk);
 const FAMOUS=['العفاسي','الحصري','المنشاوي','عبدالباسط','الطبلاوي','البنا','الرفاعي','ياسرسلامة','الشاطري','مصطفىاسماعيل','محمودخليل','الأخضر','نعينع'].map(nk);
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h;};
 const shortName=n=>n.replace(/^(الشيخ|القارئ|الدكتور|د\.)\s*/,'').trim();
@@ -1568,8 +1580,8 @@ function setSleep(m){clearTimeout(SLP.h);if(!m){SLP={end:0,h:null};return;}SLP={
 function featured(){
   const sc=r=>{const i=PRIOR.findIndex(t=>r.k.includes(t));return i<0?99:i;};
   const fav=REC.filter(r=>S.fav.includes(r.id));
-  const rest=REC.filter(r=>r.saudi&&!S.fav.includes(r.id)).sort((a,b)=>sc(a)-sc(b));
-  return fav.concat(rest).slice(0,16);
+  const rest=REC.filter(r=>(r.saudi||sc(r)<99)&&!S.fav.includes(r.id)).sort((a,b)=>sc(a)-sc(b));
+  return fav.concat(rest).slice(0,22);
 }
 function listenView(){
   if(!Q)return qLoading();
@@ -1589,13 +1601,13 @@ function listenView(){
 }
 function recList(q){
   const f=nk(q),m=U.recF||'saudi';
-  const pass=r=>m==='all'||(m==='fav'&&S.fav.includes(r.id))||(m==='saudi'&&r.saudi)||(m==='famous'&&(r.saudi||FAMOUS.some(t=>r.k.includes(t))));
+  const pass=r=>m==='all'||(m==='fav'&&S.fav.includes(r.id))||(m==='saudi'&&r.saudi)||(m==='egypt'&&EGY.some(t=>r.k.includes(t)))||(m==='famous'&&(r.saudi||FAMOUS.some(t=>r.k.includes(t))||EGY.some(t=>r.k.includes(t))));
   const a=REC.filter(r=>pass(r)&&(!f||r.k.includes(f))).slice(0,200);
   return a.map(r=>`<button class="li" data-act="pickRec" data-id="${r.id}">${avatar(r.name)}<span class="grow"><span class="nm" style="font-size:18px">${esc(r.name)}</span></span>${S.fav.includes(r.id)?`<span style="color:var(--gold)">${ic('starf').replace('<svg','<svg width="18" height="18"')}</span>`:''}${S.rec.id===r.id?'<span class="badge">✓</span>':''}</button>`).join('')||'<div class="empty">لا نتائج</div>';
 }
 function recSheet(){
   const m=U.recF||'saudi';
-  openSheet(`<h2>اختر القارئ</h2><div class="chips">${[['saudi','مشايخ السعودية'],['famous','الأشهر'],['fav','المفضلة'],['all','الكل']].map(([k,l])=>`<button class="chip" data-act="recFilter" data-v="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</div><label class="search" style="margin:0">${ic('search')}<input id="recq" type="search" placeholder="ابحث باسم القارئ" autocomplete="off"></label><div class="list" id="reclist">${recList('')}</div>`);
+  openSheet(`<h2>اختر القارئ</h2><div class="chips">${[['saudi','السعودية'],['egypt','مصر'],['famous','الأشهر'],['fav','المفضلة'],['all','الكل']].map(([k,l])=>`<button class="chip" data-act="recFilter" data-v="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</div><label class="search" style="margin:0">${ic('search')}<input id="recq" type="search" placeholder="ابحث باسم القارئ" autocomplete="off"></label><div class="list" id="reclist">${recList('')}</div>`);
 }
 
 
