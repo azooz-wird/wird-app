@@ -277,7 +277,7 @@ video{width:100%;border-radius:18px;background:#000}
 /* ===== v3: look, motion, mushaf pages ===== */
 :root{--paper:#F8F0DA;--paper2:#EFE2BF;--pink:#2A2112;--pgold:#B8892B;--pteal:#1F6F62}
 body{background:var(--bg)}
-.bgart .ph{position:absolute;inset:0;background-size:cover;background-position:center 35%;transform:scale(1.04);animation:kb 40s ease-in-out infinite alternate}
+.bgart .ph{position:absolute;inset:-8px;background-size:cover;background-position:center 40%;filter:blur(3px) saturate(1.15);transform:scale(1.04);animation:kb 40s ease-in-out infinite alternate}
 .bgart .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 80%,transparent) 0%,color-mix(in srgb,var(--bg) 60%,transparent) 42%,color-mix(in srgb,var(--bg) 88%,transparent) 100%)}
 @keyframes kb{to{transform:scale(1.12) translateY(-1.5%)}}
 #app[data-bg="photo"] .bgart{opacity:1}
@@ -437,6 +437,14 @@ body{background:var(--bg)}
 .fcard .src{font-size:12px;color:var(--muted)}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.8}
 
+.rhero{position:relative;overflow:hidden;border-radius:28px;color:#fff;background:linear-gradient(170deg,#091B38,#1E4A7C 60%,#3E7BB0);box-shadow:0 18px 40px -12px rgba(13,59,102,.6);isolation:isolate}
+.rsky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.rin{padding:22px 14px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:260px;justify-content:flex-end}
+.rl{font-size:14px;opacity:.92}
+.rboxes{display:flex;gap:8px;direction:ltr}
+.rb{min-width:66px;padding:10px 6px 8px;border-radius:16px;background:rgba(255,255,255,.13);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(246,217,139,.35);text-align:center}
+.rb b{display:block;font:800 30px/1.1 var(--f-body);font-variant-numeric:tabular-nums;color:#FFE9A8}
+.rb span{font-size:12px;opacity:.85}
 </style>
 </head>
 <body>
@@ -671,7 +679,7 @@ const STORIES=[
    {k:'text',h:'أحب الأعمال',v:'«الصَّلَاةُ عَلَى وَقْتِهَا»',p:'جواب النبي ﷺ حين سأله ابن مسعود: أي العمل أحب إلى الله؟ · متفق عليه'},
    {k:'text',h:'خطوة عملية',p:'استعن بمواقيت اليوم، وتهيأ للوضوء قبل الأذان بدقائق.'},
    {k:'cta',h:'مواقيتك اليوم',p:'حسب مدينتك ومذهب العصر الذي تختاره.',btn:'افتح المواقيت',go:'prayer'}]},
- {id:'teen',grp:'teen',title:'ذنوب شائعة عند المراهقين',sub:'١٣ بطاقة',c:['#6B1D3A','#E0674F'],cards:[
+ {id:'teen',grp:'teen',title:'احذر هذه العادات',sub:'١٣ بطاقة',c:['#6B1D3A','#E0674F'],cards:[
    {k:'text',h:'كلنا نخطئ',p:'هذه أخطاء منتشرة بين الشباب. نذكّر بها بلا تجريح، ومع كل خطأ نعطيك الحل.',v:'«كُلُّ ابْنِ آدَمَ خَطَّاءٌ، وَخَيْرُ الْخَطَّائِينَ التَّوَّابُونَ»',s:'رواه الترمذي وابن ماجه'},
    {k:'ayah',h:'الغيبة والكلام عن الناس في الشلّة',r:[49,12,12],t:'الحل: غيّر الموضوع أو غادر المجلس. «فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ» متفق عليه.'},
    {k:'ayah',h:'السخرية والتنمر والألقاب',r:[49,11,11],t:'الحل: اعتذر لمن آذيته، وكن في صف المتنمَّر عليه.'},
@@ -685,7 +693,7 @@ const STORIES=[
    {k:'ayah',h:'عقوق الوالدين ورفع الصوت عليهما',r:[17,23,23],t:'الحل: اعتذر لهما، وقل قولاً كريماً، وساعدهما في البيت.'},
    {k:'ayah',h:'باب التوبة مفتوح',r:[39,53,53]},
    {k:'cta',h:'ابدأ الآن',p:'أدعية المغفرة والتوبة جاهزة لك.',btn:'افتح أدعية المغفرة',go:'du'}]},
- {id:'kids',grp:'kids',title:'أخلاق المسلم الصغير',sub:'٩ بطاقات',c:['#F29F05','#F2594A'],cards:[
+ {id:'kids',grp:'kids',title:'أخلاقي الجميلة',sub:'٩ بطاقات',c:['#F29F05','#F2594A'],cards:[
    {k:'text',h:'عادات تجعلك محبوباً',p:'ثماني عادات جميلة يحبها الله ويحبها الناس. جاهز؟'},
    {k:'text',h:'قل بسم الله',v:'«يَا غُلَامُ، سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ، وَكُلْ مِمَّا يَلِيكَ»',p:'قالها النبي ﷺ لطفل صغير · متفق عليه'},
    {k:'text',h:'ابدأ بالسلام',v:'«أَفْشُوا السَّلَامَ بَيْنَكُمْ»',p:'قل السلام عليكم لمن تعرف ولمن لا تعرف · رواه مسلم'},
@@ -782,7 +790,7 @@ function homeView(){
    +`<button class="ck" data-act="azFlag" data-k="am" aria-pressed="${!!l.am}"><i></i>أذكار الصباح</button><button class="ck" data-act="azFlag" data-k="pm" aria-pressed="${!!l.pm}"><i></i>أذكار المساء</button><button class="ck" data-act="goKh" aria-pressed="${khTodayDone()}"><i></i>ورد القرآن</button>`;
   const streak=khStreak();
   return `<header class="hd"><div class="brand"><span class="lgbox">${LOGO()}</span><b>ورد</b></div><span class="sub">${gregText()}</span><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header>
-  <div class="stack">${heroHTML()}${banners.join('')}${khCardHome()}${occCard()}
+  <div class="stack">${heroHTML()}${banners.join('')}${khCardHome()}${ramCard()}${occCard()}
   <div class="card stack" style="gap:12px"><div class="row between"><h2>يومك</h2><span class="sub">${ar(done)} من ٨${streak>1?` · ${ar(streak)} أيام متتالية في القراءة`:''}</span></div><div class="checks">${items}</div></div>
   ${Q?vodCard():''}
   <div class="grid2"><button class="tile" data-act="tab" data-v="azkar" data-sub="tas">${ic('beads')}<b>المسبحة</b><span>عدّاد بتسبيحات مختارة</span></button>
@@ -961,7 +969,7 @@ function azkarView(){
 }
 
 /* ============ AWARE ============ */
-const GRP=[['worship','عبادات وأذكار'],['teen','للمراهقين'],['kids','للصغار']];
+const GRP=[['worship','عبادات وأذكار'],['teen','ركن الشباب'],['kids','ركن الصغار']];
 const QUIZ=[
 ['كم عدد أركان الإسلام؟',['٣','٥','٧'],1],
 ['ما أطول سورة في القرآن؟',['البقرة','النساء','آل عمران'],0],
@@ -1099,8 +1107,6 @@ function settingsSheet(confirm=false){
   <div class="fld">الوضع${ch('setTheme',th,S.theme||'auto')}</div>
   <div class="fld">اللون<div class="row" style="gap:10px;flex-wrap:wrap">${SKINS.map(k=>`<button class="sw" data-act="setSkin" data-v="${k[0]}" aria-pressed="${S.skin===k[0]}" aria-label="${k[1]}" style="background:linear-gradient(135deg,${isDark()?k[3]:k[2]} 55%,${isDark()?k[5]:k[4]} 55%)"></button>`).join('')}</div></div>
   <div class="fld">خلفية الصفحات${ch('setBg',bgs,S.bg)}</div>
-  <div class="fld">صورة الحرم<span class="sub">${USERPH?'صورتك تظهر الآن خلف القوائم بشفافية.':SITEPH?'صورة الحرم الخاصة بالموقع تظهر خلف القوائم.':'اختر صورة للحرم من جهازك لتظهر خلف القوائم بشفافية جميلة.'}</span>
-   <div class="row" style="gap:8px"><label class="btn soft" style="flex:1;cursor:pointer">${ic('camera').replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"')} اختر صورة<input type="file" id="phIn" accept="image/*" hidden></label>${USERPH?'<button class="btn ghost" data-act="photoClear">إزالة</button>':''}</div></div>
   <div class="fld">الأرقام${ch('setDg',[['w','<bdi dir="ltr">1 2 3</bdi>'],['a','<span data-keep>٠ ١ ٢ ٣</span>']],S.dg)}</div>
   <div class="fld">خط القرآن والأذكار${ch('setQf',[['sch','شهرزاد'],['amiri','أميري'],['naskh','نسخ']],S.qf)}</div>
   <div class="sect">المواقيت</div>
@@ -1142,7 +1148,7 @@ function tick(force){
   lastSig=st.sig;
   const cd=$('#cd');if(cd){let s=Math.max(0,Math.round((st.next[1]-new Date())/1000));const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;cd.innerHTML='بعد <bdi dir="ltr">'+ar(`${pad(h)}:${pad(mi)}:${pad(se)}`)+'</bdi>';}
 }
-setInterval(()=>{tick(false);slpTick();},1000);
+setInterval(()=>{tick(false);slpTick();ramTick();},1000);
 
 document.addEventListener('click',e=>{
   const ay=e.target.closest('.ay');if(ay&&$('#reader')&&!$('#sheetbd')){if(S.hifz){ay.classList.toggle('rev');return;}ayahSheet(+ay.dataset.g);return;}
@@ -1204,6 +1210,7 @@ document.addEventListener('click',e=>{
   case 'mpPrev':stepSurah(-1);break;
   case 'mpClose':AU.pause();PL={s:0,rec:''};renderMini();render(true);break;
   case 'moreGo':{const v=d.v;if(v==='quiz'){U.tab='aware';QZ=newQuiz();U.more=null;}else if(v==='share'){const u=location.href.split('#')[0].split('?')[0];if(navigator.share)navigator.share({title:'ورد',text:'ورد: مصحف وختمة ومواقيت صلاة وأذكار',url:u}).catch(()=>{});else copyText(u);break;}else if(v==='set'){settingsSheet();break;}else{U.tab='more';U.more=v;if(v==='cal')U.calOff=0;}closeSheet();render();break;}
+  case 'moreDu':U.tab='azkar';U.azk='du';U.duaCat=0;render();break;
   case 'moreBack':U.more=null;render();break;
   case 'calNav':U.calOff=+d.d?(U.calOff||0)+(+d.d):0;render(true,true);break;
   case 'setTheme':S.theme=d.v;save();applyLook();settingsSheet();break;
@@ -1252,7 +1259,7 @@ function loadRec(){
       if(!r.ok)throw new Error('http');
       const j=await r.json();
       REC=(j.reciters||[]).map(x=>{
-        const mo=(x.moshaf||[]).map(m=>({id:m.id,name:m.name||'',server:m.server,list:String(m.surah_list||'').split(',').map(Number).filter(n=>n>=1&&n<=114)})).filter(m=>m.server&&m.list.length);
+        const mo=(x.moshaf||[]).map(m=>({id:m.id,name:m.name||'',server:m.server,list:String(m.surah_list||'').split(',').map(Number).filter(n=>n>=1&&n<=114).sort((a,b)=>a-b)})).filter(m=>m.server&&m.list.length);
         const k=nk(x.name||'');return{id:x.id,name:x.name,k,saudi:SAUDI_TOK.some(t=>k.includes(t)),mo};
       }).filter(x=>x.name&&x.mo.length);
       if(!REC.length)throw new Error('empty');
@@ -1356,8 +1363,8 @@ const fmtN=n=>ar(Number(n).toLocaleString('en-US',{maximumFractionDigits:2}));
 
 /* background photo: the site's own haram.jpg, or one the person picks */
 const PHK='wird-photo';let USERPH=null,SITEPH=false;
-try{USERPH=localStorage.getItem(PHK);}catch(e){}
-const photoURL=()=>USERPH||(SITEPH?'haram.jpg':null);
+try{USERPH=null;}catch(e){}
+const photoURL=()=>SITEPH?'haram.jpg':null;
 (function(){try{const im=new Image();im.onload=()=>{SITEPH=true;applyLook();};im.src='haram.jpg';}catch(e){}})();
 function setPhoto(file){
   if(!file)return;const fr=new FileReader();
@@ -1500,6 +1507,7 @@ function fastView(){
 
 /* ============ the "more" hub ============ */
 const MORE=[
+ ['ram','رمضان','عدّاد تنازلي وأجواء الشهر','fast',['#0D3B66','#3F7CAC']],
  ['cal','التقويم والمناسبات','التاريخ الهجري وأقرب المناسبات','cal',['#0E5A52','#2BA394']],
  ['names','أسماء الله الحسنى','٩٩ اسماً بمعانيها','names',['#5B3A8E','#9B7BD0']],
  ['fast','دليل الصيام','النوافل وأقرب موعد لكل منها','fast',['#A5500A','#E8A04A']],
@@ -1510,8 +1518,8 @@ const MORE=[
  ['set','الإعدادات','الألوان والخلفية والأرقام','gear',['#3E3A36','#8A8279']]];
 function moreView(){
   if(U.more){
-    const t={cal:'التقويم والمناسبات',names:'أسماء الله الحسنى',fast:'دليل الصيام',zakat:'حاسبة الزكاة',stats:'إحصائياتي'}[U.more]||'';
-    const body=U.more==='cal'?calView():U.more==='names'?namesView():U.more==='fast'?fastView():U.more==='zakat'?zakatView():statsView();
+    const t={ram:'رمضان',cal:'التقويم والمناسبات',names:'أسماء الله الحسنى',fast:'دليل الصيام',zakat:'حاسبة الزكاة',stats:'إحصائياتي'}[U.more]||'';
+    const body=U.more==='ram'?ramView():U.more==='cal'?calView():U.more==='names'?namesView():U.more==='fast'?fastView():U.more==='zakat'?zakatView():statsView();
     return `<header class="subhd"><button class="ibtn" data-act="moreBack" aria-label="رجوع">${ic('back')}</button><h1>${t}</h1></header>${body}`;
   }
   return `<header class="hd"><h1>المزيد</h1><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header><div class="stack">
@@ -1559,6 +1567,56 @@ function recList(q){
 function recSheet(){
   const m=U.recF||'saudi';
   openSheet(`<h2>اختر القارئ</h2><div class="chips">${[['saudi','مشايخ السعودية'],['famous','الأشهر'],['fav','المفضلة'],['all','الكل']].map(([k,l])=>`<button class="chip" data-act="recFilter" data-v="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</div><label class="search" style="margin:0">${ic('search')}<input id="recq" type="search" placeholder="ابحث باسم القارئ" autocomplete="off"></label><div class="list" id="reclist">${recList('')}</div>`);
+}
+
+
+/* ============ Ramadan ============ */
+function ramState(){
+  const h=hinfo(t12()),now=new Date();
+  if(!window.adhan)return null;
+  if(h.month===9){
+    const a=calDay0(),b=calDay1();let tgt,lbl;
+    if(now<a.fajr){tgt=a.fajr;lbl='يبدأ الإمساك بعد';}
+    else if(now<a.maghrib){tgt=a.maghrib;lbl='الإفطار بعد';}
+    else{tgt=b.fajr;lbl='الإمساك القادم بعد';}
+    return{on:1,day:h.day,tgt,lbl,a};
+  }
+  const u=upcoming().find(o=>o.n==='أول رمضان');if(!u)return null;
+  const d=calcDay(u.i);return{on:0,i:u.i,tgt:d.fajr,lbl:'يبدأ رمضان بعد',date:u.t};
+}
+const calDay0=()=>calcDay(0),calDay1=()=>calcDay(1);
+function ramCard(){
+  const r=ramState();if(!r||(!r.on&&r.i>100))return '';
+  return `<button class="card row occ" data-act="moreGo" data-v="ram" style="text-align:start;gap:14px;background:linear-gradient(135deg,#0D2748,#25507F);color:#fff;border-color:transparent"><span class="occd" style="background:linear-gradient(150deg,#F6D98B,#C08A22);color:#3a2800"><b>${r.on?ar(r.day):ar(r.i)}</b><i>${r.on?'رمضان':'يوماً'}</i></span><span style="flex:1;min-width:0"><b>${r.on?'رمضان كريم':'رمضان على الأبواب'}</b><br><span style="font-size:13px;opacity:.85">${r.on?'اليوم '+ar(r.day)+' من الشهر المبارك':'بعد '+ar(r.i)+' يوماً'} · العدّاد والأجواء</span></span>${ic('back').replace('<svg','<svg style="stroke:#fff"')}</button>`;
+}
+function ramTime(){
+  const r=ramState();if(!r)return null;
+  let s=Math.max(0,Math.floor((r.tgt-new Date())/1000));
+  return{r,d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+}
+const ramBox=(v,l,id)=>`<div class="rb"><b id="${id}">${ar(pad(v))}</b><span>${l}</span></div>`;
+function ramTick(){
+  if(U.tab!=='more'||U.more!=='ram')return;
+  const t=ramTime();if(!t)return;
+  [['rd',t.d],['rh',t.h],['rm',t.m],['rs',t.s]].forEach(([id,v])=>{const e=$('#'+id);if(e)e.textContent=ar(pad(v));});
+}
+function ramView(){
+  const t=ramTime();
+  if(!t)return `<div class="empty">${star()}<b>تعذر حساب المواقيت</b></div>`;
+  const r=t.r;
+  const stars=Array.from({length:26},(_,i)=>`<circle cx="${(i*83)%360+10}" cy="${(i*47)%150+8}" r="${i%3?1:1.6}" fill="#fff" opacity="${.3+(i%5)/9}" class="${i%4?'':'star'}" style="animation-delay:${i%6*.5}s"/>`).join('');
+  const sky=`<svg class="rsky" viewBox="0 0 380 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stars}<g transform="translate(300 62)"><circle r="46" fill="#F6D98B" opacity=".14"/><path d="M12-30A34 34 0 1 0 12 30 27 27 0 1 1 12-30z" fill="#F6D98B"/><path d="M28-8l2.4 5 5.4.6-4 3.6 1.1 5.3-4.9-2.7-4.8 2.7 1.1-5.3-4-3.6 5.4-.6z" fill="#FFF3C8"/></g><g fill="#F6D98B"><path d="M60 0v26" stroke="#F6D98B" stroke-width="1.5"/><path d="M48 26h24l5 10H43z"/><rect x="46" y="36" width="28" height="34" rx="9" opacity=".9"/><path d="M50 70h20l-4 8H54z"/><rect x="52" y="44" width="16" height="18" rx="6" fill="#B3541E" opacity=".75"/></g><g fill="#F6D98B" opacity=".7" transform="translate(120 0) scale(.7)"><path d="M60 0v26" stroke="#F6D98B" stroke-width="1.5"/><path d="M48 26h24l5 10H43z"/><rect x="46" y="36" width="28" height="34" rx="9"/><path d="M50 70h20l-4 8H54z"/></g></svg>`;
+  const head=`<div class="rhero">${sky}<div class="rin"><span class="rl">${r.lbl}</span><div class="rboxes">${r.on?'':ramBox(t.d,'يوم','rd')}${ramBox(t.h,'ساعة','rh')}${ramBox(t.m,'دقيقة','rm')}${ramBox(t.s,'ثانية','rs')}</div>${r.on?`<span class="rl">اليوم ${ar(r.day)} من رمضان</span>`:`<span class="rl">${gdate(r.date)} تقريباً · حسب رؤية الهلال</span>`}</div></div>`;
+  let body='';
+  if(r.on){
+    const a=r.a;
+    body+=`<div class="grid2"><div class="card" style="text-align:center"><span class="sub">الإمساك (الفجر)</span><div class="big2">${fmtT(a.fajr)}</div></div><div class="card" style="text-align:center"><span class="sub">الإفطار (المغرب)</span><div class="big2">${fmtT(a.maghrib)}</div></div></div>`;
+    body+=`<div class="card stack" style="gap:10px"><h2>أيام الشهر</h2><div class="calg" style="grid-template-columns:repeat(6,1fr)">${Array.from({length:30},(_,i)=>`<div class="cc ${i+1===r.day?'t':i+1<r.day?'o':''}" style="aspect-ratio:1"><b>${ar(i+1)}</b></div>`).join('')}</div></div>`;
+  }
+  body+=`<div class="card stack" style="gap:10px"><h2>استعد لرمضان</h2>
+   ${[['ختمة في رمضان','٣٠ يوماً، نحو ٢٠ صفحة في اليوم','khQuick','30'],['أدعية الصيام والإفطار','من القرآن والسنة','goDu','']].map(([n,s,a,v])=>`<button class="li card" style="border-radius:16px;box-shadow:none" data-act="${a==='goDu'?'moreDu':a}" ${v?`data-days="${v}"`:''}><span class="grow"><b>${n}</b><br><span class="mt">${s}</span></span></button>`).join('')}</div>
+  <div class="card stack" style="gap:6px"><h2>معلومات تهمّك</h2><p class="hd2" style="font-size:14px;line-height:1.9">• العشر الأواخر فيها ليلة القدر، فأكثر من الدعاء: «اللهم إنك عفوّ تحب العفو فاعف عني».<br>• «من صام رمضان إيماناً واحتساباً غُفر له ما تقدّم من ذنبه» (متفق عليه).<br>• أفطر على تمر أو ماء، وادعُ عند الإفطار فإن للصائم دعوة لا تُردّ.<br>• بداية الشهر ونهايته تثبت برؤية الهلال، فاعتمد إعلان بلدك.</p></div>`;
+  return `<div class="stack">${head}${body}</div>`;
 }
 
 /* ============ boot ============ */
