@@ -1285,6 +1285,7 @@ document.addEventListener('click',e=>{
   case 'setBg':S.bg=d.v;save();applyLook();settingsSheet();break;
   case 'notifToggle':notifToggle();break;
   case 'notifTest':notifTest();break;
+  case 'featF':U.featF=d.v;render(true);break;
   case 'alK':{const c=alertCfg();c.k[d.k]=c.k[d.k]?0:1;save();scheduleNotif();settingsSheet();break;}
   case 'alPre':{alertCfg().pre=+d.m;save();scheduleNotif();settingsSheet();break;}
   case 'alSound':{alertCfg().sound=d.v;save();settingsSheet();break;}
@@ -1664,7 +1665,8 @@ function moreView(){
 /* ============ listening: avatars, favourites, sleep timer ============ */
 const FB=[['عبد الرحمن السديس','https://server11.mp3quran.net/sds/'],['ماهر المعيقلي','https://server12.mp3quran.net/maher/'],['ياسر الدوسري','https://server11.mp3quran.net/yasser/'],['سعد الغامدي','https://server7.mp3quran.net/s_gmd/'],['بدر التركي','https://server10.mp3quran.net/bader/'],['أحمد العجمي','https://server10.mp3quran.net/ajm/'],['ناصر القطامي','https://server6.mp3quran.net/qtm/'],['سعود الشريم','https://server7.mp3quran.net/shur/'],['علي الحذيفي','https://server9.mp3quran.net/hthfi/'],['صلاح البدير','https://server6.mp3quran.net/s_bud/'],['عبدالله الجهني','https://server13.mp3quran.net/jhn/'],['محمد أيوب','https://server8.mp3quran.net/ayyub/'],['خالد الجليل','https://server10.mp3quran.net/jleel/'],['محمد صديق المنشاوي','https://server10.mp3quran.net/minsh/'],['عبد الباسط عبد الصمد','https://server7.mp3quran.net/basit/'],['محمود خليل الحصري','https://server13.mp3quran.net/husr/'],['مشاري راشد العفاسي','https://server8.mp3quran.net/afs/'],['أبو بكر الشاطري','https://server11.mp3quran.net/shatri/']];
 const PRIOR=['السديس','المعيقلي','الدوسري','الغامدي','التركي','العجمي','القطامي','الشريم','العفاسي','المنشاوي','عبدالباسط','الحصري','الشاطري','الحذيفي','البدير','الجهني','الثبيتي','المحيسني','أيوب','الجليل','القحطاني','الزامل'].map(nk);
-const EGY=['المنشاوي','عبدالباسط','الحصري','الطبلاوي','البنا','مصطفىاسماعيل','الرفاعي','نعينع','محمودعلي','عبدالباسط'].map(nk);
+const EGY=['المنشاوي','عبدالباسط','الحصري','الطبلاوي','البنا','مصطفىاسماعيل','نعينع','محمودعلي','جبريل','الشحات','الفشني','أبوالعينين','عبدالعظيمزاهر'].map(nk);
+const OTHER=['العفاسي','الشاطري','أبكر','الكندري','الدغوش','الجريسي','الديري','بوخاطر','سلامة','الجزائري','المغربي'].map(nk);
 const FAMOUS=['العفاسي','الحصري','المنشاوي','عبدالباسط','الطبلاوي','البنا','الرفاعي','ياسرسلامة','الشاطري','مصطفىاسماعيل','محمودخليل','الأخضر','نعينع'].map(nk);
 const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h;};
 const shortName=n=>n.replace(/^(الشيخ|القارئ|الدكتور|د\.)\s*/,'').trim();
@@ -1673,9 +1675,12 @@ let SLP={end:0,h:null};
 function setSleep(m){clearTimeout(SLP.h);if(!m){SLP={end:0,h:null};return;}SLP={end:Date.now()+m*60000,m,h:setTimeout(()=>{AU.pause();SLP={end:0,h:null};toast('انتهى مؤقت النوم');if(U.tab==='mushaf')render(true);},m*60000)};}
 function featured(){
   const sc=r=>{const i=PRIOR.findIndex(t=>r.k.includes(t));return i<0?99:i;};
-  const fav=REC.filter(r=>S.fav.includes(r.id));
-  const rest=REC.filter(r=>(r.saudi||sc(r)<99)&&!S.fav.includes(r.id)).sort((a,b)=>sc(a)-sc(b));
-  return fav.concat(rest).slice(0,22);
+  const f=U.featF||'all';
+  const isE=r=>EGY.some(t=>r.k.includes(t)),isO=r=>OTHER.some(t=>r.k.includes(t));
+  const ok=r=>f==='saudi'?r.saudi&&!isE(r):f==='egypt'?isE(r):f==='other'?isO(r)&&!r.saudi:(r.saudi||isE(r)||isO(r)||sc(r)<99);
+  const fav=REC.filter(r=>S.fav.includes(r.id)&&ok(r));
+  const rest=REC.filter(r=>ok(r)&&!S.fav.includes(r.id)).sort((a,b)=>sc(a)-sc(b));
+  return fav.concat(rest).slice(0,60);
 }
 function listenView(){
   if(!Q)return qLoading();
@@ -1684,6 +1689,7 @@ function listenView(){
   const rc=curRec(),mo=curMo(rc),fav=S.fav.includes(rc.id);
   const feat=featured().map(r=>`<button class="fch" data-act="pickRec" data-id="${r.id}" aria-pressed="${r.id===rc.id}">${avatar(r.name)}<span class="t">${esc(shortName(r.name))}</span></button>`).join('');
   const head=`<div class="card rcard stack" style="gap:12px"><div class="row" style="gap:12px">${avatar(rc.name,'lg')}<div style="min-width:0;flex:1"><span class="sub">القارئ</span><h2 class="ell">${esc(rc.name)}</h2></div><button class="ibtn" data-act="favRec" data-id="${rc.id}" aria-label="مفضلة" style="${fav?'color:var(--gold)':''}">${ic(fav?'starf':'star0')}</button></div>
+   <div class="chips">${[['all','الكل'],['saudi','السعودية'],['egypt','مصر'],['other','دول أخرى']].map(([k,l])=>`<button class="chip" data-act="featF" data-v="${k}" aria-pressed="${(U.featF||'all')===k}">${l}</button>`).join('')}</div>
    <div class="chips" style="gap:2px">${feat}</div>
    <div class="row" style="gap:8px"><button class="btn soft" data-act="recSheet" style="flex:1">${ic('search').replace('<svg','<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"')} كل القرّاء</button><button class="chip" data-act="repT" aria-pressed="${S.rep==='one'}">${ic('repeat').replace('<svg','<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"')} تكرار السورة</button></div>
    ${rc.mo.length>1?`<label class="fld">الرواية والنسخة<select id="recMo">${rc.mo.map((m,i)=>`<option value="${i}" ${m===mo?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>`:''}
