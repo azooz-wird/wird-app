@@ -491,6 +491,25 @@ body{background:var(--bg)}
 .hbk{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px 4px;text-align:start;border-bottom:1px solid var(--line)}
 .hbk span{color:var(--muted);font-size:13px;flex:none}
 .hotd p{font-size:18px;line-height:2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+
+/* home ramadan hero */
+.rh{position:relative;overflow:hidden;border-radius:28px;padding:20px 16px 16px;color:#fff;text-align:center;background:linear-gradient(165deg,#07152E 0%,#12305E 52%,#2A5C8E 100%);box-shadow:0 18px 36px -16px rgba(7,21,46,.7),inset 0 0 0 1px rgba(246,217,139,.25);cursor:pointer;display:block;width:100%}
+.rh .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rh .sky .tw{animation:rhtw 3.2s ease-in-out infinite}
+@keyframes rhtw{0%,100%{opacity:.25}50%{opacity:1}}
+.rh .lan{position:absolute;top:0;left:18px;width:46px;transform-origin:50% 0;animation:rhsw 5s ease-in-out infinite}
+.rh .lan .gl{animation:rhgl 2.6s ease-in-out infinite}
+@keyframes rhsw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes rhgl{0%,100%{opacity:.75}50%{opacity:1}}
+.rh .moon{position:absolute;top:14px;right:16px;width:54px;filter:drop-shadow(0 0 14px rgba(246,217,139,.55))}
+.rh .mosq{position:absolute;bottom:0;left:0;right:0;width:100%;height:70px;opacity:.9}
+.rh .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:22px}
+.rh .t1{font:800 26px/1.2 var(--f-body);background:linear-gradient(180deg,#FFF3C8,#F0C25C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rh .t2{font-size:13.5px;opacity:.9}
+.rh .rboxes{gap:7px}
+.rh .rb{min-width:62px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(246,217,139,.3)}
+.rh .t3{margin-bottom:34px;font-size:12.5px;opacity:.8}
+@media (prefers-reduced-motion:reduce){.rh *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -852,7 +871,7 @@ function homeView(){
   ${grp('النوافل',[['witr','الوتر'],['duha','الضحى'],['rawatib','الرواتب'],['qiyam','قيام الليل']],4)}
   ${grp('الأذكار والقرآن',[['am','أذكار الصباح','azFlag'],['pm','أذكار المساء','azFlag'],['kh','ورد القرآن','goKh']],3)}</div>`;
   return `<header class="hd"><div class="brand"><span class="lgbox">${LOGO()}</span><b>ورد</b></div><span class="sub">${gregText()}</span><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header>
-  <div class="stack">${heroHTML()}${quickRow()}${khCardHome()}${daily}${ramNow()}${hotdCard()}
+  <div class="stack">${heroHTML()}${quickRow()}${khCardHome()}${ramHero()}${daily}
   ${Q?vodCard():''}
 </div>`;
 }
@@ -1295,7 +1314,7 @@ function tick(force){
   lastSig=st.sig;
   const cd=$('#cd');if(cd){let s=Math.max(0,Math.round((st.next[1]-new Date())/1000));const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;cd.innerHTML='بعد <bdi dir="ltr">'+ar(`${pad(h)}:${pad(mi)}:${pad(se)}`)+'</bdi>';}
 }
-setInterval(()=>{tick(false);slpTick();ramTick();},1000);
+setInterval(()=>{tick(false);slpTick();ramTick();ramHeroTick();},1000);
 
 document.addEventListener('click',e=>{
   const ay=e.target.closest('.ay');if(ay&&$('#reader')&&!$('#sheetbd')){if(S.hifz){ay.classList.toggle('rev');return;}ayahSheet(+ay.dataset.g);return;}
@@ -1784,6 +1803,26 @@ function ramTick(){
   if(U.tab!=='more'||U.more!=='ram')return;
   const t=ramTime();if(!t)return;
   [['rd',t.d],['rh',t.h],['rm',t.m],['rs',t.s]].forEach(([id,v])=>{const e=$('#'+id);if(e)e.textContent=ar(pad(v));});
+}
+
+function ramHero(){
+  const r=ramState();if(!r)return '';
+  const T=ramTime();if(!T)return '';
+  const stars=Array.from({length:30},(_,i)=>`<circle cx="${(i*73)%360+8}" cy="${(i*41)%120+6}" r="${i%4?0.9:1.5}" fill="#fff" class="${i%3?'':'tw'}" style="animation-delay:${i%7*.45}s" opacity=".55"/>`).join('');
+  const sky=`<svg class="sky" viewBox="0 0 360 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stars}</svg>
+  <svg class="moon" viewBox="-40 -40 80 80" aria-hidden="true"><path d="M10-30A32 32 0 1 0 10 30 25 25 0 1 1 10-30z" fill="#F6D98B"/><path d="M24-6l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#FFF3C8"/></svg>
+  <svg class="lan" viewBox="0 0 46 90" aria-hidden="true"><path d="M23 0v22" stroke="#F6D98B" stroke-width="1.5"/><path d="M13 22h20l3 7H10z" fill="#E0AE3C"/><path d="M12 29h22l-3 36H15z" fill="#F6D98B" opacity=".25" stroke="#F6D98B" stroke-width="1.3"/><path class="gl" d="M16 33h14l-2 28H18z" fill="#FFD36B"/><path d="M23 33v28M16 47h14" stroke="#B8801F" stroke-width="1"/><path d="M12 65h22l-4 8H16z" fill="#E0AE3C"/><circle cx="23" cy="79" r="3" fill="#F6D98B"/></svg>
+  <svg class="mosq" viewBox="0 0 360 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V50h22V30l5-12 5 12v20h14v-14a18 18 0 0 1 36 0v14h14V22l4-14 4 14v28h16V40c0-14 22-14 22 0v10h20V36a24 24 0 0 1 48 0v14h12V26l5-14 5 14v24h16V46h18V30l5-12 5 12v20h20V38a16 16 0 0 1 32 0v12h12V18l5-14 5 14v32h14V70z" fill="#050E1F" opacity=".85"/></svg>`;
+  const title=r.on?'رمضان كريم':'رمضان على الأبواب';
+  const sub=r.on?`اليوم ${ar(r.day)} من الشهر المبارك · ${r.lbl}`:r.lbl;
+  const foot=r.on?'تقبّل الله صيامكم وقيامكم':`${gdate(r.date)} تقريباً · حسب رؤية الهلال`;
+  return `<div class="rh" role="button" tabindex="0" data-act="moreGo" data-v="ram">${sky}<div class="in"><div class="t1">${title}</div><div class="t2">${sub}</div>
+  <div class="rboxes">${r.on?'':`<div class="rb"><b class="hrd">${ar(pad(T.d))}</b><span>يوم</span></div>`}<div class="rb"><b class="hrh">${ar(pad(T.h))}</b><span>ساعة</span></div><div class="rb"><b class="hrm">${ar(pad(T.m))}</b><span>دقيقة</span></div><div class="rb"><b class="hrs">${ar(pad(T.s))}</b><span>ثانية</span></div></div>
+  <div class="t3">${foot}</div></div></div>`;
+}
+function ramHeroTick(){
+  if(U.tab!=='home')return;const T=ramTime();if(!T)return;
+  [['hrd',T.d],['hrh',T.h],['hrm',T.m],['hrs',T.s]].forEach(([c,v])=>{const e=$('.'+c);if(e)e.textContent=ar(pad(v));});
 }
 function ramView(){
   const t=ramTime();
