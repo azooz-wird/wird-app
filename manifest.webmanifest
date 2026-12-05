@@ -1,14 +1,14 @@
 {
- "name": "ورد",
- "short_name": "ورد",
+ "name": "وِرْد",
+ "short_name": "وِرْد",
  "description": "مصحف وختمة ومواقيت صلاة وأذكار وأدعية",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#F5F0E5",
- "theme_color": "#14110A",
+ "background_color": "#0A1A33",
+ "theme_color": "#0A1A33",
  "icons": [
   {
    "src": "icon-192.png",
