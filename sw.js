@@ -1,4 +1,4 @@
-const V='wird-v18';
+const V='wird-v19';
 const CORE=['./','index.html','quran.json','manifest.webmanifest','icon-192.png','icon-512.png',
 'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-arabic-800-normal.woff2',
 'fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2','fonts/cairo-latin-800-normal.woff2',
@@ -29,4 +29,4 @@ async function adhanResp(r){
   let st=m[1]?+m[1]:0,en=m[2]?Math.min(+m[2],n-1):n-1;
   return new Response(b.slice(st,en+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':'bytes '+st+'-'+en+'/'+n,'Content-Length':String(en-st+1),'Accept-Ranges':'bytes'}});
 }
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')));});
+self.addEventListener('notificationclick',e=>{e.notification.close();const k=e.notification.data&&e.notification.data.k;e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{if(l.length){if(k)l[0].postMessage({pray:k});return l[0].focus();}return clients.openWindow(k?'./?pray='+k:'./');}));});
