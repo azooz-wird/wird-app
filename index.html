@@ -670,61 +670,28 @@ body{background:var(--bg)}
 .pgno{text-align:center;color:var(--muted);margin:18px 0 8px;font-size:15px}
 .rd{padding-bottom:20px}
 
-/* ===== قصص الأنبياء ===== */
+/* ===== القصص ===== */
+.vban{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#000));color:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.vban b{font:800 20px var(--f-display)}.vban span{font-size:14px;opacity:.92;line-height:1.7}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:680px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1180px){.vgrid{grid-template-columns:repeat(4,1fr)}}
+.vsq{position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#111;display:block;text-align:start;box-shadow:0 8px 22px rgba(0,0,0,.18);transition:transform .2s}
+button.vsq:active{transform:scale(.97)}
+.vsq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vsg{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82) 100%)}
+.vsq b{position:absolute;inset-inline:12px;bottom:11px;color:#fff;font:700 16px/1.45 var(--f-display);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.vsp{position:absolute;top:10px;inset-inline-start:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#222;display:grid;place-items:center}
+.vsp svg{width:18px;height:18px}
+.vsd{position:absolute;top:12px;inset-inline-end:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
+.vsq.soon{background:var(--surface);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:none}
+.vsq.soon b{position:static;color:var(--ink);text-shadow:none;font-size:20px}
+.vsq.soon span{font-size:13px;color:var(--muted);padding:0 10px}
 .vidp{position:absolute;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;color:#fff}
-.vidp .qptop{padding-top:calc(12px + env(safe-area-inset-top))}
+.vidp .qptop{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;font:700 17px var(--f-display)}
+.vidp .qptop button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
 .vidp video{flex:1;min-height:0;width:100%;background:#000;object-fit:contain}
-.qgrid{display:grid;grid-template-columns:1fr;gap:12px}
-.qcard{display:flex;align-items:stretch;gap:0;text-align:start;border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.08);position:relative;min-height:112px;transition:transform .2s}
-.qcard:active{transform:scale(.985)}
-.qcv{width:112px;flex:none;position:relative;overflow:hidden}
-.qcv .qart{position:absolute;inset:0;width:100%;height:100%}
-.qct{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;gap:3px;justify-content:center}
-.qct b{font:700 18px/1.3 var(--f-display)}
-.qct span{font-size:13.5px;color:var(--muted)}
-.qct i{font-style:normal;font-size:12px;color:var(--accent);margin-top:2px}
-.qcp{position:absolute;inset-inline-end:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
-.qcp svg{width:18px;height:18px;fill:currentColor;stroke:none}
-@media(min-width:680px){.qgrid{grid-template-columns:1fr 1fr}}
-@media(min-width:1180px){.qgrid{grid-template-columns:repeat(3,1fr)}}
-.qp{position:absolute;inset:0;z-index:45;color:#fff;background:var(--c1,#111);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;animation:qpin .35s ease}
-@keyframes qpin{from{opacity:0}to{opacity:1}}
-.qpart{position:absolute;inset:0;z-index:-2}
-.qart{width:100%;height:100%;display:block}
-.qpsh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.72) 100%)}
-.qpsegs{display:flex;gap:4px;padding:calc(12px + env(safe-area-inset-top)) 14px 8px}
-.qpsegs i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden;display:block}
-.qpsegs i.d b{width:100%}
-.qpsegs b{display:block;height:100%;width:0;background:#fff;border-radius:9px}
-.qptop{display:flex;justify-content:space-between;align-items:center;padding:4px 16px;font:700 17px var(--f-display);text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.qptop button{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
-.qpmid{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 22px;min-height:0;overflow:auto}
-.qpv{background:rgba(8,10,24,.58);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:16px 18px;text-align:center;max-width:560px;animation:qpup .6s ease both}
-.qpv .verse{font-size:clamp(21px,5.2vw,30px);line-height:2.05;margin:0;color:#FFF3D0}
-.qpv small{display:block;margin-top:6px;color:#e8e2cf;opacity:.9}
-@keyframes qpup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.qpcap{padding:6px 22px 8px;text-align:center;font:600 clamp(18px,4.6vw,24px)/1.8 var(--f-body);text-shadow:0 2px 8px rgba(0,0,0,.7);max-width:640px;margin:0 auto;width:100%}
-.qpcap span{opacity:.5;transition:opacity .25s}
-.qpcap span.on{opacity:1}
-.qpctl{display:flex;justify-content:center;align-items:center;gap:22px;padding:6px 0 calc(22px + env(safe-area-inset-bottom))}
-.qpctl button{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center}
-.qpctl button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2}
-.qpctl .pp{width:64px;height:64px;background:#fff;color:#1a1a1a}
-.qpctl .pp svg{width:28px;height:28px}
-.qpend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
-.qpend h2{font:800 30px var(--f-display);text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.qpend p{opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.qpend .btn{width:100%;max-width:340px}
-.qpend .btn.soft{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
-.wv{animation:wv 6s linear infinite}.wv.w1{animation-duration:4.5s;animation-direction:reverse}.wv.w2{animation-duration:3.4s}
-@keyframes wv{from{transform:translateX(0)}to{transform:translateX(90px)}}
-.bob{animation:bob 4s ease-in-out infinite;transform-origin:180px 500px}@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(1.2deg)}}
-.rn{animation:rn .9s linear infinite}@keyframes rn{from{transform:translate(0,-20px)}to{transform:translate(-30px,660px)}}
-.em{animation:em 3s ease-out infinite}@keyframes em{from{transform:translateY(0);opacity:1}to{transform:translateY(-220px);opacity:0}}
-.flm{animation:flm 1.2s ease-in-out infinite alternate;transform-origin:180px 514px}@keyframes flm{from{transform:scale(1,1)}to{transform:scale(1.05,1.09)}}
-.bub{animation:bub 7s linear infinite}@keyframes bub{from{transform:translateY(0);opacity:.7}to{transform:translateY(-300px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.tw,.wv,.bob,.rn,.em,.flm,.bub{animation:none}}
+.vnote{margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));font-size:13.5px;line-height:1.8;color:#e9d9a8;background:#14110a;text-align:center}
 </style>
 </head>
 <body>
@@ -1406,13 +1373,47 @@ const QUIZ2=[
 ["ما الذي يُنادى به للصلاة؟",["الأذان", "الجرس", "الطبل"],0],
 ["ما أطول آية في القرآن؟",["آية الدين", "آية الكرسي", "آية النور"],0],
 ["من النبي الذي سُخّرت له الريح؟",["سليمان", "نوح", "هود"],0]];
+const QUIZ3=[
+["ممّ خلق الله آدم عليه السلام؟",["من نار", "من طين", "من نور"],1],
+["من الذي أبى السجود لآدم؟",["إبليس", "جبريل", "هاروت"],0],
+["بماذا ظهر فضل آدم على الملائكة؟",["بالقوة", "بالعلم", "بالسرعة"],1],
+["ماذا فعل آدم وزوجه بعد أن أخطآ؟",["أصرّا على الخطأ", "تابا واستغفرا", "هربا من الجنة"],1],
+["كم لبث نوح في قومه؟",["٩٥٠ سنة", "٣٠٠ سنة", "١٠٠٠ سنة كاملة"],0],
+["ماذا أمر الله نوحاً أن يصنع؟",["بيتاً", "سفينة", "جسراً"],1],
+["على أي جبل استقرّت السفينة؟",["الجودي", "أحد", "الطور"],0],
+["ماذا قال ابن نوح حين دعاه أبوه إلى الركوب؟",["سأركب معك", "سآوي إلى جبل يعصمني من الماء", "أخشى الغرق"],1],
+["ماذا قال إبراهيم للملك عن ربه؟",["ربي الذي يحيي ويميت", "ربي الذي خلق الجبال فقط", "لا أعرف ربي"],0],
+["ماذا طلب إبراهيم من الملك في الحوار؟",["أن يأتي بالشمس من المغرب", "أن يبني قصراً", "أن يعتزل الناس"],0],
+["ماذا قال الله للنار التي أُلقي فيها إبراهيم؟",["كوني برداً وسلاماً", "كوني رماداً", "اشتدي"],0],
+["ماذا فعل إبراهيم بأصنام قومه؟",["تركها", "جعلها جُذاذاً إلا كبيرها", "أخفاها"],1],
+["إلى من أُرسل لوط عليه السلام؟",["قوم عاد", "قومه في القرية", "قوم ثمود"],1],
+["من الذي نجا مع لوط؟",["أهله إلا امرأته", "كل قومه", "أصحابه فقط"],0],
+["ماذا كان رد قوم لوط على نصيحته؟",["آمنوا", "أرادوا إخراجه وأهله", "انتظروا"],1],
+["كم كوكباً رأى يوسف في رؤياه؟",["سبعة", "أحد عشر", "اثنا عشر"],1],
+["ماذا قال يوسف حين راودته امرأة العزيز؟",["معاذ الله", "لا أستطيع", "دعيني أفكر"],0],
+["ماذا قال يوسف لإخوته حين اعترفوا؟",["لا تثريب عليكم اليوم", "لن أسامحكم", "ارحلوا"],0],
+["ماذا طلب يوسف من الملك؟",["أن يجعله على خزائن الأرض", "أن يطلق سراحه فقط", "أن يعطيه مالاً"],0],
+["ماذا قال موسى لفرعون عن رب العالمين؟",["رب السماوات والأرض وما بينهما", "رب مصر وحدها", "رب الملك"],0],
+["ماذا حدث لعصا موسى حين ألقاها أمام السحرة؟",["صارت ثعباناً مبيناً", "انكسرت", "اختفت"],0],
+["ماذا أمر الله موسى أن يفعل عند البحر؟",["أن يضرب بعصاه البحر", "أن يصلي", "أن يعود"],0],
+["ماذا قال موسى حين قال قومه إنا لمدركون؟",["كلا إن معي ربي سيهدين", "نعم سندرك", "اهربوا"],0],
+["بماذا نادى يونس ربه في الظلمات؟",["لا إله إلا أنت سبحانك إني كنت من الظالمين", "اللهم ارحمني فقط", "ربنا آتنا في الدنيا حسنة"],0],
+["ماذا التقم يونس؟",["السفينة", "الحوت", "الموج"],1],
+["إلى كم شخص أُرسل يونس؟",["مائة ألف أو يزيدون", "ألف", "مائة"],0],
+["بماذا وصف الله أيوب؟",["صابراً نِعم العبد", "غنياً كريماً", "قوياً شجاعاً"],0],
+["بماذا نادى أيوب ربه؟",["أني مسني الضر وأنت أرحم الراحمين", "لا إله إلا أنت", "ربّ زدني علماً"],0],
+["كم لبث أصحاب الكهف في كهفهم؟",["٣٠٩ سنوات", "٣٠٠ سنة فقط", "١٠٠ سنة"],0],
+["ماذا أجابوا حين سُئلوا كم لبثتم؟",["يوماً أو بعض يوم", "سنوات كثيرة", "لا ندري"],0],
+["ما الذي زادهم الله به؟",["هدى", "مالاً", "ملكاً"],0],
+["ماذا قالت النملة؟",["ادخلوا مساكنكم لا يحطمنكم سليمان وجنوده", "اهربوا", "اقتربوا"],0],
+["من الذي جاء بنبأ سبأ؟",["الهدهد", "النملة", "الريح"],0],
+["بماذا قال سليمان حين رأى عرش الملكة عنده؟",["هذا من فضل ربي ليبلوني أأشكر أم أكفر", "هذا ملكي", "سأحتفظ به"],0]];
 let QZ=null;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const qsSt=()=>{S.qs=S.qs||{};S.qs.done=S.qs.done||{};S.qs.seen=S.qs.seen||[];return S.qs;};
-const qBank=()=>QUIZ.concat(QUIZ2,(QS||[]).flatMap(x=>x.q));
+const qBank=()=>QUIZ.concat(QUIZ2,QUIZ3);
 const qMix=a=>a.map(([q,o,k])=>{const c=o[k],so=shuffle(o);return[q,so,so.indexOf(c)];});
-function newQuiz(sid){
-  if(sid&&QS){const st=QS.find(x=>x.id===sid);if(st)return{ord:qMix(shuffle(st.q)),i:0,score:0,sel:null,sid,title:st.t};}
+function newQuiz(){
   const q=qsSt(),bank=qBank();let pool=bank.filter(x=>!q.seen.includes(x[0]));
   if(pool.length<10){q.seen=[];pool=bank;}
   const pick=shuffle(pool).slice(0,10);pick.forEach(x=>q.seen.push(x[0]));save();
@@ -1465,85 +1466,18 @@ function storyPrev(){if(SS.i>0)SS.i--;storyRender();}
 function storyClose(){const d=$('#story');if(d)d.remove();SS.id=null;}
 
 
-/* ============ قصص الأنبياء (صوت وتعليق ومشاهد متحركة، بلا تصوير للأنبياء) ============ */
-let QS=null,VL=null;
+/* ============ القصص (مقاطع الفيديو) ============ */
+let VL=null;
 function vlLoad(){if(VL)return;VL=[];fetch('videos/videos.json').then(r=>r.ok?r.json():[]).then(d=>{VL=d;if(U.tab==='qisas')render(true);}).catch(()=>{});}
-function qsLoad(){return QS?Promise.resolve(QS):fetch('qisas/qisas.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{QS=d;return d;});}
-const hx3=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
-const mixc=(a,b,t)=>{const x=hx3(a),y=hx3(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('');};
-const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
-const SC={dawn:{sky:['#26356B','#F3A65A'],body:'sun',g:'dunes'},night:{sky:['#050A20','#1B2A5C'],body:'moon',g:'dunes',fx:'stars'},stars:{sky:['#030616','#14224F'],body:'moon',g:'hills',fx:'stars'},
- desert:{sky:['#4A6FB5','#F3D9A2'],body:'sun',g:'dunes'},garden:{sky:['#5FB4D8','#F7E7B0'],body:'sun',g:'garden'},sea:{sky:['#1D3557','#6FA8CF'],body:'sun',g:'waves'},
- storm:{sky:['#1A2233','#55657D'],g:'waves',fx:'rain'},ark:{sky:['#33507A','#A9C2DA'],body:'sun',g:'waves',obj:'ark'},fire:{sky:['#2B0D0D','#D4561F'],g:'dunes',fx:'embers',obj:'flame'},
- city:{sky:['#44507A','#E4B27A'],body:'sun',g:'city'},palace:{sky:['#33275C','#E3A857'],g:'palace'},well:{sky:['#0C1222','#33425F'],body:'moon',g:'well',fx:'stars'},
- prison:{sky:['#0B0B14','#2B2B40'],g:'prison'},mount:{sky:['#2A3A6B','#F0B27A'],body:'sun',g:'mount'},river:{sky:['#4B80A8','#E8D5A0'],body:'sun',g:'river'},
- whale:{sky:['#041528','#0B4A6B'],g:'deep',obj:'whale'},cave:{sky:['#17171C','#5A4631'],g:'cave'}};
-function sceneSVG(key,u){
-  const o=SC[key]||SC.dawn,[t,b]=o.sky,dk=mixc(b,'#000000',.6),dk2=mixc(b,'#000000',.78);
-  let x=`<svg class="qart" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="gl${u}"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="360" height="640" fill="url(#sk${u})"/>`;
-  if(o.fx==='stars'||o.body==='moon'){for(let i=0;i<46;i++)x+=`<circle class="tw" cx="${(rnd(i)*360).toFixed(0)}" cy="${(rnd(i+90)*330).toFixed(0)}" r="${(.6+rnd(i+7)*1.3).toFixed(1)}" fill="#fff" style="animation-delay:${(rnd(i+3)*4).toFixed(1)}s"/>`;}
-  if(o.body==='sun')x+=`<circle cx="250" cy="250" r="90" fill="url(#gl${u})" opacity=".7"/><circle cx="250" cy="250" r="34" fill="#FFF3C4"/>`;
-  if(o.body==='moon')x+=`<circle cx="110" cy="150" r="70" fill="url(#gl${u})" opacity=".45"/><mask id="mk${u}"><rect width="360" height="640" fill="#fff"/><circle cx="124" cy="140" r="25" fill="#000"/></mask><circle cx="110" cy="150" r="28" fill="#F5F0D8" mask="url(#mk${u})"/>`;
-  const g=o.g;
-  if(g==='dunes')x+=`<path d="M0 470 Q90 405 180 462 T360 436 V640 H0Z" fill="${dk}"/><path d="M0 548 Q120 492 240 546 T360 520 V640 H0Z" fill="${dk2}"/>`;
-  if(g==='hills')x+=`<path d="M0 520 Q100 470 200 515 T360 490 V640 H0Z" fill="${dk}"/><path d="M0 580 Q140 540 360 575 V640 H0Z" fill="${dk2}"/>`;
-  if(g==='mount')x+=`<path d="M-10 520 L80 320 L140 410 L225 250 L320 430 L370 380 V640 H-10Z" fill="${dk}"/><path d="M225 250 L200 292 L225 282 L245 296Z" fill="#fff" opacity=".35"/><path d="M0 560 Q120 500 250 556 T360 540 V640 H0Z" fill="${dk2}"/>`;
-  if(g==='city'){x+=`<path d="M0 560 H360 V640 H0Z" fill="${dk2}"/>`;[[10,48,110],[62,40,80],[106,56,140],[166,44,96],[214,50,120],[268,42,86],[314,50,126]].forEach(([l,w,h],i)=>{x+=`<rect x="${l}" y="${560-h}" width="${w}" height="${h}" fill="${dk}"/>`;if(i%2===0)x+=`<path d="M${l+4} ${560-h} Q${l+w/2} ${560-h-w*.7} ${l+w-4} ${560-h}Z" fill="${dk}"/>`;for(let k=0;k<4;k++)x+=`<rect x="${l+8+(k%2)*(w/2-4)}" y="${560-h+14+Math.floor(k/2)*24}" width="6" height="9" rx="2" fill="#FFD27A" opacity="${(.4+rnd(i*4+k)*.5).toFixed(2)}"/>`;});x+=`<rect x="236" y="330" width="9" height="230" fill="${dk}"/><path d="M233 330 L240.500 304 L248 330Z" fill="${dk}"/>`;}
-  if(g==='palace')x+=`<path d="M40 640 V400 Q180 230 320 400 V640Z" fill="${dk}"/><path d="M104 640 V430 Q180 330 256 430 V640Z" fill="${b}" opacity=".55"/><rect x="20" y="360" width="30" height="280" fill="${dk2}"/><rect x="310" y="360" width="30" height="280" fill="${dk2}"/><path d="M0 600 H360 V640 H0Z" fill="${dk2}"/>`;
-  if(g==='waves'){[[0,470,'.5'],[1,505,'.75'],[2,545,'.95']].forEach(([k,y,op])=>{x+=`<g class="wv w${k}"><path d="M-90 ${y} q45 -22 90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 t90 0 V640 H-90Z" fill="${mixc(b,'#000000',.35+k*.18)}" opacity="${op}"/></g>`;});}
-  if(g==='garden'){x+=`<path d="M0 500 Q120 440 250 495 T360 470 V640 H0Z" fill="#2E7D4F"/><path d="M0 560 Q150 520 360 556 V640 H0Z" fill="#1F5C38"/>`;[[70,500,1],[270,490,.85],[170,470,.7]].forEach(([px,py,sc])=>{x+=`<g transform="translate(${px} ${py}) scale(${sc})"><rect x="-5" y="-100" width="10" height="100" fill="#4A3320"/><ellipse cx="0" cy="-108" rx="44" ry="30" fill="#2F8F57"/><ellipse cx="-24" cy="-92" rx="26" ry="18" fill="#3BA568"/><ellipse cx="26" cy="-94" rx="26" ry="18" fill="#38A062"/></g>`;});}
-  if(g==='well')x+=`<path d="M0 520 Q120 480 240 515 T360 500 V640 H0Z" fill="${dk}"/><ellipse cx="180" cy="470" rx="64" ry="18" fill="#2A2118"/><path d="M116 470 V540 Q180 570 244 540 V470 Q180 492 116 470Z" fill="#6B5A48"/><ellipse cx="180" cy="470" rx="54" ry="13" fill="#0B0A08"/><rect x="108" y="378" width="8" height="96" fill="#4A3320"/><rect x="244" y="378" width="8" height="96" fill="#4A3320"/><rect x="104" y="372" width="152" height="9" rx="3" fill="#4A3320"/>`;
-  if(g==='prison'){x+=`<rect width="360" height="640" fill="#101018"/><path d="M110 120 Q180 40 250 120 V300 H110Z" fill="#E8C987" opacity=".25"/><path d="M110 120 Q180 40 250 120 V300 H110Z" fill="none" stroke="#2A2A3A" stroke-width="6"/>`;for(let i=0;i<5;i++)x+=`<rect x="${128+i*24}" y="70" width="5" height="230" fill="#2A2A3A"/>`;x+=`<path d="M130 300 L60 640 H300 L250 300Z" fill="#E8C987" opacity=".12"/><path d="M0 590 H360 V640 H0Z" fill="#06060A"/>`;}
-  if(g==='cave')x+=`<path d="M0 640 V260 Q70 120 180 130 Q290 120 360 260 V640Z" fill="#0F0D0A"/><path d="M104 640 V420 Q180 320 256 420 V640Z" fill="${b}" opacity=".5"/><path d="M130 640 V450 Q180 380 230 450 V640Z" fill="#FFE2A8" opacity=".35"/>`;
-  if(g==='river')x+=`<path d="M0 450 H360 V640 H0Z" fill="${dk}"/><path d="M-20 640 Q100 560 140 520 Q190 470 260 470 Q330 470 380 440 V640Z" fill="#3E7FA8"/><path d="M60 600 Q130 560 200 540" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>`+[40,60,300,320,340].map((p,i)=>`<path d="M${p} 520 q4 -60 ${i%2?-8:8} -100" stroke="${dk2}" stroke-width="3" fill="none"/>`).join('');
-  if(g==='deep'){x+=`<polygon points="120,0 190,0 260,640 60,640" fill="#fff" opacity=".05"/><polygon points="230,0 280,0 340,640 220,640" fill="#fff" opacity=".04"/>`;for(let i=0;i<14;i++)x+=`<circle class="bub" cx="${(rnd(i+20)*360).toFixed(0)}" cy="${(380+rnd(i)*250).toFixed(0)}" r="${(2+rnd(i+5)*5).toFixed(1)}" fill="none" stroke="#9FE3F2" stroke-opacity=".5" style="animation-delay:${(rnd(i+9)*6).toFixed(1)}s"/>`;x+=`<path d="M0 600 Q100 560 200 596 T360 580 V640 H0Z" fill="#021019"/>`;}
-  if(o.obj==='ark')x+=`<g class="bob"><path d="M64 462 L296 462 Q282 516 232 528 H128 Q78 516 64 462Z" fill="#4A2F1A"/><rect x="128" y="404" width="104" height="58" fill="#6B4528"/><path d="M118 404 L180 362 L242 404Z" fill="#3A2415"/><rect x="170" y="430" width="20" height="32" fill="#E8C987" opacity=".7"/></g>`;
-  if(o.obj==='whale')x+=`<g class="bob"><path d="M30 430 Q110 350 250 392 Q326 414 330 470 Q300 506 236 504 Q120 528 56 486 Q24 466 30 430Z" fill="#12304A"/><path d="M318 430 L350 396 L352 454Z" fill="#12304A"/><path d="M60 470 Q160 500 250 484" stroke="#2F6A8A" stroke-width="3" fill="none" opacity=".6"/><circle cx="84" cy="440" r="4" fill="#9FE3F2"/></g>`;
-  if(o.obj==='flame')x+=`<g class="flm"><circle cx="180" cy="470" r="90" fill="url(#gl${u})" opacity=".35"/><path d="M180 330 Q120 420 138 468 Q150 510 180 514 Q212 510 224 468 Q238 420 180 330Z" fill="#FF8A1F"/><path d="M180 390 Q148 440 158 474 Q166 500 180 502 Q196 500 202 474 Q212 440 180 390Z" fill="#FFD76A"/></g>`;
-  if(o.fx==='rain'){for(let i=0;i<46;i++)x+=`<line class="rn" x1="${(rnd(i)*380).toFixed(0)}" y1="-20" x2="${(rnd(i)*380-14).toFixed(0)}" y2="20" stroke="#CFE3F5" stroke-opacity=".5" stroke-width="1.5" style="animation-delay:${(rnd(i+4)*1.4).toFixed(2)}s"/>`;}
-  if(o.fx==='embers'){for(let i=0;i<22;i++)x+=`<circle class="em" cx="${(100+rnd(i)*160).toFixed(0)}" cy="${(430+rnd(i+3)*90).toFixed(0)}" r="${(1.5+rnd(i+8)*2.5).toFixed(1)}" fill="#FFB347" style="animation-delay:${(rnd(i+2)*3).toFixed(1)}s"/>`;}
-  return x+'</svg>';
-}
-const QP={id:null,i:0,a:new Audio(),playing:false};
-const hms=sec=>{const m=Math.max(1,Math.round(sec/60));return ar(m)+' '+(m===1?'دقيقة':m===2?'دقيقتان':m<=10?'دقائق':'دقيقة');};
-const qsDur=st=>hms(st.sc.reduce((a,c)=>a+c.d,0));
+const PLAYI='<svg viewBox="0 0 24 24"><path d="M9 6l10 6-10 6z" fill="currentColor"/></svg>';
 function qisasView(){
-  if(!QS){qsLoad().then(()=>{if(U.tab==='qisas')render(true);}).catch(()=>{});return `<header class="hd"><h1>قصص الأنبياء</h1></header><div class="empty">${star('spin')}<b>جاري التحميل</b></div>`;}
-  const done=qsSt().done;vlLoad();
-  const vids=(VL&&VL.length)?`<h2 class="gh">مقاطع مرئية</h2><div class="qgrid">${VL.map((v,i)=>`<button class="qcard" data-act="vidOpen" data-i="${i}" style="--c1:#222;--c2:#555"><div class="qcv" style="background:#111 url('${esc(v.poster||'')}') center/cover"></div><div class="qct"><b>${esc(v.t)}</b><span>${esc(v.sub||'')}</span><i>${esc(v.d||'')}</i></div><span class="qcp"><svg viewBox="0 0 24 24"><path d="M9 6l10 6-10 6z" fill="currentColor"/></svg></span></button>`).join('')}</div>`:'';
-  const cards=QS.map(st=>`<button class="qcard" data-act="qpOpen" data-id="${st.id}" style="--c1:${st.c[0]};--c2:${st.c[1]}"><div class="qcv">${sceneSVG(st.sc[0].s,'c'+st.id)}</div><div class="qct"><b>${st.t}</b><span>${st.sub}</span><i>${qsDur(st)} · ${ar(st.sc.length)} مشاهد${done[st.id]?' · ✓ شاهدتها':''}</i></div><span class="qcp"><svg viewBox="0 0 24 24"><path d="M9 6l10 6-10 6z" fill="currentColor"/></svg></span></button>`).join('');
+  vlLoad();
+  const cards=(VL||[]).map((v,i)=>`<button class="vsq" data-act="vidOpen" data-i="${i}" aria-label="${esc(v.t)}"><img src="${esc(v.poster||'')}" alt="" loading="lazy"><span class="vsg"></span><span class="vsp">${PLAYI}</span><span class="vsd">${esc(v.d||'')}</span><b>${esc(v.t)}</b></button>`).join('');
+  const soon=`<div class="vsq soon"><div style="width:46px;color:var(--accent)">${star('spin')}</div><b>قريباً</b><span>قصص جديدة بإذن الله</span></div>`;
   return `<header class="hd"><h1>القصص</h1><button class="ibtn" data-act="settings" aria-label="الإعدادات">${ic('gear')}</button></header><div class="stack">
-  <p class="sub">قصص من القرآن الكريم بصوت وتعليق ومشاهد متحركة. لا نُصوّر الأنبياء ولا الصحابة احتراماً لهم، ونكتفي بالمشاهد والآيات. كل آية تظهر بنصّها من المصحف.</p>
-  ${vids}<h2 class="gh">قصص بالصوت والمشاهد</h2><div class="qgrid">${cards}</div>
+  <div class="vban"><b>قصص بالفيديو</b><span>نزّلنا لك أولى القصص، وقصص جديدة قريباً بإذن الله. تابعنا وانتظر الجديد.</span></div>
+  <div class="vgrid">${cards}${soon}</div>
   <h2 class="gh">اختبر نفسك</h2><div id="qzbox">${quizHTML()}</div></div>`;
-}
-function qpStop(){try{QP.a.pause();QP.a.onended=null;QP.a.ontimeupdate=null;}catch(e){}QP.playing=false;const d=$('#qp');if(d)d.remove();QP.id=null;}
-function qpOpen(id){
-  try{AU.pause();AA.pause();}catch(e){}
-  try{QP.a.onended=null;QP.a.src=SIL;QP.a.play().catch(()=>{});}catch(e){}
-  qsLoad().then(()=>{const st=QS.find(x=>x.id===id);if(!st)return;qpStop();QP.id=id;QP.playing=true;const d=document.createElement('div');d.id='qp';d.className='qp';d.style.setProperty('--c1',st.c[0]);$('#app').appendChild(d);qpScene(0);}).catch(()=>toast('تعذّر تحميل القصة. تأكد من الاتصال بالإنترنت'));
-}
-function qpScene(i){
-  const st=QS.find(x=>x.id===QP.id),d=$('#qp');if(!st||!d)return;QP.i=i;const sc=st.sc[i];
-  const words=sc.n.split(' '),tot=sc.n.length;let acc=0;const cum=words.map(w=>{acc+=w.length+1;return acc/(tot+1);});QP.cum=cum;
-  d.innerHTML=`<div class="qpart">${sceneSVG(sc.s,'p')}</div><div class="qpsh"></div>
-  <div class="qpsegs">${st.sc.map((c,k)=>`<i class="${k<i?'d':''}"><b${k===i?' id="qpb"':''}></b></i>`).join('')}</div>
-  <div class="qptop"><span>${st.t}</span><button data-act="qpClose" aria-label="إغلاق">${ic('close').replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"')}</button></div>
-  <div class="qpmid">${sc.r?`<div class="qpv"><p class="verse">${refHTML(sc.r)}</p><small>${refLabel(...sc.r)}</small></div>`:''}</div>
-  <div class="qpcap" id="qpcap">${words.map((w,k)=>`<span>${esc(w)}</span>`).join(' ')}</div>
-  <div class="qpctl"><button data-act="qpPrev" aria-label="السابق">${ic('back')}</button><button class="pp" data-act="qpPlay" id="qpp" aria-label="إيقاف مؤقت">${QP.playing?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button><button data-act="qpNext" aria-label="التالي">${ic('back').replace('<svg','<svg style="transform:scaleX(-1)"')}</button></div>`;
-  fixDigits(d);
-  const a=QP.a;a.onended=()=>{if(QP.id!==st.id)return;if(i>=st.sc.length-1)setTimeout(()=>{if(QP.id===st.id)qpEnd(st);},500);else setTimeout(()=>{if(QP.id===st.id&&QP.playing)qpScene(i+1);},450);};
-  a.ontimeupdate=()=>{const dd=a.duration||sc.d,p=Math.min(1,a.currentTime/dd);const b=$('#qpb');if(b)b.style.width=(p*100)+'%';const sp=$$('#qpcap span');QP.cum.forEach((c,k)=>{if(sp[k])sp[k].classList.toggle('on',p>=c-.5/Math.max(1,tot/6)||p>=c);});};
-  a.src=`qisas/${st.id}-${i+1}.mp3`;
-  if(QP.playing)a.play().catch(()=>{QP.playing=false;qpBtn();});
-}
-function qpBtn(){const b=$('#qpp');if(b)b.innerHTML=QP.playing?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';}
-function qpEnd(st){
-  const q=qsSt();q.done[st.id]=1;save();const d=$('#qp');if(!d)return;QP.playing=false;
-  const idx=QS.findIndex(x=>x.id===st.id),nx=QS[idx+1];
-  d.innerHTML=`<div class="qpart">${sceneSVG('dawn','e')}</div><div class="qpsh"></div><div class="qptop"><span>${st.t}</span><button data-act="qpClose" aria-label="إغلاق">${ic('close').replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"')}</button></div>
-  <div class="qpend"><div style="width:70px;color:#fff">${star('spin')}</div><h2>انتهت القصة</h2><p>اختبر ما فهمته من القصة بأسئلة جديدة.</p><button class="btn" data-act="qzStory" data-id="${st.id}">اختبر نفسك في القصة</button><button class="btn soft" data-act="qpAgain" data-id="${st.id}">أعد القصة</button>${nx?`<button class="btn soft" data-act="qpOpen" data-id="${nx.id}">القصة التالية: ${nx.t}</button>`:''}</div>`;
 }
 
 /* ============ settings ============ */
@@ -1841,7 +1775,6 @@ document.addEventListener('click',e=>{
   case 'alPlay':{playAdhan(d.k);const o=$('#alarm');if(o){const b=o.querySelector('.alplay');if(b)b.remove();}break;}
   case 'alarmDone':{const l=logOf();if(d.k!=='sunrise')l.p[d.k]=1;save();alarmStop();render(true);toast('تقبّل الله صلاتك');break;}
   case 'qzStart':QZ=newQuiz();render(true);break;
-  case 'qzStory':{qpStop();QZ=newQuiz(d.id);U.tab='qisas';render();setTimeout(()=>{const e=$('#qzbox');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});},80);break;}
   case 'qzPick':if(QZ&&QZ.sel==null){QZ.sel=+d.k;if(QZ.sel===QZ.ord[QZ.i][2])QZ.score++;render(true);}break;
   case 'qzNext':if(QZ){QZ.i++;QZ.sel=null;if(QZ.i>=QZ.ord.length&&!QZ.sid&&QZ.score>(S.quiz.b10||0)){S.quiz.b10=QZ.score;save();}render(true);}break;
   case 'goKh':U.tab='mushaf';U.mush='kh';closeSheet();storyClose();{const r=$('#reader');if(r)r.remove();}render();break;
@@ -1873,14 +1806,8 @@ document.addEventListener('click',e=>{
   case 'tasTap':{S.tas.cnt[S.tas.sel]=(S.tas.cnt[S.tas.sel]||0)+1;const n=S.tas.cnt[S.tas.sel];save();try{if(navigator.vibrate)navigator.vibrate(S.tas.tgt&&n%S.tas.tgt===0?[40,40,40]:8);}catch(e){}render(true);break;}
   case 'tasReset':S.tas.cnt[S.tas.sel]=0;save();render(true);break;
   case 'story':storyOpen(d.id);break;
-  case 'qpOpen':qpOpen(d.id);break;
-  case 'vidOpen':{const v=VL&&VL[+d.i];if(!v)break;try{AU.pause();AA.pause();}catch(e){}const o=document.createElement('div');o.id='vidp';o.className='vidp';o.innerHTML=`<div class="qptop"><span>${esc(v.t)}</span><button data-act="vidClose" aria-label="إغلاق">${ic('close').replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"')}</button></div><video controls autoplay playsinline preload="metadata" poster="${esc(v.poster||'')}" src="${esc(v.src)}"></video>`;$('#app').appendChild(o);break;}
+  case 'vidOpen':{const v=VL&&VL[+d.i];if(!v)break;try{AU.pause();AA.pause();}catch(e){}const o=document.createElement('div');o.id='vidp';o.className='vidp';o.innerHTML=`<div class="qptop"><span>${esc(v.t)}</span><button data-act="vidClose" aria-label="إغلاق">${ic('close').replace('<svg','<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"')}</button></div><video controls autoplay playsinline preload="metadata" poster="${esc(v.poster||'')}" src="${esc(v.src)}"></video>${v.note?`<p class="vnote">${esc(v.note)}</p>`:''}`;$('#app').appendChild(o);break;}
   case 'vidClose':{const o=$('#vidp');if(o){const v=o.querySelector('video');try{v.pause();}catch(e){}o.remove();}break;}
-  case 'qpAgain':qpOpen(d.id);break;
-  case 'qpClose':{const id=QP.id;qpStop();if(U.tab==='qisas')render(true);break;}
-  case 'qpPlay':{if(QP.playing){QP.playing=false;QP.a.pause();}else{QP.playing=true;QP.a.play().catch(()=>{QP.playing=false;});}qpBtn();break;}
-  case 'qpNext':{const st=QS&&QS.find(x=>x.id===QP.id);if(st){if(QP.i>=st.sc.length-1)qpEnd(st);else{QP.playing=true;qpScene(QP.i+1);}}break;}
-  case 'qpPrev':{if(QP.id){QP.playing=true;qpScene(Math.max(0,QP.i-1));}break;}
   case 'storyNext':storyNext();break;
   case 'storyPrev':storyPrev();break;
   case 'storyClose':storyClose();break;

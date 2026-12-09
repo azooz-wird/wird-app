@@ -1,4 +1,4 @@
-const V='wird-v22';
+const V='wird-v26';
 const CORE=['./','index.html','quran.json','manifest.webmanifest','icon-192.png','icon-512.png',
 'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-arabic-800-normal.woff2',
 'fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2','fonts/cairo-latin-800-normal.woff2',
@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);
   if(u.origin!==location.origin&&u.hostname!=='cdn.jsdelivr.net')return;
   if(u.pathname.includes('/videos/')&&u.pathname.endsWith('.mp4'))return;
-  if(u.pathname.includes('/adhan/')||(u.pathname.includes('/qisas/')&&u.pathname.endsWith('.mp3'))){e.respondWith(adhanResp(r));return;}
+  if(u.pathname.includes('/adhan/')){e.respondWith(adhanResp(r));return;}
   const html=r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('index.html');
   if(html){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res;}).catch(()=>caches.match(r).then(h=>h||caches.match('index.html'))));
