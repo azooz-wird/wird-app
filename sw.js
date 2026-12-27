@@ -1,5 +1,6 @@
-const V='wird-v27';
-const CORE=['./','index.html','quran.json','manifest.webmanifest','icon-192.png','icon-512.png',
+const V='wird-v31';
+const DATA='wird-data-v1'; /* المصحف والتفاسير المنزّلة: تبقى بين الإصدارات */
+const CORE=['./','index.html','v29.css','v29-facts.js','v29-quran.js','v29-hifz.js','v29-core.js','adhan.umd.min.js','quran.json','manifest.webmanifest','icon-192.png','icon-512.png',
 'fonts/cairo-arabic-400-normal.woff2','fonts/cairo-arabic-600-normal.woff2','fonts/cairo-arabic-800-normal.woff2',
 'fonts/cairo-latin-400-normal.woff2','fonts/cairo-latin-600-normal.woff2','fonts/cairo-latin-800-normal.woff2',
 'fonts/scheherazade-new-arabic-400-normal.woff2','fonts/scheherazade-new-arabic-600-normal.woff2',
@@ -8,7 +9,7 @@ const CORE=['./','index.html','quran.json','manifest.webmanifest','icon-192.png'
 'fonts/noto-naskh-arabic-arabic-400-normal.woff2','fonts/noto-naskh-arabic-arabic-600-normal.woff2',
 'fonts/noto-naskh-arabic-latin-400-normal.woff2','fonts/noto-naskh-arabic-latin-600-normal.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==DATA).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);

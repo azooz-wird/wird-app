@@ -1,32 +1,23 @@
 {
  "name": "وِرْد",
  "short_name": "وِرْد",
- "description": "مصحف وختمة ومواقيت صلاة وأذكار وأدعية",
+ "description": "المصحف بالتجويد والتفسير، ومساعد الحفظ بالصوت، والأذكار ومواقيت الصلاة",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0A1A33",
- "theme_color": "#0A1A33",
+ "background_color": "#0F4A37",
+ "theme_color": "#F3F7F4",
  "icons": [
-  {
-   "src": "icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ],
+ "shortcuts": [
+  { "name": "المصحف", "url": "./?go=mushaf", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+  { "name": "التسميع", "url": "./?go=hifz", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+  { "name": "الأذكار", "url": "./?go=azkar", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+  { "name": "القصص", "url": "./?go=qisas", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
  ]
 }
